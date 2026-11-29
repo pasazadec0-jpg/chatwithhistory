@@ -27,6 +27,11 @@ h1{font-size:clamp(1.5rem,5vw,2.1rem);margin:.2em 0 .6em;text-align:center;color
 .who:empty{display:none}
 #char{position:relative;z-index:3;margin-bottom:-4px}
 svg.ch{display:block;width:min(46vw,210px);height:auto}
+.duo{display:flex;align-items:flex-end;justify-content:center;gap:1vw;width:100%}
+.stage:not(.chat) #cf{display:none}
+.stage.chat svg.ch{width:min(37vw,190px)}
+.tbl{display:none}
+.stage.chat.seat .tbl{display:block;position:absolute;left:12%;right:12%;bottom:0;height:24%;z-index:4;background:linear-gradient(#b07a43,#6b4426);border-radius:12px 12px 0 0;border-top:4px solid #d9a96a;box-shadow:0 -6px 14px rgba(0,0,0,.3)}
 .wait{position:absolute;inset:0;z-index:7;display:grid;place-items:center;color:#f4e3c0;font-size:1.15rem;text-shadow:0 2px 6px #000;opacity:0;pointer-events:none;transition:opacity .6s}.stage.closed .wait{opacity:1}
 .curt{position:absolute;top:0;bottom:0;width:51%;z-index:5;transition:transform 1s ease-in-out;background:repeating-linear-gradient(90deg,var(--cur) 0 18px,var(--cur2) 18px 36px);box-shadow:inset 0 0 40px rgba(0,0,0,.45)}
 .curt.l{left:0;transform:translateX(-100%)}.curt.r{right:0;transform:translateX(100%)}
@@ -44,6 +49,18 @@ button{font:inherit;padding:10px 16px;border:0;border-radius:8px;background:var(
 button:disabled{opacity:.5}
 button.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
 .note{text-align:center;color:var(--mute);font-size:.8rem;margin-top:12px}
+.scene{position:absolute;inset:0;z-index:0}.scene svg{width:100%;height:100%;display:block}
+.stage .floor{display:none}
+.stage:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 55%,rgba(0,0,0,.4))}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 0}
+.chips button{padding:6px 12px;font-size:.85rem;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px}
+.chips button:hover{border-color:var(--accent);color:var(--accent)}
+.hp{display:none;margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px}
+.hp.on{display:block}
+.hp .it{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.hp small{color:var(--mute)}
+.hp .x{padding:2px 8px;font-size:.8rem;background:transparent;color:var(--mute);border:1px solid var(--line)}
+.hp .clr{margin-top:6px;font-size:.8rem;background:transparent;color:var(--mute);border:0;padding:4px 0;text-decoration:underline}
 .last{color:var(--mute);font-size:.85rem;margin-top:8px;text-align:right;min-height:1.2em}
 </style>
 </head>
@@ -52,38 +69,39 @@ button.alt{background:transparent;color:var(--accent);border:1px solid var(--acc
   <div class="lang"><button data-l="az">AZ</button><button data-l="en">EN</button><button data-l="ru">RU</button></div>
   <h1 id="h1">⏳ ChatWithHistory</h1>
   <div class="stage" id="stage">
-    <div class="floor"></div>
+    <div class="scene" id="scene"></div><div class="floor"></div>
     <div class="cloud" id="cloud">
       <div class="cb"><i class="bd"></i>
         <i style="left:2%;top:-26px;width:26%;height:62px"></i><i style="left:22%;top:-38px;width:28%;height:74px"></i><i style="left:46%;top:-42px;width:30%;height:80px"></i><i style="left:70%;top:-28px;width:28%;height:64px"></i>
         <i style="left:4%;bottom:-24px;width:28%;height:56px"></i><i style="left:28%;bottom:-30px;width:30%;height:62px"></i><i style="left:54%;bottom:-26px;width:28%;height:56px"></i><i style="left:74%;bottom:-22px;width:26%;height:52px"></i>
         <i style="left:-18px;top:16%;width:60px;height:66%"></i><i style="right:-18px;top:16%;width:60px;height:66%"></i>
-        <i style="left:calc(50% - 10px);bottom:-44px;width:26px;height:22px"></i><i style="left:calc(50% + 12px);bottom:-60px;width:15px;height:13px"></i>
+        <i style="left:calc(var(--tx,50%) - 10px);bottom:-44px;width:26px;height:22px"></i><i style="left:calc(var(--tx,50%) + 6px);bottom:-60px;width:15px;height:13px"></i>
       </div>
       <div class="ct" id="ct"><span id="tx">…</span></div>
     </div>
-    <div id="char"></div>
+    <div class="duo" id="char"><div id="cm"></div><div id="cf"></div><div class="tbl"></div></div>
     <div class="who" id="who"></div>
     <div class="curt l"></div><div class="curt r"></div><div class="val"></div><div class="wait" id="wait"></div>
   </div>
   <div class="last" id="last"></div>
-  <div class="row"><input id="inp" placeholder="Şəxsiyyətin adını yazın…" autocomplete="off"><button id="btn">Göndər</button><button class="alt" id="back" title="Başqa şəxsiyyət">↺</button><button class="alt" id="snd" title="Səs">🔊</button></div>
+  <div class="row"><input id="inp" placeholder="Şəxsiyyətin adını yazın…" autocomplete="off"><button id="btn">Göndər</button><button class="alt" id="back" title="Başqa şəxsiyyət">↺</button><button class="alt" id="snd" title="Səs">🔊</button><button class="alt" id="hbtn" title="Son söhbətlər">🕘</button></div>
+  <div class="chips" id="chips"></div><div class="hp" id="hp"></div>
   <p class="note" id="warn">Cavablar süni intellekt tərəfindən canlandırılır və tam dəqiq olmaya bilər.</p>
 </div>
 <script>
 const $=id=>document.getElementById(id);
 const HEX=/^#[0-9a-f]{6}$/i;
 const HATS=["none","crown","turban","kulah","papaq","laurel","beret","helmet","hood","bicorn","fez","tophat","tall"],ITEMS=["none","scroll","sword","book","quill","globe","staff"],OUT=["robe","coat","armor","tunic","cloak"];
-const MED={gender:"male",name:"",robe:"#4f6a94",trim:"#e0b030",skin:"#e8c39e",hair:"#4a3326",hatc:"#c0392b",hat:"beret",beard:"none",mustache:"none",hairstyle:"short",age:"young",outfit:"coat",item:"scroll",glasses:false};
+const MED={gender:"female",name:"",robe:"#4f6a94",trim:"#e0b030",skin:"#e8c39e",hair:"#5a3a26",hatc:"#c0392b",hat:"beret",beard:"none",mustache:"none",hairstyle:"long",age:"young",outfit:"coat",item:"scroll",glasses:false};
 const LN={az:"Azərbaycan",en:"ingilis",ru:"rus"};
 const I18N={
- az:{title:"⏳ ChatWithHistory",greet:"Salam! Bu gün hansı şəxsiyyətlə görüşmək istərdiniz?",ph1:"Şəxsiyyətin adını yazın…",ph2:"Sualınızı yazın…",send:"Göndər",back:"Başqa şəxsiyyət",note:"Cavablar süni intellekt tərəfindən canlandırılır və tam dəqiq olmaya bilər.",noai:"Süni intellekt bu görünüşdə əlçatan deyil. Səhifəni claude.ai hesabınızla açın.",you:"Siz: ",unk:"Bağışlayın, bu adı tarixi şəxsiyyət kimi tanımadım. Başqa ad deyin.",denied:"İcazə verilmədi. Yenidən cəhd edin.",rate:"Çox sorğu göndərildi, bir az gözləyin.",err:"Xəta baş verdi. Yenidən cəhd edin.",dress:"Bir dəqiqə…"},
- en:{title:"⏳ ChatWithHistory",greet:"Hello! Which historical figure would you like to meet today?",ph1:"Type a name…",ph2:"Type your question…",send:"Send",back:"Another figure",note:"Replies are brought to life by AI and may not be fully accurate.",noai:"AI is not available in this view. Open the page with your claude.ai account.",you:"You: ",unk:"Sorry, I don’t recognize that name as a historical figure. Try another one.",denied:"Permission was not granted. Please try again.",rate:"Too many requests, please wait a moment.",err:"Something went wrong. Please try again.",dress:"One moment…"},
- ru:{title:"⏳ ChatWithHistory",greet:"Здравствуйте! С какой исторической личностью вы хотели бы встретиться сегодня?",ph1:"Введите имя…",ph2:"Введите ваш вопрос…",send:"Отправить",back:"Другая личность",note:"Ответы создаёт ИИ, они могут быть неточными.",noai:"ИИ недоступен в этом режиме. Откройте страницу в своём аккаунте claude.ai.",you:"Вы: ",unk:"Простите, я не узнаю это имя как историческую личность. Назовите другое.",denied:"Разрешение не получено. Попробуйте ещё раз.",rate:"Слишком много запросов, подождите немного.",err:"Произошла ошибка. Попробуйте ещё раз.",dress:"Одну минуту…"}
+ az:{title:"⏳ ChatWithHistory",greet:"Salam! Bu gün hansı şəxsiyyətlə görüşmək istərdiniz?",ph1:"Şəxsiyyətin adını yazın…",ph2:"Sualınızı yazın…",send:"Göndər",back:"Başqa şəxsiyyət",note:"Cavablar süni intellekt tərəfindən canlandırılır və tam dəqiq olmaya bilər.",noai:"Süni intellekt bu görünüşdə əlçatan deyil. Səhifəni claude.ai hesabınızla açın.",you:"Siz: ",unk:"Bağışlayın, bu adı tarixi şəxsiyyət kimi tanımadım. Başqa ad deyin.",denied:"İcazə verilmədi. Yenidən cəhd edin.",rate:"Çox sorğu göndərildi, bir az gözləyin.",err:"Xəta baş verdi. Yenidən cəhd edin.",dress:"Bir dəqiqə…",nobe:"Bu önizləmədə söhbət işləmir. Saytı onrender.com ünvanında açın.",hist:"Son söhbətlər",hempty:"Hələ söhbət yoxdur.",hclear:"Hamısını sil"},
+ en:{title:"⏳ ChatWithHistory",greet:"Hello! Which historical figure would you like to meet today?",ph1:"Type a name…",ph2:"Type your question…",send:"Send",back:"Another figure",note:"Replies are brought to life by AI and may not be fully accurate.",noai:"AI is not available in this view. Open the page with your claude.ai account.",you:"You: ",unk:"Sorry, I don’t recognize that name as a historical figure. Try another one.",denied:"Permission was not granted. Please try again.",rate:"Too many requests, please wait a moment.",err:"Something went wrong. Please try again.",dress:"One moment…",nobe:"Chat doesn’t work in this preview. Open the site at its onrender.com address.",hist:"Recent chats",hempty:"No chats yet.",hclear:"Clear all"},
+ ru:{title:"⏳ ChatWithHistory",greet:"Здравствуйте! С какой исторической личностью вы хотели бы встретиться сегодня?",ph1:"Введите имя…",ph2:"Введите ваш вопрос…",send:"Отправить",back:"Другая личность",note:"Ответы создаёт ИИ, они могут быть неточными.",noai:"ИИ недоступен в этом режиме. Откройте страницу в своём аккаунте claude.ai.",you:"Вы: ",unk:"Простите, я не узнаю это имя как историческую личность. Назовите другое.",denied:"Разрешение не получено. Попробуйте ещё раз.",rate:"Слишком много запросов, подождите немного.",err:"Произошла ошибка. Попробуйте ещё раз.",dress:"Одну минуту…",nobe:"В этом предпросмотре чат не работает. Откройте сайт по адресу onrender.com.",hist:"Недавние беседы",hempty:"Бесед пока нет.",hclear:"Очистить всё"}
 };
 let lang="az";try{const s=localStorage.getItem("lang");if(I18N[s])lang=s}catch(e){}
 const T=k=>I18N[lang][k];
-function applyLang(){document.documentElement.lang=lang;$("h1").textContent=T("title");$("btn").textContent=T("send");$("back").title=T("back");$("warn").textContent=T("note");$("wait").textContent=T("dress");$("inp").placeholder=mode==="pick"?T("ph1"):T("ph2");document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang))}
+function applyLang(){document.documentElement.lang=lang;$("h1").textContent=T("title");$("btn").textContent=T("send");$("back").title=T("back");$("warn").textContent=T("note");$("wait").textContent=T("dress");renderChips();$("hbtn").title=T("hist");$("inp").placeholder=mode==="pick"?T("ph1"):T("ph2");document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang))}
 async function setLang(l){if(l===lang||busy)return;lang=l;try{localStorage.setItem("lang",l)}catch(e){}applyLang();if(mode==="pick"){show(T("greet"),false);talk(T("greet"),MED)}else reset()}
 const PRE=[
 [/nizami/i,{robe:"#2f5d50",trim:"#d9a93a",skin:"#d6a97d",hair:"#d8d4cb",hatc:"#7b2d26",hat:"kulah",beard:"long",mustache:"thick",hairstyle:"short",age:"old",outfit:"robe",item:"quill",glasses:false}],
@@ -128,7 +146,7 @@ case"fez":return`<path d="M88 74 L96 36 H144 L152 74Z" fill="${H}"/><path d="M12
 case"tophat":return`<rect x="90" y="18" width="60" height="52" fill="${H}"/><rect x="90" y="56" width="60" height="9" fill="${T}"/><ellipse cx="120" cy="70" rx="44" ry="8" fill="${H}"/>`;
 case"tall":return`<rect x="92" y="10" width="56" height="56" fill="${H}"/><rect x="92" y="50" width="56" height="9" fill="${T}"/><ellipse cx="120" cy="66" rx="46" ry="9" fill="${H}"/>`;
 default:return""}}
-function face(p){const S=p.skin,SD=sh(S,-.2),H=p.hair;let f="";
+function face(p){const S=p.skin,SD=sh(S,-.2),H=p.hair,mo=p.mood||"neutral";let f="";
 if(p.hairstyle==="long")f+=`<path d="M78 100 Q70 50 120 52 Q170 50 162 100 Q172 160 160 196 L80 196 Q68 160 78 100Z" fill="${H}"/>`;
 f+=`<ellipse cx="82" cy="106" rx="6" ry="10" fill="${SD}"/><ellipse cx="158" cy="106" rx="6" ry="10" fill="${SD}"/><ellipse cx="120" cy="104" rx="37" ry="42" fill="${S}"/><ellipse cx="98" cy="118" rx="8" ry="5" fill="#e07070" opacity=".22"/><ellipse cx="142" cy="118" rx="8" ry="5" fill="#e07070" opacity=".22"/>`;
 if(p.hairstyle==="short"||p.hairstyle==="long")f+=`<path d="M83 100 Q80 58 120 58 Q160 58 157 100 Q150 80 120 76 Q90 80 83 100Z" fill="${H}"/>`;
@@ -138,14 +156,18 @@ const B=p.beard==="short"?`<path d="M84 108 Q86 150 120 152 Q154 150 156 108 Q15
 f+=B;
 f+=`<path d="M120 102 Q113 118 117 124 Q121 127 126 124" stroke="${SD}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
 const M=p.mustache==="thin"?`<path d="M104 125 Q120 118 136 125 Q120 123 104 125Z" fill="${H}" stroke="${H}" stroke-width="2.5"/>`:p.mustache==="thick"?`<path d="M100 127 Q108 116 120 122 Q132 116 140 127 Q130 131 120 127 Q110 131 100 127Z" fill="${H}"/>`:p.mustache==="long"?`<path d="M100 125 Q110 116 120 122 Q130 116 140 125 Q146 142 138 152 Q136 134 120 129 Q104 134 102 152 Q94 142 100 125Z" fill="${H}"/>`:"";
-f+=`<ellipse class="mouth" cx="120" cy="135" rx="8" ry="3.6" fill="#7a2a2a"/>`+M;
-f+=`<path d="M92 90 Q104 84 114 89 M126 89 Q136 84 148 90" stroke="${H}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`;
-f+=[105,135].map(x=>`<g class="eye"><ellipse cx="${x}" cy="100" rx="5.4" ry="3.6" fill="#fff"/><circle cx="${x}" cy="100" r="2.7" fill="#3a2a22"/><circle cx="${x+1}" cy="99" r=".9" fill="#fff"/></g>`).join("");
+f+=MOUTH(mo)+M;
+f+=`<path d="${BROWS[mo]||BROWS.neutral}" stroke="${H}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`;
+f+=[105,135].map(x=>`<g class="eye"><ellipse cx="${x}" cy="100" rx="5.4" ry="${mo==="excited"?4.8:3.6}" fill="#fff"/><circle cx="${x+(p.look||0)}" cy="100" r="2.7" fill="#3a2a22"/><circle cx="${x+1+(p.look||0)}" cy="99" r=".9" fill="#fff"/></g>`).join("")+(mo==="sad"?'<path d="M96 110 q-3 6 0 9 q3 -3 0 -9z" fill="#6ab0e6"/>':"")+(mo==="happy"||mo==="excited"?'<ellipse cx="98" cy="118" rx="9" ry="6" fill="#e07070" opacity=".2"/><ellipse cx="142" cy="118" rx="9" ry="6" fill="#e07070" opacity=".2"/>':"");
 if(p.glasses)f+=`<g stroke="#222" stroke-width="2.5" fill="rgba(255,255,255,.18)"><circle cx="105" cy="100" r="11"/><circle cx="135" cy="100" r="11"/><path d="M116 100 H124 M94 98 L84 96 M146 98 L156 96"/></g>`;
 return f}
-function draw(p,talk){const arm=(x,m)=>`<path d="M${x} 210 Q${x+m*28} 256 ${x+m*2} 284" stroke="${p.robe}" stroke-width="30" fill="none" stroke-linecap="round"/>`;
-$("char").innerHTML=`<svg class="ch ${talk?"talk":""}" id="svg" viewBox="0 0 240 300" role="img" aria-label="Aparıcı">${outfit(p)}${arm(44,-1)}${arm(196,1)}<circle cx="46" cy="288" r="11" fill="${p.skin}"/>${item(p)}<circle cx="194" cy="286" r="11" fill="${p.skin}"/><rect x="106" y="146" width="28" height="30" fill="${sh(p.skin,-.12)}"/>${face(p)}${hat(p)}</svg>`}
-function setTalk(on){const s=$("svg");if(s)s.classList.toggle("talk",on)}
+function drawChar(p,talk,w){const arm=(x,m)=>`<path d="M${x} 210 Q${x+m*28} 256 ${x+m*2} 284" stroke="${p.robe}" stroke-width="30" fill="none" stroke-linecap="round"/>`;
+$("c"+w).innerHTML=`<svg class="ch ${talk?"talk":""}" id="sv${w}" viewBox="0 0 240 300" role="img" aria-label="${w==="m"?"Aparıcı":p.name}">${$("stage").classList.contains("seat")?CHAIR:""}<g transform="${p.gender==="female"?"translate(120 0) scale(.74 1) translate(-120 0)":""}">${outfit(p)}${arm(44,-1)}${arm(196,1)}<circle cx="46" cy="288" r="11" fill="${p.skin}"/>${item(p)}<circle cx="194" cy="286" r="11" fill="${p.skin}"/></g><rect x="106" y="146" width="28" height="30" fill="${sh(p.skin,-.12)}"/>${face(p)}${hat(p)}</svg>`}
+const CHAIR='<rect x="34" y="110" width="172" height="200" rx="26" fill="#4a2e18"/><rect x="48" y="124" width="144" height="170" rx="18" fill="#6b4426"/>';
+let spk="f";
+function setTalk(on,who){["m","f"].forEach(w=>{const s=$("sv"+w);if(s)s.classList.toggle("talk",!!on&&w===(who||spk))})}
+function draw(p,talk){const f=!!p.name;drawChar({...p,look:$("stage").classList.contains("chat")?(f?-2.6:2.6):0},talk,f?"f":"m")}
+function setTail(w){$("cloud").style.setProperty("--tx",w==="m"?"27%":w==="f"?"73%":"50%")}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 let voiceOn=true;const SS=window.speechSynthesis,LC={az:"az-AZ",en:"en-US",ru:"ru-RU"};
 function stopTalk(){if(SS)SS.cancel()}
@@ -153,39 +175,99 @@ function pickVoice(g){if(!SS)return null;const vs=SS.getVoices();let L=vs.filter
 L.sort((a,b)=>/natural|online/i.test(b.name)-/natural|online/i.test(a.name));
 const re=g==="female"?/banu|emel|svetlana|irina|aria|jenny|zira|hazel|susan|sonia|libby|\bfemale\b|woman/i:/babek|ahmet|dmitry|pavel|guy|davis|christopher|david|mark|george|james|ryan|\bmale\b/i;
 const hit=L.find(v=>re.test(v.name));return{v:hit||L[0],exact:!!hit}}
-function talk(text,p){if(!voiceOn||!SS){setTalk(true);setTimeout(()=>setTalk(false),Math.min(2500,text.length*45));return}
+function talk(text,p,who){who=who||(p.name?"f":"m");spk=who;setTail($("stage").classList.contains("chat")?who:"c");
+return new Promise(res=>{
+if(!voiceOn||!SS){setTalk(true,who);setTimeout(()=>{setTalk(false);res()},Math.min(2500,text.length*45));return}
 SS.cancel();const g=p.gender||"male",pk=pickVoice(g),u=new SpeechSynthesisUtterance(text);
 if(pk){u.voice=pk.v;u.lang=pk.v.lang}else u.lang=LC[lang];
 let pitch=(g==="female"?1.12:.82)+(p.age==="old"?-.1:p.age==="young"?.1:0);if(pk&&pk.exact)pitch=1+(pitch-1)*.5;
 u.pitch=Math.max(.5,Math.min(1.6,pitch));u.rate=p.age==="old"?.88:p.age==="young"?1.02:.95;
-u.onstart=()=>setTalk(true);u.onend=u.onerror=()=>setTalk(false);SS.speak(u)}
+u.onstart=()=>setTalk(true,who);u.onend=u.onerror=()=>{setTalk(false);res()};SS.speak(u);
+setTimeout(res,text.length*130+3000)})}
 async function curtain(close){$("stage").classList.toggle("closed",close);await wait(1050)}
 function show(t,talk){$("tx").textContent=t;$("ct").scrollTop=1e9;setTalk(!!talk)}
-function norm(j){return{name:String(j.name||"").slice(0,60),years:String(j.years||"").slice(0,30),persona:String(j.persona||"").slice(0,700),greeting:String(j.greeting||"").slice(0,400),robe:c(j.robe,"#5b6b8c"),trim:c(j.trim,"#e0b030"),skin:c(j.skin,"#e8c39e"),hair:c(j.hair,"#3a2a22"),hatc:c(j.hatc,"#3a2a22"),beard:w(j.beard,["none","short","long","pointed"],"none"),mustache:w(j.mustache,["none","thin","thick","long"],"none"),hairstyle:w(j.hairstyle,["bald","balding","short","long"],"short"),age:w(j.age,["young","mid","old"],"mid"),gender:w(j.gender,["male","female"],"male"),outfit:w(j.outfit,OUT,"robe"),hat:w(j.hat,HATS,"none"),item:w(j.item,ITEMS,"none"),glasses:j.glasses===true,valid:j.valid!==false}}
+function norm(j){return{name:String(j.name||"").slice(0,60),years:String(j.years||"").slice(0,30),persona:String(j.persona||"").slice(0,700),greeting:String(j.greeting||"").slice(0,400),robe:c(j.robe,"#5b6b8c"),trim:c(j.trim,"#e0b030"),skin:c(j.skin,"#e8c39e"),hair:c(j.hair,"#3a2a22"),hatc:c(j.hatc,"#3a2a22"),beard:w(j.beard,["none","short","long","pointed"],"none"),mustache:w(j.mustache,["none","thin","thick","long"],"none"),hairstyle:w(j.hairstyle,["bald","balding","short","long"],"short"),age:w(j.age,["young","mid","old"],"mid"),gender:w(j.gender,["male","female"],"male"),scene:w(j.scene,SCENES,"theatre"),outfit:w(j.outfit,OUT,"robe"),hat:w(j.hat,HATS,"none"),item:w(j.item,ITEMS,"none"),glasses:j.glasses===true,valid:j.valid!==false}}
 async function summon(name){
-const p="Kimsə tarixi şəxsiyyətlə görüşmək istəyir: «"+name+"». Yalnız JSON qaytar, başqa heç nə yazma. Sahələr: valid (real tarixi şəxsiyyətdirsə true, deyilsə və ya tanımırsansa false), name (tam ad, "+LN[lang]+" dilində), latin (adın latın əlifbası ilə ingiliscə yazılışı), years (həyat illəri), persona (2-3 cümlə: kim idi, hansı dövrdə yaşayıb, danışıq üslubu), greeting (həmin şəxsin öz üslubunda "+LN[lang]+" dilində 1-2 cümləlik salam və özünü təqdim), robe, trim, skin, hair, hatc (hex #rrggbb: geyimin əsas rəngi, haşiyə, dəri, saç və saqqal, baş geyiminin rəngi), hairstyle (bald, balding, short, long), beard (none, short, long, pointed), mustache (none, thin, thick, long), age (young, mid, old), gender (male, female), glasses (true/false), outfit (robe, coat, armor, tunic, cloak), hat (none, crown, turban, kulah, papaq, laurel, beret, helmet, hood, bicorn, fez, tophat, tall), item (none, scroll, sword, book, quill, globe, staff). Görünüş şəxsin tarixi portretlərdəki, miniatürlərdəki və ya fotolardakı tanınmış obrazına, dövrünə və mədəniyyətinə mümkün qədər yaxın olsun.";
-const raw=await sample.json(p,{cache:false,signal:ctrl.signal});const j=norm(raw);const k=(j.name+" "+name+" "+String(raw.latin||"")).toLowerCase();for(const[re,v]of PRE)if(re.test(k)){Object.assign(j,v);break}return j}
+const p="Kimsə tarixi şəxsiyyətlə görüşmək istəyir: «"+name+"». Yalnız JSON qaytar, başqa heç nə yazma. Sahələr: valid (real tarixi şəxsiyyətdirsə true, deyilsə və ya tanımırsansa false), name (tam ad, "+LN[lang]+" dilində), latin (adın latın əlifbası ilə ingiliscə yazılışı), years (həyat illəri), persona (2-3 cümlə: kim idi, hansı dövrdə yaşayıb, danışıq üslubu), greeting (həmin şəxsin öz üslubunda "+LN[lang]+" dilində 1-2 cümləlik salam və özünü təqdim), robe, trim, skin, hair, hatc (hex #rrggbb: geyimin əsas rəngi, haşiyə, dəri, saç və saqqal, baş geyiminin rəngi), hairstyle (bald, balding, short, long), beard (none, short, long, pointed), mustache (none, thin, thick, long), age (young, mid, old), gender (male, female), scene (şəxsin yaşadığı dövrə və məkana ən uyğun fon: theatre, oriental, steppe, castle, battlefield, library, lab, renaissance, city, ancient, egypt, observatory), glasses (true/false), outfit (robe, coat, armor, tunic, cloak), hat (none, crown, turban, kulah, papaq, laurel, beret, helmet, hood, bicorn, fez, tophat, tall), item (none, scroll, sword, book, quill, globe, staff). Görünüş şəxsin tarixi portretlərdəki, miniatürlərdəki və ya fotolardakı tanınmış obrazına, dövrünə və mədəniyyətinə mümkün qədər yaxın olsun.";
+const raw=await sample.json(p,{cache:false,signal:ctrl.signal});const j=norm(raw);const k=(j.name+" "+name+" "+String(raw.latin||"")).toLowerCase();for(const[re,v]of PRE)if(re.test(k)){Object.assign(j,v);break}for(const[re,sc]of SC)if(re.test(k)){j.scene=sc;break}return j}
+const SCENES=["theatre","oriental","steppe","castle","battlefield","library","lab","renaissance","city","ancient","egypt","observatory"];
+const SC=[[/nizami|xətai|xetai|ismail|ismayıl|füzuli|fuzuli/i,"oriental"],[/rəsulzadə|rasulzade|resulzade|atat[üu]rk/i,"city"],[/hacıbəyov|hacibeyov|uzeyir|üzeyir/i,"theatre"],[/tusi/i,"observatory"],[/napoleon/i,"battlefield"]];
+const RN=s=>()=>(s=(s*9301+49297)%233280)/233280;
+const G=(a,b)=>`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="800" height="600" fill="url(#g)"/>`;
+const HL=(c,y,a)=>`<path d="M0 ${y} Q200 ${y-a} 400 ${y} T800 ${y} V600 H0Z" fill="${c}"/>`;
+const CL=(x,y,k=1)=>`<g fill="#fff" opacity=".85"><ellipse cx="${x}" cy="${y}" rx="${60*k}" ry="${16*k}"/><ellipse cx="${x+30*k}" cy="${y-10*k}" rx="${36*k}" ry="${16*k}"/><ellipse cx="${x-30*k}" cy="${y-6*k}" rx="${30*k}" ry="${12*k}"/></g>`;
+const ST=(n,sd)=>{const r=RN(sd);let o="";for(let i=0;i<n;i++)o+=`<circle cx="${r()*800}" cy="${r()*380}" r="${.6+r()*1.6}" fill="#fff" opacity="${.4+r()*.6}"/>`;return o};
+const DM=(x,y,w)=>`<path d="M${x-w} ${y} Q${x-w} ${y-w*1.4} ${x} ${y-w*1.6} Q${x+w} ${y-w*1.4} ${x+w} ${y}Z"/><rect x="${x-w}" y="${y}" width="${2*w}" height="90"/><rect x="${x-1.5}" y="${y-w*1.6-22}" width="3" height="22"/>`;
+const MI=(x,y)=>`<rect x="${x-8}" y="${y}" width="16" height="300"/><path d="M${x-13} ${y} L${x} ${y-46} L${x+13} ${y}Z"/><rect x="${x-14}" y="${y+36}" width="28" height="7"/>`;
+const YU=(x,y,k)=>`<path d="M${x-50*k} ${y} V${y-30*k} Q${x} ${y-80*k} ${x+50*k} ${y-30*k} V${y}Z" fill="#efe6d2" stroke="#a89878" stroke-width="2"/><path d="M${x-10*k} ${y} V${y-24*k} h${20*k} V${y}Z" fill="#7a3b2a"/>`;
+const PM=(x,y)=>`<path d="M${x} ${y} q8 -60 0 -110" stroke="#6b4a2a" stroke-width="8" fill="none"/><g fill="#3f7a3a"><path d="M${x} ${y-110} q-50 -20 -70 20 q40 -20 70 -10Z"/><path d="M${x} ${y-110} q50 -20 70 20 q-40 -20 -70 -10Z"/><path d="M${x} ${y-110} q-20 -50 -60 -40 q40 10 60 40Z"/><path d="M${x} ${y-110} q20 -50 60 -40 q-40 10 -60 40Z"/></g>`;
+const SCN={
+theatre:()=>`<defs><radialGradient id="g" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#5a4630"/><stop offset="1" stop-color="#1c1510"/></radialGradient></defs><rect width="800" height="600" fill="url(#g)"/><path d="M120 480 V170 Q120 70 400 70 Q680 70 680 170 V480" fill="none" stroke="#c9a24a" stroke-width="10" opacity=".55"/><path d="M160 480 V180 Q160 110 400 110 Q640 110 640 180 V480" fill="none" stroke="#c9a24a" stroke-width="3" opacity=".4"/><path d="M300 0 L500 0 L640 480 L160 480Z" fill="#fff6d8" opacity=".07"/><rect y="480" width="800" height="120" fill="#6b4426"/>${[...Array(10)].map((_,i)=>`<rect x="${i*80}" y="480" width="2" height="120" fill="#4a2e18"/>`).join("")}`,
+oriental:()=>G("#f6c667","#d9734e")+`<circle cx="560" cy="300" r="80" fill="#fff2c4" opacity=".6"/>`+HL("#c4624a",430,26)+`<g fill="#6a2f2c">${DM(300,420,76)}${DM(560,440,46)}${DM(130,450,38)}${MI(205,190)}${MI(395,190)}${MI(660,300)}</g><rect y="480" width="800" height="120" fill="#7a3b2a"/><path d="M0 480 H800" stroke="#e0a86a" stroke-width="3"/>${[...Array(14)].map((_,i)=>`<path d="M${400+(i-7)*30} 480 L${400+(i-7)*110} 600" stroke="#5a2a1e" opacity=".5"/>`).join("")}`,
+steppe:()=>G("#7fb7e6","#eaf3f8")+CL(160,110,1.2)+CL(560,80)+CL(690,150,.8)+HL("#8fa6bd",330,40)+HL("#6f9a4b",420,30)+HL("#5b8a3e",480,24)+`<rect y="500" width="800" height="100" fill="#4f7a36"/>${YU(120,500,1)}${YU(680,495,.9)}`,
+castle:()=>G("#3b4a66","#b8a98f")+`<rect y="260" width="800" height="340" fill="#8a8378"/>${[...Array(9)].map((_,i)=>`<path d="M0 ${290+i*34} H800" stroke="#6b655b" stroke-width="2"/>`).join("")}${[...Array(14)].map((_,i)=>`<rect x="${i*60+8}" y="228" width="40" height="34" fill="#8a8378"/>`).join("")}<path d="M130 262 V420 L160 395 L190 420 V262Z" fill="#8b1e2d"/><path d="M610 262 V420 L640 395 L670 420 V262Z" fill="#8b1e2d"/><defs><radialGradient id="t"><stop offset="0" stop-color="#ffb347" stop-opacity=".9"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs><circle cx="60" cy="330" r="60" fill="url(#t)"/><circle cx="740" cy="330" r="60" fill="url(#t)"/><rect x="57" y="330" width="6" height="26" fill="#3a2a1a"/><rect x="737" y="330" width="6" height="26" fill="#3a2a1a"/><rect y="500" width="800" height="100" fill="#5f5a52"/>`,
+battlefield:()=>G("#4a1f2a","#e8884a")+`<circle cx="400" cy="330" r="90" fill="#ffd9a0" opacity=".45"/><g fill="#2a1a1a" opacity=".5"><ellipse cx="150" cy="200" rx="140" ry="40"/><ellipse cx="620" cy="160" rx="170" ry="46"/></g>`+HL("#2d2022",400,30)+[110,230,340,470,590,700].map((x,i)=>`<path d="M${x} 480 V${300+(i%3)*18}" stroke="#1a1214" stroke-width="4"/><path d="M${x} ${300+(i%3)*18} l36 12 l-36 12Z" fill="#8b1e2d"/>`).join("")+`<rect y="480" width="800" height="120" fill="#2a1d1d"/>`,
+library:()=>{const r=RN(11),P=["#8b1e2d","#2f5d50","#c9a24a","#2a4a7a","#6b3a2a","#d9d0b8"];let o='<rect width="800" height="600" fill="#4a2f1c"/>';[60,190,320].forEach(y=>{for(let x=4;x<800;){const w=10+r()*10,h=60+r()*42;o+=`<rect x="${x}" y="${y+112-h}" width="${w}" height="${h}" fill="${P[Math.floor(r()*6)]}"/>`;x+=w+1}o+=`<rect y="${y+112}" width="800" height="10" fill="#2e1c10"/>`});return o+'<rect y="480" width="800" height="120" fill="#6b4426"/>'},
+lab:()=>`<rect width="800" height="600" fill="#cfd8df"/><rect x="90" y="70" width="620" height="300" rx="8" fill="#1f3b34" stroke="#7a5a3a" stroke-width="10"/><g fill="#e8f0e8" font-family="Georgia,serif" font-size="46" opacity=".85"><text x="150" y="160">E = mc²</text><text x="150" y="240" font-size="34">F = ma</text><text x="150" y="310" font-size="30">a² + b² = c²</text></g><path d="M470 120 q60 -40 120 0 t120 0" stroke="#e8f0e8" fill="none" stroke-width="3" opacity=".7"/><rect x="90" y="368" width="620" height="10" fill="#7a5a3a"/><rect y="480" width="800" height="120" fill="#aeb6bd"/>`,
+renaissance:()=>`<rect width="800" height="600" fill="#d9c4a0"/><defs><clipPath id="w"><path d="M230 480 V200 Q230 80 400 80 Q570 80 570 200 V480Z"/></clipPath></defs><g clip-path="url(#w)"><rect x="200" y="60" width="400" height="420" fill="#a8d6f0"/>${CL(330,170,.8)}<path d="M200 380 Q300 320 400 380 T600 370 V480 H200Z" fill="#7fa05a"/><path d="M200 420 Q320 370 440 420 T600 410 V480 H200Z" fill="#5f8a44"/><ellipse cx="430" cy="365" rx="8" ry="30" fill="#2f4a2a"/></g><path d="M230 480 V200 Q230 80 400 80 Q570 80 570 200 V480" fill="none" stroke="#8a7757" stroke-width="12"/><rect x="130" y="120" width="40" height="360" fill="#cdb88e"/><rect x="630" y="120" width="40" height="360" fill="#cdb88e"/>${[...Array(10)].map((_,i)=>[0,1].map(j=>`<rect x="${i*80}" y="${480+j*60}" width="80" height="60" fill="${(i+j)%2?"#b5a182":"#8f7a55"}"/>`).join("")).join("")}`,
+city:()=>{const r=RN(5);let o=G("#1b2a52","#f08a5a")+'<circle cx="620" cy="360" r="60" fill="#ffd9a0" opacity=".7"/>';for(let x=-10;x<800;){const w=40+r()*50,h=130+r()*230;o+=`<rect x="${x}" y="${500-h}" width="${w}" height="${h}" fill="#161a30"/>`;for(let k=0;k<h/26;k++)for(let j=0;j<w/16;j++)if(r()>.55)o+=`<rect x="${x+6+j*14}" y="${500-h+8+k*22}" width="6" height="8" fill="#ffd36e" opacity=".8"/>`;x+=w+6}return o+'<rect y="500" width="800" height="100" fill="#1b2038"/>'},
+ancient:()=>G("#8ec9f0","#f6efe0")+HL("#9bb08a",420,22)+`<path d="M120 190 L400 100 L680 190Z" fill="#efe8d8" stroke="#cfc6b2" stroke-width="3"/><rect x="120" y="190" width="560" height="20" fill="#e6dec9"/>${[...Array(6)].map((_,i)=>{const x=150+i*100;return`<rect x="${x}" y="210" width="38" height="260" fill="#f3eddc"/><rect x="${x-5}" y="200" width="48" height="14" fill="#e6dec9"/><path d="M${x+12} 214 V468 M${x+26} 214 V468" stroke="#d8cfb8" stroke-width="2"/>`}).join("")}<rect x="100" y="470" width="600" height="14" fill="#e6dec9"/><rect y="484" width="800" height="116" fill="#d9cfb8"/>`,
+egypt:()=>G("#f7c873","#f3e2b4")+`<circle cx="620" cy="250" r="70" fill="#fff0c0" opacity=".8"/><path d="M120 470 L330 250 L540 470Z" fill="#d9b36a"/><path d="M330 250 L540 470 L420 470Z" fill="#b9914d"/><path d="M450 470 L580 330 L710 470Z" fill="#d1aa5e"/><path d="M580 330 L710 470 L640 470Z" fill="#b08a48"/>`+HL("#e8c27a",480,30)+`<rect y="500" width="800" height="100" fill="#e0be78"/>${PM(90,500)}${PM(730,500)}`,
+observatory:()=>G("#070b22","#2a3a6b")+ST(60,3)+`<circle cx="640" cy="130" r="46" fill="#f4f0d8"/>`+HL("#12183a",470,20)+`<path d="M200 490 V410 Q200 310 300 310 Q400 310 400 410 V490Z" fill="#2b3558"/><path d="M285 310 L315 310 L335 490 L265 490Z" fill="#0b1030" opacity=".6"/><path d="M470 490 L560 340" stroke="#8a93b8" stroke-width="12" stroke-linecap="round"/><rect y="490" width="800" height="110" fill="#10162f"/>`};
+function setScene(n){$("stage").classList.toggle("seat",["oriental","library","renaissance","castle","observatory"].includes(n));$("scene").innerHTML='<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">'+(SCN[n]||SCN.theatre)()+'</svg>'}
+const BROWS={neutral:"M92 90 Q104 84 114 89 M126 89 Q136 84 148 90",happy:"M92 88 Q104 80 114 86 M126 86 Q136 80 148 88",excited:"M92 84 Q104 76 114 82 M126 82 Q136 76 148 84",sad:"M92 93 Q103 90 114 84 M126 84 Q137 90 148 93",angry:"M92 85 Q103 88 114 94 M126 94 Q137 88 148 85",thoughtful:"M92 90 Q104 84 114 89 M126 83 Q136 76 148 82"};
+function MOUTH(m){const f="#7a2a2a",l=d=>`<path class="mouth" d="${d}" stroke="${f}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+switch(m){case"happy":return`<path class="mouth" d="M106 131 Q120 148 134 131 Q120 137 106 131Z" fill="${f}" stroke="${f}" stroke-width="2" stroke-linejoin="round"/>`;
+case"excited":return`<ellipse class="mouth" cx="120" cy="137" rx="9" ry="7" fill="${f}"/>`;
+case"sad":return l("M108 141 Q120 131 132 141");
+case"angry":return`<path class="mouth" d="M109 138 H131" stroke="${f}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+case"thoughtful":return l("M110 138 Q122 133 131 138");
+default:return`<ellipse class="mouth" cx="120" cy="135" rx="8" ry="3.6" fill="${f}"/>`}}
+const FIG=[{az:"Nizami Gəncəvi",en:"Nizami Ganjavi",ru:"Низами Гянджеви"},{az:"Şah İsmayıl Xətai",en:"Shah Ismail Khatai",ru:"Шах Исмаил Хатаи"},{az:"Füzuli",en:"Fuzuli",ru:"Физули"},{az:"Məhəmməd Əmin Rəsulzadə",en:"Mammad Amin Rasulzade",ru:"Мамед Эмин Расулзаде"},{az:"Üzeyir Hacıbəyov",en:"Uzeyir Hajibeyov",ru:"Узеир Гаджибеков"},{az:"Nəsirəddin Tusi",en:"Nasir al-Din Tusi",ru:"Насир ад-Дин Туси"},{az:"Atilla",en:"Attila the Hun",ru:"Аттила"},{az:"Kleopatra",en:"Cleopatra",ru:"Клеопатра"},{az:"Napoleon Bonapart",en:"Napoleon Bonaparte",ru:"Наполеон Бонапарт"},{az:"Mustafa Kamal Atatürk",en:"Mustafa Kemal Ataturk",ru:"Мустафа Кемаль Ататюрк"},{az:"Leonardo da Vinçi",en:"Leonardo da Vinci",ru:"Леонардо да Винчи"},{az:"Albert Eynşteyn",en:"Albert Einstein",ru:"Альберт Эйнштейн"}];
+function renderChips(){const c=$("chips");c.textContent="";FIG.forEach(f=>{const b=document.createElement("button");b.textContent=f[lang];b.onclick=()=>{if(busy||mode!=="pick")return;$("inp").value=f[lang];onSend()};c.append(b)})}
+function setMode(m){mode=m;$("chips").style.display=m==="pick"?"flex":"none";$("stage").classList.toggle("chat",m==="chat");if(m==="chat")draw(MED,false);setTail(m==="chat"?"f":"c")}
+const HK="cwh_hist";let convId=null;
+function loadH(){try{return JSON.parse(localStorage.getItem(HK)||"[]")}catch(e){return[]}}
+function saveH(a){try{localStorage.setItem(HK,JSON.stringify(a.slice(0,8)))}catch(e){}}
+function saveConv(){if(!convId||hist.length<2)return;const a=loadH().filter(c=>c.id!==convId);a.unshift({id:convId,ts:Date.now(),lang,prof,greet,hist});saveH(a);renderHist()}
+function renderHist(){const h=$("hp"),a=loadH();h.textContent="";
+if(!a.length){const m=document.createElement("small");m.textContent=T("hempty");h.append(m);return}
+a.forEach(c=>{const d=document.createElement("div");d.className="it";const l=document.createElement("span");l.textContent=c.prof.name+" ";const s=document.createElement("small");s.textContent=new Date(c.ts).toLocaleString(lang==="az"?"az-AZ":lang==="ru"?"ru-RU":"en-US",{dateStyle:"short",timeStyle:"short"});l.append(s);const x=document.createElement("button");x.className="x";x.textContent="✕";x.onclick=e=>{e.stopPropagation();saveH(loadH().filter(z=>z.id!==c.id));renderHist()};d.append(l,x);d.onclick=()=>restore(c);h.append(d)});
+const k=document.createElement("button");k.className="clr";k.textContent=T("hclear");k.onclick=()=>{saveH([]);renderHist()};h.append(k)}
+async function restore(c){if(busy)return;busy=true;stopTalk();if(ctrl)ctrl.abort();$("hp").classList.remove("on");$("cloud").style.visibility="hidden";await curtain(true);
+if(c.lang&&c.lang!==lang&&I18N[c.lang]){lang=c.lang;try{localStorage.setItem("lang",lang)}catch(e){}}
+prof=c.prof;hist=c.hist.slice();greet=c.greet;convId=c.id;setMode("chat");applyLang();setScene(prof.scene);draw(MED,false);draw(prof,false);$("who").textContent=prof.name+(prof.years?" · "+prof.years:"");$("last").textContent="";
+const la=[...hist].reverse().find(x=>x.role==="assistant");const txt=la?la.content.replace(/^\s*\[\w+\]\s*/,""):greet;
+$("cloud").style.visibility="visible";await curtain(false);show(txt,false);busy=false;$("btn").disabled=false}
 async function onSend(){const t=$("inp").value.trim();if(!t||busy)return;
 if(!sample){$("warn").textContent=T("noai");return}
 $("inp").value="";stopTalk();busy=true;$("btn").disabled=true;ctrl=new AbortController();setTimeout(c=>c.abort(),80000,ctrl);$("last").textContent=T("you")+t;
 try{if(mode==="pick"){
  $("cloud").style.visibility="hidden";setTalk(false);await curtain(true);
  let p;try{p=await summon(t)}catch(e){await curtain(false);$("cloud").style.visibility="visible";throw e}
- if(!p.valid||!p.name){draw(MED,false);$("who").textContent="";$("cloud").style.visibility="visible";await curtain(false);show(T("unk"),false);talk(T("unk"),MED)}
- else{prof=p;hist=[];greet=p.greeting||"Salam!";draw(p,false);$("who").textContent=p.name+(p.years?" · "+p.years:"");$("cloud").style.visibility="visible";await curtain(false);mode="chat";show(greet,false);talk(greet,p);$("inp").placeholder=T("ph2")}
+ if(!p.valid||!p.name){setScene("theatre");draw({...MED,mood:"sad"},false);$("who").textContent="";$("cloud").style.visibility="visible";await curtain(false);show(T("unk"),false);talk(T("unk"),MED)}
+ else{prof=p;hist=[];convId=Date.now();greet=p.greeting||"Salam!";$("stage").classList.add("chat");setScene(p.scene);draw(MED,false);draw({...p,mood:"happy"},false);$("who").textContent=p.name+(p.years?" · "+p.years:"");$("cloud").style.visibility="visible";await curtain(false);setMode("chat");show(greet,false);talk(greet,p);$("inp").placeholder=T("ph2")}
 }else{
- hist.push({role:"user",content:t});show("…");
- const pre="Sən "+prof.name+" rolunu oynayırsan. "+prof.persona+" Qaydalar: "+LN[lang]+" dilində, birinci şəxsdə, öz dövrünün ruhunda və danışıq tərzində cavab ver. Yalnız tarixən bilinən faktlara əsaslan, bilmədiyini uydurma. Dövrdən sonrakı şeylər sənə naməlumdur, maraqla qarşıla. 2-5 cümlə yaz. Rolu pozma. Artıq salamlaşmısan: «"+greet+"».\n\nİstifadəçi ilə söhbət:\n";
+ hist.push({role:"user",content:t});draw({...prof,mood:"thoughtful"},false);show(t,false);const asked=talk(t,MED,"m");
+ const pre="Sən "+prof.name+" rolunu oynayırsan. "+prof.persona+" Qaydalar: "+LN[lang]+" dilində, birinci şəxsdə, öz dövrünün ruhunda və danışıq tərzində cavab ver. Yalnız tarixən bilinən faktlara əsaslan, bilmədiyini uydurma. Dövrdən sonrakı şeylər sənə naməlumdur, maraqla qarşıla. 2-5 cümlə yaz. Hər cavabın ƏN əvvəlinə həmin cavabın əhval-ruhiyyəsini bildirən tək etiket qoy: [neutral], [happy], [sad], [excited], [angry] və ya [thoughtful]. Rolu pozma. Artıq salamlaşmısan: «"+greet+"».\n\nİstifadəçi ilə söhbət:\n";
  const msgs=hist.map((h,i)=>i===0?{role:"user",content:pre+h.content}:h);
- try{const r=await sample(msgs,{cache:false,signal:ctrl.signal,onText:({text})=>show(text,true)});show(r.text,false);talk(r.text,prof);hist.push({role:"assistant",content:r.text})}catch(e){hist.pop();throw e}
-}}catch(e){console.error(e);setTalk(false);$("cloud").style.visibility="visible";show(e&&e.code==="not_granted"?T("denied"):e&&e.code==="rate_limited"?T("rate"):T("err")+(e?" ["+(e.info||(e.name+": "+e.message))+"]":""));if($("stage").classList.contains("closed"))await curtain(false)}
+ try{let rDone=false;const reqP=sample(msgs,{cache:false,signal:ctrl.signal}).then(x=>{rDone=true;return x});reqP.catch(()=>{});await asked;if(!rDone)show("…",false);const r=await reqP;const mm=/^\s*\[(neutral|happy|sad|excited|angry|thoughtful)\]\s*/i.exec(r.text);const clean=mm?r.text.slice(mm[0].length):r.text;draw({...prof,mood:mm?mm[1].toLowerCase():"neutral"},false);show(clean,false);talk(clean,prof,"f");hist.push({role:"assistant",content:r.text});saveConv()}catch(e){hist.pop();throw e}
+}}catch(e){console.error(e);stopTalk();setTalk(false);$("stage").classList.toggle("chat",mode==="chat");if(mode==="chat")draw(prof,false);$("cloud").style.visibility="visible";show(e&&e.code==="nobackend"?T("nobe"):e&&e.code==="not_granted"?T("denied"):e&&e.code==="rate_limited"?T("rate"):T("err")+(e?" ["+(e.info||(e.name+": "+e.message))+"]":""));if($("stage").classList.contains("closed"))await curtain(false)}
 busy=false;$("btn").disabled=false;$("inp").focus()}
-async function reset(){if(busy)return;busy=true;if(ctrl)ctrl.abort();$("cloud").style.visibility="hidden";await curtain(true);prof=MED;mode="pick";hist=[];draw(MED,false);$("who").textContent="";$("last").textContent="";$("inp").placeholder=T("ph1");$("cloud").style.visibility="visible";await curtain(false);show(T("greet"),false);talk(T("greet"),MED);busy=false;$("btn").disabled=false}
+async function reset(){if(busy)return;busy=true;if(ctrl)ctrl.abort();$("cloud").style.visibility="hidden";await curtain(true);prof=MED;setMode("pick");convId=null;hist=[];setScene("theatre");draw(MED,false);$("who").textContent="";$("last").textContent="";$("inp").placeholder=T("ph1");$("cloud").style.visibility="visible";await curtain(false);show(T("greet"),false);talk(T("greet"),MED);busy=false;$("btn").disabled=false}
 $("btn").onclick=onSend;$("back").onclick=reset;$("inp").addEventListener("keydown",e=>{if(e.key==="Enter")onSend()});
-draw(MED,true);applyLang();show(T("greet"),true);setTimeout(()=>setTalk(false),1800);document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));$("snd").onclick=()=>{voiceOn=!voiceOn;$("snd").textContent=voiceOn?"🔊":"🔇";if(!voiceOn)stopTalk()};if(SS)SS.getVoices();
-async function callApi(messages,signal,json){const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages,json:!!json}),signal});if(!r.ok){let d={};try{d=await r.json()}catch(x){}const e=new Error("api");e.code=r.status===429?"rate_limited":"error";e.info=r.status+" "+(d.error||"")+(d.status?" "+d.status:"");throw e}return(await r.json()).text}
+draw(MED,true);applyLang();setMode("pick");setScene("theatre");renderHist();$("hbtn").onclick=()=>{renderHist();$("hp").classList.toggle("on")};show(T("greet"),true);setTimeout(()=>setTalk(false),1800);document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));$("snd").onclick=()=>{voiceOn=!voiceOn;$("snd").textContent=voiceOn?"🔊":"🔇";if(!voiceOn)stopTalk()};if(SS)SS.getVoices();
+const abortable=(pr,sig)=>sig?Promise.race([pr,new Promise((_,j)=>sig.addEventListener("abort",()=>j(new DOMException("aborted","AbortError"))))]):pr;
+async function viaClaude(messages){const t=messages.map(m=>(m.role==="user"?"User: ":"Assistant: ")+m.content).join("\n\n");return await window.claude.complete(t)}
+async function callApi(messages,signal,json){let r=null,d=null;
+try{r=await abortable(fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages,json:!!json})}),signal);d=JSON.parse(await abortable(r.text(),signal))}catch(x){if(x&&x.name==="AbortError")throw x}
+if(r&&r.ok&&d&&typeof d.text==="string"&&d.text)return d.text;
+if(r&&!r.ok&&d&&d.error){const e=new Error("api");e.code=r.status===429?"rate_limited":"error";e.info=r.status+" "+d.error+(d.status?" "+d.status:"");throw e}
+if(window.claude&&window.claude.complete)return await viaClaude(messages);
+if(r){const e=new Error("api");e.code="error";e.info=r.status+" bad_response";throw e}
+const e=new Error("nobackend");e.code="nobackend";throw e}
 sample=async(m,o={})=>{const t=await callApi(m,o.signal);if(o.onText)o.onText({text:t});return{text:t}};
-sample.json=async(p,o={})=>{for(let i=0;;i++){try{const t=await callApi([{role:"user",content:p}],o.signal,true);return JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1))}catch(e){if(i||(e&&e.code==="rate_limited"))throw e}}};
+sample.json=async(p,o={})=>{for(let i=0;;i++){try{const t=await callApi([{role:"user",content:p}],o.signal,true);const a=t.indexOf("{"),b=t.lastIndexOf("}");if(a<0||b<a)throw new Error("no JSON: "+String(t).slice(0,80));return JSON.parse(t.slice(a,b+1))}catch(e){if(i||(e&&e.code==="rate_limited"))throw e}}};
 </script>
 </body>
 </html>
