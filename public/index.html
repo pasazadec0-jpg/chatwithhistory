@@ -2,168 +2,506 @@
 <html lang="az">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ChatWithHistory</title>
-<meta name="theme-color" content="#0b0c16">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%8F%B3%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>ChatWithHistory — tarixi şəxsiyyətlərlə söhbət</title>
+<meta name="description" content="Tarixi şəxsiyyətləri səhnəyə dəvət edin və onlarla söhbət edin: Nizami, Füzuli, Napoleon, Kleopatra və başqaları. Azərbaycan, ingilis və rus dillərində.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ChatWithHistory — tarixi şəxsiyyətlərlə söhbət">
+<meta property="og:description" content="İstənilən tarixi şəxsiyyəti səhnəyə dəvət edin və ona sual verin.">
+<meta name="theme-color" content="#f4f0e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#100e13" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%237a1c38'/%3E%3Cpath d='M12.5 9h15M12.5 31h15' stroke='%23f0cf8a' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M14 9.5c0 6 6 7.6 6 10.5s-6 4.5-6 10.5M26 9.5c0 6-6 7.6-6 10.5s6 4.5 6 10.5' stroke='%23f0cf8a' stroke-width='2' fill='none'/%3E%3Cpath d='M16.3 13.5h7.4c-.9 2.3-3.7 3.4-3.7 5-.1-1.6-2.8-2.7-3.7-5ZM15.6 29c.8-2.7 4.4-3.6 4.4-5.6 0 2 3.6 2.9 4.4 5.6Z' fill='%23e7b85e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-:root{--bg:#eeece6;--card:rgba(255,255,255,.62);--card2:#faf8f3;--ink:#1d1c2c;--mute:#6b6a7b;--accent:#383a8a;--accent-ink:#fff;--brass:#b3873a;--line:rgba(29,28,44,.12);--line2:rgba(29,28,44,.24);--ring:rgba(56,58,138,.2);--meink:#fff;--cur:#4a0e22;--cur2:#7a1c38;--wall:#e8dcc0;--wall2:#bfa877;--glow1:rgba(56,58,138,.16);--glow2:rgba(179,135,58,.2);--sh:0 1px 2px rgba(20,18,40,.06),0 14px 34px -14px rgba(20,18,40,.28);--bubble:#fcfaf4;--bubble-ink:#1d1c2c;--bubble-line:rgba(34,30,50,.85);
---display:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Georgia,serif;--ui:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0c16;--card:rgba(255,255,255,.055);--card2:#171827;--ink:#ece7da;--mute:#9b99ae;--accent:#e4b968;--accent-ink:#1a1408;--brass:#e4b968;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.22);--ring:rgba(228,185,104,.22);--meink:#1a1408;--cur:#37091a;--cur2:#5e1630;--wall:#4a3c2b;--wall2:#2a2218;--glow1:rgba(92,96,220,.2);--glow2:rgba(228,185,104,.12);--sh:0 1px 2px rgba(0,0,0,.4),0 18px 40px -16px rgba(0,0,0,.7);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0b0c16;--card:rgba(255,255,255,.055);--card2:#171827;--ink:#ece7da;--mute:#9b99ae;--accent:#e4b968;--accent-ink:#1a1408;--brass:#e4b968;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.22);--ring:rgba(228,185,104,.22);--meink:#1a1408;--cur:#37091a;--cur2:#5e1630;--wall:#4a3c2b;--wall2:#2a2218;--glow1:rgba(92,96,220,.2);--glow2:rgba(228,185,104,.12);--sh:0 1px 2px rgba(0,0,0,.4),0 18px 40px -16px rgba(0,0,0,.7);color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh;position:relative;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 46% at 12% -4%,var(--glow1),transparent 72%),radial-gradient(48% 42% at 96% 6%,var(--glow2),transparent 72%),radial-gradient(70% 40% at 50% 112%,var(--glow1),transparent 70%)}
-.wrap{max-width:980px;margin:0 auto;padding:18px 14px 40px}
-.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;margin:0 2px 16px}
-h1{font-family:var(--display);font-weight:700;font-size:clamp(1.45rem,4.4vw,2.5rem);line-height:1.05;letter-spacing:-.012em;margin:0;text-align:left;color:var(--ink)}
-.lang{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--card);border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.lang button{padding:6px 13px;font-size:.74rem;font-weight:700;letter-spacing:.05em;background:transparent;color:var(--mute);border:0;border-radius:999px;box-shadow:none}
-.lang button:hover{color:var(--ink);filter:none;transform:none}
-.lang button.on{background:var(--accent);color:var(--accent-ink);box-shadow:0 4px 12px -4px var(--accent)}
-.stage{position:relative;height:clamp(500px,70vh,660px);height:clamp(500px,70svh,660px);border-radius:24px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 30%,var(--wall),var(--wall2));display:flex;flex-direction:column;align-items:center;justify-content:flex-end;box-shadow:0 0 0 1px var(--line),0 0 0 7px var(--card),0 44px 80px -40px rgba(12,8,28,.65),0 20px 32px -22px rgba(12,8,28,.45)}
-.stage:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,34%),rgba(255,236,190,.17),transparent 46%);transition:background .25s}
-.floor{position:absolute;left:0;right:0;bottom:0;height:56px;background:repeating-linear-gradient(90deg,#8a5a34 0 44px,#7a4d2b 44px 88px);box-shadow:inset 0 8px 14px rgba(0,0,0,.35)}
-.cloud{position:relative;z-index:2;width:min(86%,540px);margin:0 0 62px}
+/* ===== Rəng və şrift tokenləri (işıqlı tema) ===== */
+:root{
+--bg:#f4f0e8;--glow1:rgba(122,31,53,.10);--glow2:rgba(201,150,58,.16);
+--surface:#fffdf9;--surface-2:#f7f2e9;--surface-3:#efe7d9;
+--ink:#211b17;--ink-2:#4a4139;--mute:#6d6259;
+--line:rgba(74,48,28,.13);--line-2:rgba(74,48,28,.24);
+--accent:#7a1f35;--accent-ink:#fff;--accent-soft:rgba(122,31,53,.08);--ring:rgba(122,31,53,.2);
+--brass:#87621f;--danger:#a3262a;--danger-soft:rgba(163,38,42,.07);
+--frame:#fffdf9;
+--cur:#4a0e22;--cur2:#7a1c38;--wall:#e8dcc0;--wall2:#bfa877;
+--bubble:#fcfaf4;--bubble-ink:#1d1c2c;--bubble-line:rgba(34,30,50,.85);
+--sh-sm:0 1px 2px rgba(45,28,16,.06),0 3px 8px -4px rgba(45,28,16,.12);
+--sh:0 1px 2px rgba(45,28,16,.06),0 22px 44px -24px rgba(45,28,16,.32);
+--display:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Georgia,serif;
+--ui:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+--fig-font:var(--display);--fig-size:1.17rem;
+color-scheme:light}
+/* ===== Qaranlıq tema ===== */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+--bg:#100e13;--glow1:rgba(122,31,53,.24);--glow2:rgba(226,182,95,.07);
+--surface:#1a171e;--surface-2:#231f28;--surface-3:#2b2631;
+--ink:#f2ebdd;--ink-2:#d6cdbf;--mute:#a79d90;
+--line:rgba(255,240,220,.09);--line-2:rgba(255,240,220,.18);
+--accent:#e2b65f;--accent-ink:#1d1507;--accent-soft:rgba(226,182,95,.1);--ring:rgba(226,182,95,.2);
+--brass:#d9b061;--danger:#ff8f86;--danger-soft:rgba(255,143,134,.08);
+--frame:#1a171e;
+--cur:#37091a;--cur2:#5e1630;--wall:#4a3c2b;--wall2:#2a2218;
+--sh-sm:0 1px 2px rgba(0,0,0,.4),0 3px 8px -4px rgba(0,0,0,.5);
+--sh:0 1px 2px rgba(0,0,0,.4),0 24px 48px -24px rgba(0,0,0,.8);
+color-scheme:dark}}
+:root[data-theme="dark"]{
+--bg:#100e13;--glow1:rgba(122,31,53,.24);--glow2:rgba(226,182,95,.07);
+--surface:#1a171e;--surface-2:#231f28;--surface-3:#2b2631;
+--ink:#f2ebdd;--ink-2:#d6cdbf;--mute:#a79d90;
+--line:rgba(255,240,220,.09);--line-2:rgba(255,240,220,.18);
+--accent:#e2b65f;--accent-ink:#1d1507;--accent-soft:rgba(226,182,95,.1);--ring:rgba(226,182,95,.2);
+--brass:#d9b061;--danger:#ff8f86;--danger-soft:rgba(255,143,134,.08);
+--frame:#1a171e;
+--cur:#37091a;--cur2:#5e1630;--wall:#4a3c2b;--wall2:#2a2218;
+--sh-sm:0 1px 2px rgba(0,0,0,.4),0 3px 8px -4px rgba(0,0,0,.5);
+--sh:0 1px 2px rgba(0,0,0,.4),0 24px 48px -24px rgba(0,0,0,.8);
+color-scheme:dark}
+
+/* ===== Əsas ===== */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--ui);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55% 45% at 6% -6%,var(--glow1),transparent 70%),radial-gradient(45% 40% at 100% 0,var(--glow2),transparent 70%),radial-gradient(60% 40% at 50% 112%,var(--glow2),transparent 70%)}
+button,input,textarea,select{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== Karkas ===== */
+.app{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;max-width:1680px;margin:0 auto;padding:0 max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left))}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:62px;padding-top:env(safe-area-inset-top)}
+.brand{display:inline-flex;align-items:center;gap:10px;min-width:0;color:var(--ink);text-decoration:none;border-radius:12px}
+.brand .logo{width:34px;height:34px;flex:none;filter:drop-shadow(0 6px 10px rgba(74,14,34,.35))}
+.brand b{font:700 clamp(1.12rem,.85rem + 1.15vw,1.6rem)/1 var(--display);letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{display:flex;align-items:center;gap:6px;flex:none}
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-sm)}
+.seg button{border:0;background:none;color:var(--mute);font-size:.72rem;font-weight:700;letter-spacing:.06em;min-width:36px;height:32px;padding:0 10px;border-radius:999px;transition:background .2s,color .2s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:0 4px 12px -5px var(--accent)}
+.langsel{position:relative;display:none;align-items:center;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--sh-sm)}
+.langsel select{appearance:none;-webkit-appearance:none;height:100%;border:0;background:none;padding:0 26px 0 12px;font-size:.76rem;font-weight:700;letter-spacing:.06em;cursor:pointer;border-radius:12px}
+.langsel svg.i{position:absolute;right:7px;width:14px;height:14px;pointer-events:none;color:var(--mute)}
+.ib{position:relative;display:inline-grid;place-items:center;width:40px;height:40px;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);box-shadow:var(--sh-sm);transition:color .2s,border-color .2s,transform .15s}
+.ib:hover{color:var(--accent);border-color:var(--line-2)}
+.ib:active{transform:scale(.95)}
+.ib[aria-pressed="false"]{color:var(--mute)}
+.main{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.stage-wrap{position:relative;flex:none;height:clamp(360px,54svh,580px);padding:7px;min-width:0}
+.panel{display:flex;flex-direction:column;min-height:0;min-width:0}
+
+/* ===== Səhnə (orijinal üslub qorunub) ===== */
+.stage{position:relative;height:100%;border-radius:20px;overflow:hidden;isolation:isolate;container:stage/size;background:radial-gradient(ellipse at 50% 30%,var(--wall),var(--wall2));display:flex;flex-direction:column;align-items:center;justify-content:flex-end;box-shadow:0 0 0 1px var(--line),0 0 0 7px var(--frame),0 40px 70px -40px rgba(12,8,28,.55),0 18px 30px -22px rgba(12,8,28,.4)}
+.stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,34%),rgba(255,236,190,.17),transparent 46%);transition:background .25s}
+.stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse at 50% 55%,transparent 52%,rgba(6,4,16,.5));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.scene{position:absolute;inset:0;z-index:0}
+.scene svg{width:100%;height:100%;display:block}
+.cloud{position:relative;z-index:2;width:min(86cqw,560px);margin:0 0 60px;--tx:50%;--td:1}
 .cb{position:absolute;inset:0;filter:drop-shadow(1.5px 0 0 var(--bubble-line)) drop-shadow(-1.5px 0 0 var(--bubble-line)) drop-shadow(0 1.5px 0 var(--bubble-line)) drop-shadow(0 -1.5px 0 var(--bubble-line)) drop-shadow(0 16px 18px rgba(8,6,20,.3))}
 .cb i{position:absolute;background:var(--bubble);border-radius:50%}
 .cb i.bd{inset:0;border-radius:40px}
-.ct{position:relative;padding:22px 30px;max-height:min(26vh,220px);overflow-y:auto;color:var(--bubble-ink);font-family:var(--display);font-weight:600;font-size:1.22rem;line-height:1.38;white-space:pre-wrap;text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:74px;scrollbar-width:thin;scrollbar-color:rgba(29,28,44,.28) transparent}
-.ct span{display:block;margin:auto 0}
-.who{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:4;font-size:.8rem;font-weight:700;letter-spacing:.01em;color:#f6ecd0;background:rgba(16,14,28,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(232,200,128,.5);border-radius:999px;padding:5px 18px;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
-.who:empty{display:none}
-#char{position:relative;z-index:3;margin-bottom:-4px}
-svg.ch{display:block;width:min(46vw,210px);height:auto;filter:drop-shadow(0 16px 14px rgba(8,6,20,.38))}
-.duo{display:flex;align-items:flex-end;justify-content:center;gap:1vw;width:100%}
+.cb i.t1{left:calc(var(--tx) - 13px);bottom:-44px;width:26px;height:22px}
+.cb i.t2{left:calc(var(--tx) - 7px + var(--td) * 12px);bottom:-60px;width:15px;height:13px}
+.ct{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:70px;max-height:clamp(70px,calc(44cqh - 150px),260px);padding:20px 30px;overflow-y:auto;color:var(--bubble-ink);font:600 clamp(1.02rem,.88rem + .55cqw,1.3rem)/1.38 var(--display);white-space:pre-wrap;text-align:center;scrollbar-width:thin;scrollbar-color:rgba(29,28,44,.28) transparent}
+.stage.chat .ct{max-height:clamp(70px,calc(52cqh - 150px),260px)}
+.ct>span{display:block;margin:auto 0}
+.ct .dots{display:inline-flex;gap:8px;margin:auto;padding:10px 0;color:var(--bubble-ink)}
+.ct .dots i{width:11px;height:11px}
+.duo{position:relative;z-index:3;display:flex;align-items:flex-end;justify-content:center;gap:2.5cqw;width:100%;margin-bottom:-4px}
+.fig{position:relative}
+svg.ch{display:block;height:min(56cqh,72cqw,340px);width:auto;filter:drop-shadow(0 16px 14px rgba(8,6,20,.38))}
+.stage.chat svg.ch{height:min(48cqh,46cqw,300px)}
 .stage:not(.chat) #cf{display:none}
-.stage.chat svg.ch{width:min(37vw,190px)}
 .tbl{display:none}
 .stage.chat.seat .tbl{display:block;position:absolute;left:12%;right:12%;bottom:0;height:24%;z-index:4;background:linear-gradient(#a8733c,#5c3a1e);border-radius:14px 14px 0 0;border-top:3px solid #e2b97a;box-shadow:0 -10px 24px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.28)}
-.wait{position:absolute;inset:0;z-index:7;display:grid;place-items:center;color:#f6e7c6;font-family:var(--display);font-style:italic;font-weight:600;font-size:1.55rem;letter-spacing:.02em;text-shadow:0 2px 14px rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:opacity .6s}.stage.closed .wait{opacity:1}
+.think{display:none;position:absolute;left:56%;bottom:84%;z-index:6;align-items:center;padding:9px 13px;border-radius:16px;background:var(--bubble);color:var(--bubble-ink);border:1.5px solid var(--bubble-line);box-shadow:0 8px 16px rgba(8,6,20,.3)}
+.think::after{content:"";position:absolute;left:8px;bottom:-10px;width:9px;height:9px;border-radius:50%;background:var(--bubble);border:1.5px solid var(--bubble-line)}
+.who{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:4;max-width:calc(100% - 24px);padding:5px 18px;border-radius:999px;border:1px solid rgba(232,200,128,.5);background:rgba(16,14,28,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#f6ecd0;font-size:.8rem;font-weight:600;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
+.who:empty{display:none}
 .curt{position:absolute;top:0;bottom:0;width:51%;z-index:5;transition:transform 1s cubic-bezier(.7,0,.25,1);background:repeating-linear-gradient(90deg,rgba(0,0,0,.42) 0,transparent 18px,rgba(255,255,255,.09) 38px,transparent 54px,rgba(0,0,0,.42) 70px),linear-gradient(var(--cur2),var(--cur));box-shadow:inset 0 0 60px rgba(0,0,0,.5),0 0 30px rgba(0,0,0,.4)}
-.curt.l{left:0;transform:translateX(-100%);animation:openL 1.4s .25s cubic-bezier(.7,0,.25,1) backwards}.curt.r{right:0;transform:translateX(100%);animation:openR 1.4s .25s cubic-bezier(.7,0,.25,1) backwards}
+.curt.l{left:0;transform:translateX(-100%);animation:openL 1.4s .25s cubic-bezier(.7,0,.25,1) backwards}
+.curt.r{right:0;transform:translateX(100%);animation:openR 1.4s .25s cubic-bezier(.7,0,.25,1) backwards}
 @keyframes openL{from{transform:translateX(0)}}
 @keyframes openR{from{transform:translateX(0)}}
 .stage.closed .curt{transform:translateX(0)}
 .val{position:absolute;top:0;left:0;right:0;height:28px;z-index:6;background:linear-gradient(var(--cur2),var(--cur));border-bottom:3px solid #d9ad48;box-shadow:0 8px 18px rgba(0,0,0,.35)}
-.val:after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;margin-top:3px;background:radial-gradient(circle at 50% 0,var(--cur) 64%,transparent 66%) 0 0/34px 14px repeat-x;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
+.val::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;margin-top:3px;background:radial-gradient(circle at 50% 0,var(--cur) 64%,transparent 66%) 0 0/34px 14px repeat-x;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
+.wait{position:absolute;inset:0;z-index:7;display:grid;place-items:center;padding:24px;text-align:center;color:#f6e7c6;opacity:0;pointer-events:none;transition:opacity .6s}
+.stage.closed .wait{opacity:1}
+.w1{margin:0;font:italic 600 clamp(1.25rem,1rem + 1.2cqw,1.75rem)/1.25 var(--display);letter-spacing:.01em;text-shadow:0 2px 14px rgba(0,0,0,.7);text-wrap:balance}
+.w2{margin:8px 0 0;min-height:1.4em;font-size:.86rem;opacity:.85;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 .talk{animation:bob .5s infinite alternate ease-in-out}
 @keyframes bob{to{transform:translateY(-4px)}}
 .talk .mouth{animation:tk .22s infinite alternate;transform-box:fill-box;transform-origin:center}
 @keyframes tk{to{transform:scaleY(.3)}}
 .eye{animation:bl 4s infinite;transform-box:fill-box;transform-origin:center}
 @keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:8px;border-radius:22px;background:var(--card);border:1px solid var(--line);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:var(--sh);transition:border-color .2s,box-shadow .2s}
-.row:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px var(--ring),var(--sh)}
-input{flex:1 1 220px;min-width:0;font:inherit;font-size:1rem;padding:12px 14px;border:0;border-radius:14px;background:transparent;color:var(--ink);outline:0}
-input::placeholder{color:var(--mute);opacity:.85}
-button{font:inherit;font-weight:700;padding:11px 24px;border:0;border-radius:14px;background:var(--accent);color:var(--accent-ink);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 18px -8px var(--accent);transition:transform .18s ease,box-shadow .2s,filter .2s,background .2s,color .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
-button:active{transform:scale(.96)}
-button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
-button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-input:focus-visible{outline:0}
-@media (hover:hover){button:not(:disabled):hover{filter:brightness(1.08);transform:translateY(-1px)}button:not(:disabled):active{transform:scale(.96)}}
-button.alt{background:transparent;color:var(--ink);border:1px solid var(--line2);box-shadow:none}
-.row button.alt{width:46px;height:46px;padding:0;display:grid;place-items:center;font-size:1.05rem;background:var(--card2);border-color:var(--line)}
-@media (hover:hover){.row button.alt:not(:disabled):hover{border-color:var(--accent);color:var(--accent);filter:none}}
-.note{text-align:center;color:var(--mute);font-size:.78rem;max-width:56ch;margin:16px auto 0}
-.scene{position:absolute;inset:0;z-index:0}.scene svg{width:100%;height:100%;display:block}
-.stage .floor{display:none}
-.stage:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse at 50% 55%,transparent 52%,rgba(6,4,16,.5));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 0}
-.chips button{padding:8px 15px;font-size:.84rem;font-weight:600;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;box-shadow:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-@media (hover:hover){.chips button:not(:disabled):hover{border-color:var(--accent);color:var(--accent);background:var(--card2);filter:none;box-shadow:0 8px 18px -10px var(--accent)}}
-.hp{display:none;margin-top:12px;border:1px solid var(--line);border-radius:20px;background:var(--card);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);padding:6px 18px 10px;box-shadow:var(--sh)}
-.hp.on{display:block;animation:pop .3s cubic-bezier(.2,.8,.2,1)}
-@keyframes pop{from{opacity:0;transform:translateY(-8px) scale(.985)}}
-.hp .it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;font-weight:600;transition:color .2s}
-.hp .it:hover{color:var(--accent)}
-.hp small{color:var(--mute);font-weight:500;font-size:.8rem}
-.hp>small{display:block;padding:10px 0}
-.hp .x{width:30px;height:30px;padding:0;font-size:.78rem;background:transparent;color:var(--mute);border:1px solid var(--line);border-radius:50%;box-shadow:none;flex:none}
-.hp .x:hover{color:var(--ink);border-color:var(--line2)}
-.hp .clr{margin-top:8px;font-size:.8rem;font-weight:600;background:transparent;color:var(--mute);border:0;padding:6px 0;text-decoration:underline;text-underline-offset:3px;box-shadow:none}
-.last{color:var(--mute);font-size:.86rem;margin-top:10px;padding:0 6px;text-align:right;min-height:1.3em}
-.top{animation:rise .8s .05s cubic-bezier(.2,.8,.2,1) backwards}
-.stage{animation:rise .95s .12s cubic-bezier(.2,.8,.2,1) backwards}
-.last,.row,.chips,.note{animation:rise .8s .45s cubic-bezier(.2,.8,.2,1) backwards}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}}
-@media (min-width:860px){
-.wrap{padding:30px 24px 56px}
-.top{margin-bottom:22px}
-.cloud{width:min(80%,560px)}
-.ct{font-size:1.38rem;padding:24px 36px}
-svg.ch{width:min(46vw,270px)}
-.stage.chat svg.ch{width:min(37vw,235px)}
-.row{max-width:760px;margin-inline:auto}
-.hp{max-width:760px;margin-inline:auto}
+@container stage (max-height:519px){
+  .stage:not(.chat) svg.ch{height:min(40cqh,62cqw)}
+  .cloud{margin-bottom:50px}
+  .ct{max-height:max(70px,calc(60cqh - 92px));padding:14px 20px;font-size:clamp(.95rem,.85rem + .5cqw,1.15rem)}
 }
-@media (max-width:560px){
-.wrap{padding:12px 12px 32px}
-.top{flex-wrap:nowrap;gap:10px}
-h1{font-size:clamp(1.25rem,5.4vw,1.6rem);white-space:nowrap;min-width:0}
-.stage{height:clamp(480px,68vh,620px);height:clamp(480px,68svh,620px);border-radius:20px;box-shadow:0 0 0 1px var(--line),0 0 0 5px var(--card),0 30px 56px -30px rgba(12,8,28,.65)}
-.ct{padding:18px 20px;font-size:1.12rem}
-.wait{font-size:1.3rem}
-.row{padding:7px;border-radius:20px;margin-top:14px}
-input{flex:1 1 100%;padding:11px 10px}
-button{padding:11px 18px}
-#btn{flex:1 1 auto}
-.chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scroll-snap-type:x proximity;margin:14px -12px 0;padding:2px 12px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;scroll-snap-align:start}
-.last{text-align:center}
+@container stage (max-height:479px){
+  .stage.chat .cloud{display:none}
+  .stage.chat svg.ch{height:min(66cqh,44cqw,300px)}
+  .stage.chat.thinking .think{display:flex}
 }
-@media (max-width:360px){.lang button{padding:6px 10px}.who{font-size:.74rem}}
-@media (prefers-reduced-motion:reduce){.top,.stage,.last,.row,.chips,.note,.curt.l,.curt.r,.hp.on{animation:none!important}button,.stage:before{transition:none!important}}
+/* Səhnə üzərindəki düymələr */
+.stage-ui{position:absolute;inset:7px;z-index:8;pointer-events:none}
+.gbtn{pointer-events:auto;position:absolute;top:48px;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px 0 11px;border-radius:999px;border:1px solid rgba(255,232,190,.34);background:rgba(18,12,20,.55);color:#f7ecd2;font-size:.8rem;font-weight:600;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 20px -10px rgba(0,0,0,.7);transition:background .2s,transform .15s}
+.gbtn:hover{background:rgba(18,12,20,.75)}
+.gbtn:active{transform:scale(.96)}
+.gbtn svg.i{width:18px;height:18px}
+#swapBtn{left:12px}
+.app:not([data-mode="chat"]) #swapBtn{display:none}
+#cancelBtn{left:50%;top:auto;bottom:16%;transform:translateX(-50%);padding:0 18px;display:none}
+.stage-wrap.summoning #cancelBtn{display:inline-flex}
+
+/* ===== Seçim paneli ===== */
+.pick{padding:8px 2px 6px}
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+.eyebrow::before{content:"";width:22px;height:1.5px;background:currentColor;opacity:.75}
+.pick h1{margin:0;font:700 clamp(2rem,1.55rem + 1.5vw,2.75rem)/1.04 var(--display);letter-spacing:-.015em;text-wrap:balance}
+.lede{margin:10px 0 20px;max-width:46ch;color:var(--ink-2);text-wrap:pretty}
+.search{display:flex;align-items:center;gap:6px;padding:6px;border-radius:18px;background:var(--surface);border:1px solid var(--line-2);box-shadow:var(--sh-sm);transition:border-color .2s,box-shadow .2s}
+.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px var(--ring)}
+.search .si{margin-left:8px;color:var(--mute)}
+.search input{flex:1;min-width:0;height:44px;padding:0 4px;border:0;outline:0;background:none;font-size:1rem}
+.search input::placeholder,.composer textarea::placeholder{color:var(--mute);opacity:.85}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border:0;border-radius:13px;background:var(--accent);color:var(--accent-ink);font-weight:600;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 18px -10px var(--accent);transition:filter .2s,transform .15s,box-shadow .2s,background .2s}
+.btn:hover:not(:disabled){filter:brightness(1.08)}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn:disabled{opacity:.55;box-shadow:none}
+.btn.sm{height:36px;padding:0 13px;font-size:.84rem;border-radius:11px}
+.btn.sm svg.i{width:17px;height:17px}
+.btn.ghost{background:transparent;color:var(--ink-2);border:1px solid var(--line-2);box-shadow:none}
+.btn.ghost:hover:not(:disabled){filter:none;color:var(--accent);border-color:var(--accent)}
+.btn .spin{display:none;width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .8s linear infinite}
+.btn.loading .spin{display:inline-block}
+@keyframes spin{to{transform:rotate(1turn)}}
+.hint{min-height:1.5em;margin:8px 4px 0;font-size:.88rem;color:var(--mute)}
+.hint.bad{color:var(--danger)}
+.link{padding:0;border:0;background:none;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.sub{display:flex;align-items:center;gap:12px;margin:16px 0 12px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.sub::after{content:"";flex:1;height:1px;background:var(--line)}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,158px),1fr));gap:10px}
+.card{width:100%;height:100%;display:flex;align-items:center;gap:11px;padding:9px 12px 9px 9px;border-radius:16px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--sh-sm);text-align:left;transition:transform .18s,border-color .18s,box-shadow .18s}
+.card:hover:not([aria-disabled="true"]){transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:var(--sh)}
+.card[aria-disabled="true"]{opacity:.6;cursor:not-allowed}
+.card .tx{min-width:0}
+.card .nm{display:block;font-size:.93rem;font-weight:600;line-height:1.25}
+.card .rl{display:block;margin-top:3px;font-size:.76rem;line-height:1.3;color:var(--mute)}
+.card .yr{white-space:nowrap}
+.av{position:relative;flex:none;display:block;width:50px;height:50px;border-radius:50%;overflow:hidden;background:radial-gradient(120% 90% at 30% 12%,var(--a1,#7a5c3a),var(--a2,#2a1d14));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35),0 2px 6px -2px rgba(0,0,0,.35)}
+.av svg{display:block;width:100%;height:100%}
+.av .eye{animation-delay:var(--bd,0s)}
+.foot{display:flex;align-items:flex-start;gap:8px;margin:20px 2px 4px;font-size:.78rem;line-height:1.45;color:var(--mute)}
+.foot svg.i{width:16px;height:16px;margin-top:1px}
+
+/* ===== Söhbət paneli ===== */
+.chat{display:flex;flex-direction:column;height:100%;min-height:0}
+.chat-head{display:none;align-items:center;gap:12px;padding:14px 14px 14px 18px;border-bottom:1px solid var(--line)}
+.chat-head .av{width:44px;height:44px}
+.chat-head .hd{flex:1;min-width:0}
+.chat-head h2{margin:0;font:700 1.38rem/1.1 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-head .yrs{display:block;font-size:.8rem;color:var(--mute)}
+.logwrap{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
+.log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:14px;padding:14px 2px 12px;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
+.log:focus-visible{outline-offset:-2px;border-radius:12px}
+.msg{display:flex;gap:10px;max-width:min(94%,660px);align-items:flex-start}
+.msg.me{align-self:flex-end}
+.msg .col{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.msg.me .col{align-items:flex-end}
+.msg .av{width:34px;height:34px;margin-top:1px}
+.bub{padding:10px 14px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.msg.fig .bub{background:var(--surface);border:1px solid var(--line);border-top-left-radius:6px;font-family:var(--fig-font);font-size:var(--fig-size);font-weight:500;line-height:1.42;box-shadow:var(--sh-sm)}
+.msg.me .bub{background:var(--accent);color:var(--accent-ink);border-top-right-radius:6px}
+.msg.failed .bub{opacity:.6}
+.msg.in{animation:msgIn .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px)}}
+.acts{display:flex;gap:2px;margin:3px 0 0 2px;opacity:0;transition:opacity .15s}
+.msg.fig:hover .acts,.msg.fig:focus-within .acts,.msg.fig.last .acts{opacity:1}
+@media (hover:none){.acts{opacity:1}}
+.act{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 8px;border:0;border-radius:8px;background:none;color:var(--mute);font-size:.74rem;font-weight:600}
+.act svg.i{width:15px;height:15px}
+.act:hover{color:var(--accent);background:var(--accent-soft)}
+.notice{align-self:center;display:flex;align-items:flex-start;gap:8px;max-width:54ch;margin:0 0 2px;padding:9px 12px;border-radius:12px;border:1px dashed var(--line-2);font-size:.78rem;line-height:1.45;color:var(--mute)}
+.notice svg.i{width:16px;height:16px;margin-top:1px}
+.err{align-self:stretch;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border-radius:14px;background:var(--danger-soft);border:1px solid color-mix(in srgb,var(--danger) 30%,transparent);font-size:.88rem}
+.err>svg.i{color:var(--danger)}
+.err .et{flex:1;min-width:170px}
+.err small{display:block;margin-top:2px;font-size:.72rem;color:var(--mute)}
+.err.soft{background:none;border-style:dashed;border-color:var(--line-2)}
+.err.soft>svg.i{color:var(--mute)}
+.typing .bub{display:inline-flex;align-items:center;min-height:44px;color:var(--mute)}
+.slow{margin:4px 0 0 2px;font-size:.76rem;color:var(--mute)}
+.slow:empty{display:none}
+.dots{display:inline-flex;align-items:center;gap:5px}
+.dots i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.3;animation:dot 1.2s infinite ease-in-out}
+.dots i:nth-child(2){animation-delay:.15s}
+.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{opacity:.25;transform:none}40%{opacity:.9;transform:translateY(-3px)}}
+.newpill{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-size:.8rem;font-weight:600;box-shadow:var(--sh)}
+.newpill svg.i{width:16px;height:16px}
+.sugg{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
+.sugg::-webkit-scrollbar{display:none}
+.sugg:empty{display:none}
+.chip{flex:none;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);font-size:.82rem;font-weight:500;transition:border-color .2s,color .2s,background .2s}
+.chip:hover:not(:disabled){border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.chip:disabled{opacity:.5}
+.composer{display:flex;align-items:flex-end;gap:8px;padding:6px 6px 6px 16px;border-radius:20px;border:1px solid var(--line-2);background:var(--surface);box-shadow:var(--sh-sm);transition:border-color .2s,box-shadow .2s}
+.composer:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px var(--ring)}
+.composer textarea{flex:1;min-width:0;height:44px;min-height:44px;max-height:168px;padding:11px 0;border:0;outline:0;background:none;resize:none;font-size:1rem;line-height:1.4}
+.send{width:44px;padding:0;border-radius:14px;flex:none}
+.send.stop{background:var(--ink);color:var(--bg);box-shadow:none}
+.fine{display:flex;justify-content:space-between;gap:10px;min-height:18px;margin:6px 4px 0;font-size:.72rem;color:var(--mute)}
+.fine .cnt.warn{color:var(--danger);font-weight:600}
+@media (hover:none),(pointer:coarse){.kbd{display:none}.fine{min-height:0}}
+
+/* ===== Söhbət tarixçəsi ===== */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(12,8,16,.42);opacity:0;transition:opacity .25s}
+.scrim.on{opacity:1}
+.drawer{position:fixed;z-index:41;top:0;right:0;bottom:0;width:min(400px,100vw);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);background:var(--surface);border-left:1px solid var(--line);box-shadow:-24px 0 60px -30px rgba(0,0,0,.45);transform:translateX(102%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s}
+.drawer.on{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 14px 8px 20px}
+.dh h2{margin:0;font:700 1.55rem/1.1 var(--display)}
+.hl{flex:1;min-height:0;overflow-y:auto;list-style:none;margin:0;padding:4px 10px 10px}
+.hi{display:flex;align-items:center;gap:4px;border-radius:14px;transition:background .15s}
+.hi:hover{background:var(--surface-2)}
+.hi .open{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px;border:0;border-radius:14px;background:none;text-align:left}
+.hi .av{width:44px;height:44px}
+.hi .tx{flex:1;min-width:0}
+.hi .t{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-weight:600}
+.hi .t .nm{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hi time{flex:none;font-size:.74rem;font-weight:500;color:var(--mute)}
+.hi .p{display:block;margin-top:2px;font-size:.82rem;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hi .del{flex:none;display:grid;place-items:center;width:38px;height:38px;margin-right:4px;padding:0;border:0;border-radius:10px;background:none;color:var(--mute)}
+.hi .del:hover{color:var(--danger);background:var(--danger-soft)}
+.hi .del svg.i{width:18px;height:18px}
+.hempty{display:grid;justify-items:center;gap:6px;padding:40px 24px;text-align:center;color:var(--mute);font-size:.9rem}
+.hempty svg.i{width:36px;height:36px;stroke-width:1.4;opacity:.7}
+.hempty p{margin:0;max-width:30ch}
+.df{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 16px 20px;border-top:1px solid var(--line);font-size:.76rem;color:var(--mute)}
+.df p{margin:0}
+.btn.danger{color:var(--danger)}
+.btn.danger:hover:not(:disabled),.btn.danger.armed{color:var(--danger);border-color:var(--danger);background:var(--danger-soft)}
+.toast{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top));z-index:60;transform:translate(-50%,-10px);max-width:calc(100% - 32px);opacity:0;pointer-events:none;padding:9px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:.84rem;font-weight:600;box-shadow:var(--sh);transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ===== Giriş animasiyası ===== */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.bar{animation:rise .7s .05s cubic-bezier(.2,.8,.2,1) backwards}
+.stage-wrap{animation:rise .8s .1s cubic-bezier(.2,.8,.2,1) backwards}
+.panel{animation:rise .8s .28s cubic-bezier(.2,.8,.2,1) backwards}
+
+/* ===== Mobil: söhbət rejimi tətbiq kimi (səhnə yuxarıda, söhbət aşağıda) ===== */
+.app[data-mode="chat"]{height:100vh;height:100dvh;min-height:0}
+.app[data-mode="chat"] .main{overflow:hidden;padding-bottom:0}
+.app[data-mode="chat"] .stage-wrap{height:clamp(230px,35svh,420px)}
+.app[data-mode="chat"] .panel{flex:1}
+.app[data-mode="chat"] .composer{margin-top:2px}
+.app[data-mode="chat"] .fine{margin-bottom:max(8px,env(safe-area-inset-bottom))}
+@media (max-width:719.98px){
+  .app:not([data-mode="chat"]) .stage-wrap{height:clamp(300px,48svh,580px)}
+  .lede{margin:8px 0 16px}
+  .seg{display:none}
+  .langsel{display:inline-flex}
+  .ib{width:38px;height:38px}
+  .tools{gap:5px}
+}
+@media (max-width:369.98px){#themeBtn{display:none}}
+@media (max-width:640px){
+  .drawer{top:auto;left:0;width:auto;max-height:84dvh;border-left:0;border-top:1px solid var(--line);border-radius:22px 22px 0 0;transform:translateY(102%)}
+  .drawer::before{content:"";align-self:center;width:40px;height:4px;margin-top:8px;border-radius:999px;background:var(--line-2)}
+}
+/* Klaviatura açılanda və ya ekran alçaq olanda: səhnəni gizlət, kiçik başlıq göstər */
+@media (max-height:560px){
+  .app[data-mode="chat"] .stage-wrap{display:none}
+  .app[data-mode="chat"] .chat-head{display:flex;padding:8px 2px 10px}
+  .app[data-mode="chat"] .bar{min-height:52px}
+}
+
+/* ===== Geniş ekran: səhnə solda, panel sağda ===== */
+@media (min-width:1024px),(min-width:720px) and (orientation:landscape) and (max-height:620px){
+  .app{height:100vh;height:100dvh;min-height:560px}
+  .main{display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,36vw,540px);gap:22px;padding-bottom:20px}
+  .stage-wrap,.app[data-mode="chat"] .stage-wrap{display:block;height:auto;min-height:0}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh);overflow:hidden}
+  .pick{height:100%;overflow-y:auto;padding:30px 30px 22px}
+  .app[data-mode="chat"] .main{padding-bottom:20px}
+  .app[data-mode="chat"] .chat-head{display:flex;padding:14px 14px 14px 18px}
+  .app[data-mode="chat"] .bar{min-height:62px}
+  #swapBtn{display:none!important}
+  .log{padding:18px 18px 12px}
+  .msg.fig .bub{background:var(--surface-2);box-shadow:none}
+  .sugg{flex-wrap:wrap;overflow:visible;padding:0 18px 10px;-webkit-mask-image:none;mask-image:none}
+  .composer{margin:0 14px}
+  .app[data-mode="chat"] .fine{margin:6px 18px 12px}
+}
+/* Alçaq geniş ekran (telefon üfüqi, kiçik noutbuk pəncərəsi): hər şey bir ekrana sığsın */
+@media (min-width:720px) and (orientation:landscape) and (max-height:620px){
+  .app{min-height:0}
+  .main{gap:14px;padding-bottom:10px}
+  .app[data-mode="chat"] .main{padding-bottom:10px}
+  .pick{padding:18px 20px 14px}
+  .app[data-mode="chat"] .chat-head{padding:8px 12px 8px 14px}
+  .log{padding:12px 14px 8px}
+  .sugg{flex-wrap:nowrap;overflow-x:auto;padding:2px 14px 8px;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
+  .composer{margin:0 10px}
+  .app[data-mode="chat"] .fine{margin:4px 14px 8px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <h1 id="h1">⏳ ChatWithHistory</h1>
-    <div class="lang"><button data-l="az">AZ</button><button data-l="en">EN</button><button data-l="ru">RU</button></div>
-  </header>
-  <div class="stage" id="stage">
-    <div class="scene" id="scene"></div><div class="floor"></div>
-    <div class="cloud" id="cloud">
-      <div class="cb"><i class="bd"></i>
-        <i style="left:2%;top:-26px;width:26%;height:62px"></i><i style="left:22%;top:-38px;width:28%;height:74px"></i><i style="left:46%;top:-42px;width:30%;height:80px"></i><i style="left:70%;top:-28px;width:28%;height:64px"></i>
-        <i style="left:4%;bottom:-24px;width:28%;height:56px"></i><i style="left:28%;bottom:-30px;width:30%;height:62px"></i><i style="left:54%;bottom:-26px;width:28%;height:56px"></i><i style="left:74%;bottom:-22px;width:26%;height:52px"></i>
-        <i style="left:-18px;top:16%;width:60px;height:66%"></i><i style="right:-18px;top:16%;width:60px;height:66%"></i>
-        <i style="left:calc(var(--tx,50%) - 10px);bottom:-44px;width:26px;height:22px"></i><i style="left:calc(var(--tx,50%) + 6px);bottom:-60px;width:15px;height:13px"></i>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-hist" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6L3.5 8.5"/><path d="M3.5 3.5v5h5"/><path d="M12 7.5V12l3.2 2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M11 5 6.5 9H3.5v6h3l4.5 4V5Z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6.5 9H3.5v6h3l4.5 4V5Z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5.5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 3.5v5h-5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 20.5v-5h5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M15 9V6.2A2.2 2.2 0 0 0 12.8 4H6.2A2.2 2.2 0 0 0 4 6.2v6.6A2.2 2.2 0 0 0 6.2 15H9"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V13M12 16.3v.2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-retry" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6L3.5 8.5"/><path d="M3.5 3.5v5h5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+<noscript><p style="padding:16px;text-align:center">ChatWithHistory JavaScript tələb edir. / This site needs JavaScript.</p></noscript>
+
+<div class="app" id="app" data-mode="pick">
+  <header class="bar">
+    <a class="brand" href="/">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93284a"/><stop offset="1" stop-color="#4a0e22"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lgA)"/><path d="M12.5 9h15M12.5 31h15" stroke="#f0cf8a" stroke-width="2.2" stroke-linecap="round"/><path d="M14 9.5c0 6 6 7.6 6 10.5s-6 4.5-6 10.5M26 9.5c0 6-6 7.6-6 10.5s6 4.5 6 10.5" stroke="#f0cf8a" stroke-width="1.9" fill="none"/><path d="M16.3 13.5h7.4c-.9 2.3-3.7 3.4-3.7 5-.1-1.6-2.8-2.7-3.7-5ZM15.6 29c.8-2.7 4.4-3.6 4.4-5.6 0 2 3.6 2.9 4.4 5.6Z" fill="#e7b85e"/></svg>
+      <b>ChatWithHistory</b>
+    </a>
+    <div class="tools">
+      <div class="seg" id="langSeg" role="group" data-t-label="lang">
+        <button type="button" data-l="az" lang="az">AZ</button><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="ru" lang="ru">RU</button>
       </div>
-      <div class="ct" id="ct"><span id="tx">…</span></div>
+      <label class="langsel"><span class="sr-only" data-t="lang"></span><select id="langSel"><option value="az">AZ</option><option value="en">EN</option><option value="ru">RU</option></select><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></label>
+      <button type="button" class="ib" id="sndBtn" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-vol"/></svg></button>
+      <button type="button" class="ib" id="themeBtn"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <button type="button" class="ib" id="histBtn" aria-controls="drawer" aria-expanded="false" data-t-label="hist"><svg class="i" aria-hidden="true"><use href="#i-hist"/></svg></button>
     </div>
-    <div class="duo" id="char"><div id="cm"></div><div id="cf"></div><div class="tbl"></div></div>
-    <div class="who" id="who"></div>
-    <div class="curt l"></div><div class="curt r"></div><div class="val"></div><div class="wait" id="wait"></div>
-  </div>
-  <div class="last" id="last"></div>
-  <div class="row"><input id="inp" placeholder="Şəxsiyyətin adını yazın…" autocomplete="off"><button id="btn">Göndər</button><button class="alt" id="back" title="Başqa şəxsiyyət">↺</button><button class="alt" id="snd" title="Səs">🔊</button><button class="alt" id="hbtn" title="Son söhbətlər">🕘</button></div>
-  <div class="chips" id="chips"></div><div class="hp" id="hp"></div>
-  <p class="note" id="warn">Cavablar süni intellekt tərəfindən canlandırılır və tam dəqiq olmaya bilər.</p>
+  </header>
+
+  <main class="main">
+    <section class="stage-wrap" id="stageWrap">
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="scene" id="scene"></div>
+        <div class="cloud" id="cloud">
+          <div class="cb"><i class="bd"></i>
+            <i style="left:2%;top:-26px;width:26%;height:62px"></i><i style="left:22%;top:-38px;width:28%;height:74px"></i><i style="left:46%;top:-42px;width:30%;height:80px"></i><i style="left:70%;top:-28px;width:28%;height:64px"></i>
+            <i style="left:4%;bottom:-24px;width:28%;height:56px"></i><i style="left:28%;bottom:-30px;width:30%;height:62px"></i><i style="left:54%;bottom:-26px;width:28%;height:56px"></i><i style="left:74%;bottom:-22px;width:26%;height:52px"></i>
+            <i style="left:-18px;top:16%;width:60px;height:66%"></i><i style="right:-18px;top:16%;width:60px;height:66%"></i>
+            <i class="t1"></i><i class="t2"></i>
+          </div>
+          <div class="ct" id="ct"><span>…</span></div>
+        </div>
+        <div class="duo" id="char">
+          <div class="fig" id="cm"></div>
+          <div class="fig" id="cf"><div id="cfv"></div><div class="think"><span class="dots"><i></i><i></i><i></i></span></div></div>
+          <div class="tbl"></div>
+        </div>
+        <div class="who" id="who"></div>
+        <div class="curt l"></div><div class="curt r"></div><div class="val"></div>
+        <div class="wait"><div><p class="w1" id="w1"></p><p class="w2" id="w2"></p></div></div>
+      </div>
+      <div class="stage-ui">
+        <button type="button" class="gbtn" id="swapBtn"><svg class="i" aria-hidden="true"><use href="#i-swap"/></svg><span data-t="another"></span></button>
+        <button type="button" class="gbtn" id="cancelBtn" data-t="cancel"></button>
+      </div>
+    </section>
+
+    <section class="panel" id="panel">
+      <div class="view pick" id="pickView">
+        <p class="eyebrow" data-t="eyebrow"></p>
+        <h1 data-t="h1"></h1>
+        <p class="lede" data-t="lede"></p>
+        <form class="search" id="pickForm" autocomplete="off">
+          <svg class="i si" aria-hidden="true"><use href="#i-search"/></svg>
+          <label class="sr-only" for="nameInp" data-t="nameLabel"></label>
+          <input id="nameInp" name="name" maxlength="80" enterkeyhint="go" autocomplete="off" spellcheck="false" data-t-ph="namePh">
+          <button class="btn" id="inviteBtn" type="submit"><span class="spin" aria-hidden="true"></span><span data-t="invite"></span></button>
+        </form>
+        <p class="hint" id="hint" role="status"></p>
+        <h2 class="sub" data-t="popular"></h2>
+        <ul class="cards" id="cards"></ul>
+        <p class="foot"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span data-t="footNote"></span></p>
+      </div>
+
+      <div class="view chat" id="chatView" hidden>
+        <div class="chat-head">
+          <span class="av" id="chAv" aria-hidden="true"></span>
+          <div class="hd"><h2 id="chName"></h2><span class="yrs" id="chYears"></span></div>
+          <button type="button" class="btn ghost sm" id="swapBtn2"><svg class="i" aria-hidden="true"><use href="#i-swap"/></svg><span data-t="another"></span></button>
+        </div>
+        <div class="logwrap">
+          <div class="log" id="log" role="log" aria-live="polite" aria-relevant="additions" tabindex="0" data-t-label="logLabel"></div>
+          <button type="button" class="newpill" id="newPill" hidden><svg class="i" aria-hidden="true"><use href="#i-down"/></svg><span data-t="newMsg"></span></button>
+        </div>
+        <div class="sugg" id="sugg"></div>
+        <form class="composer" id="chatForm" autocomplete="off">
+          <label class="sr-only" for="msgInp" data-t="msgLabel"></label>
+          <textarea id="msgInp" rows="1" maxlength="1000" enterkeyhint="send" data-t-ph="msgPh"></textarea>
+          <button class="btn send" id="sendBtn" type="submit"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg></button>
+        </form>
+        <div class="fine"><span class="kbd" data-t="kbd"></span><span class="cnt" id="counter"></span></div>
+      </div>
+    </section>
+  </main>
 </div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <div class="dh"><h2 id="drawerTitle" data-t="hist"></h2><button type="button" class="ib" id="drawerClose" data-t-label="close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <ul class="hl" id="histList"></ul>
+  <div class="df"><p data-t="hnote"></p><button type="button" class="btn ghost sm danger" id="clearBtn" data-t="hclear"></button></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sr-only" id="srStatus" role="status" aria-live="polite"></div>
+
 <script>
-const $=id=>document.getElementById(id);
+"use strict";
+/* ===== Köməkçilər ===== */
+const $ = (id) => document.getElementById(id);
+const store = {
+  get(k, d = null) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+};
+const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const RM = matchMedia("(prefers-reduced-motion: reduce)");
+const FINE = matchMedia("(pointer: fine)");
+const DARKQ = matchMedia("(prefers-color-scheme: dark)");
+const MAXLEN = 1000;      // bir sualın maksimum uzunluğu
+const MAX_MSGS = 19;      // server ən çox 20 mesaj qəbul edir (tək ədəd: ilk mesaj həmişə istifadəçidən olsun)
+const BODY_BUDGET = 45000; // server limiti 50 KB-dır, ehtiyatla
+const TIMEOUT = 75000;
+const HK = "cwh_hist", HMAX = 12;
+const MOOD_RE = /^\s*\[(neutral|happy|sad|excited|angry|thoughtful)\]\s*/i;
+const TAG_RE = /^\s*\[\w+\]\s*/;
+const LN = { az: "Azərbaycan", en: "ingilis", ru: "rus" };
+const LOCALE = { az: "az-AZ", en: "en-US", ru: "ru-RU" };
+
+/* ===== Personaj və səhnə rəsmləri (orijinal koddan, dəyişməyib) ===== */
 const HEX=/^#[0-9a-f]{6}$/i;
 const HATS=["none","crown","turban","kulah","papaq","laurel","beret","helmet","hood","bicorn","fez","tophat","tall"],ITEMS=["none","scroll","sword","book","quill","globe","staff"],OUT=["robe","coat","armor","tunic","cloak"];
 const MED={gender:"female",name:"",robe:"#4f6a94",trim:"#e0b030",skin:"#e8c39e",hair:"#5a3a26",hatc:"#c0392b",hat:"beret",beard:"none",mustache:"none",hairstyle:"long",age:"young",outfit:"coat",item:"scroll",glasses:false};
-const LN={az:"Azərbaycan",en:"ingilis",ru:"rus"};
-const I18N={
- az:{title:"⏳ ChatWithHistory",greet:"Salam! Bu gün hansı şəxsiyyətlə görüşmək istərdiniz?",ph1:"Şəxsiyyətin adını yazın…",ph2:"Sualınızı yazın…",send:"Göndər",back:"Başqa şəxsiyyət",note:"Cavablar süni intellekt tərəfindən canlandırılır və tam dəqiq olmaya bilər.",noai:"Süni intellekt bu görünüşdə əlçatan deyil. Səhifəni claude.ai hesabınızla açın.",you:"Siz: ",unk:"Bağışlayın, bu adı tarixi şəxsiyyət kimi tanımadım. Başqa ad deyin.",denied:"İcazə verilmədi. Yenidən cəhd edin.",rate:"Çox sorğu göndərildi, bir az gözləyin.",err:"Xəta baş verdi. Yenidən cəhd edin.",dress:"Bir dəqiqə…",nobe:"Bu önizləmədə söhbət işləmir. Saytı onrender.com ünvanında açın.",hist:"Son söhbətlər",hempty:"Hələ söhbət yoxdur.",hclear:"Hamısını sil"},
- en:{title:"⏳ ChatWithHistory",greet:"Hello! Which historical figure would you like to meet today?",ph1:"Type a name…",ph2:"Type your question…",send:"Send",back:"Another figure",note:"Replies are brought to life by AI and may not be fully accurate.",noai:"AI is not available in this view. Open the page with your claude.ai account.",you:"You: ",unk:"Sorry, I don’t recognize that name as a historical figure. Try another one.",denied:"Permission was not granted. Please try again.",rate:"Too many requests, please wait a moment.",err:"Something went wrong. Please try again.",dress:"One moment…",nobe:"Chat doesn’t work in this preview. Open the site at its onrender.com address.",hist:"Recent chats",hempty:"No chats yet.",hclear:"Clear all"},
- ru:{title:"⏳ ChatWithHistory",greet:"Здравствуйте! С какой исторической личностью вы хотели бы встретиться сегодня?",ph1:"Введите имя…",ph2:"Введите ваш вопрос…",send:"Отправить",back:"Другая личность",note:"Ответы создаёт ИИ, они могут быть неточными.",noai:"ИИ недоступен в этом режиме. Откройте страницу в своём аккаунте claude.ai.",you:"Вы: ",unk:"Простите, я не узнаю это имя как историческую личность. Назовите другое.",denied:"Разрешение не получено. Попробуйте ещё раз.",rate:"Слишком много запросов, подождите немного.",err:"Произошла ошибка. Попробуйте ещё раз.",dress:"Одну минуту…",nobe:"В этом предпросмотре чат не работает. Откройте сайт по адресу onrender.com.",hist:"Недавние беседы",hempty:"Бесед пока нет.",hclear:"Очистить всё"}
-};
-let lang="az";try{const s=localStorage.getItem("lang");if(I18N[s])lang=s}catch(e){}
-const T=k=>I18N[lang][k];
-function applyLang(){document.documentElement.lang=lang;$("h1").textContent=T("title");$("btn").textContent=T("send");$("back").title=T("back");$("warn").textContent=T("note");$("wait").textContent=T("dress");renderChips();$("hbtn").title=T("hist");$("inp").placeholder=mode==="pick"?T("ph1"):T("ph2");document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang))}
-async function setLang(l){if(l===lang||busy)return;lang=l;try{localStorage.setItem("lang",l)}catch(e){}applyLang();if(mode==="pick"){show(T("greet"),false);talk(T("greet"),MED)}else reset()}
 const PRE=[
 [/nizami/i,{robe:"#2f5d50",trim:"#d9a93a",skin:"#d6a97d",hair:"#d8d4cb",hatc:"#7b2d26",hat:"kulah",beard:"long",mustache:"thick",hairstyle:"short",age:"old",outfit:"robe",item:"quill",glasses:false}],
 [/xətai|xetai|ismayıl|ismail/i,{robe:"#a3262a",trim:"#e0b030",skin:"#e0b48a",hair:"#3a2a22",hatc:"#b02a2a",hat:"kulah",beard:"none",mustache:"thick",hairstyle:"short",age:"young",outfit:"robe",item:"sword",glasses:false}],
@@ -174,7 +512,6 @@ const PRE=[
 [/napoleon|napoléon/i,{robe:"#243a6b",trim:"#e0b030",skin:"#e6c4a0",hair:"#4a3a2a",hatc:"#1a1a1a",hat:"bicorn",beard:"none",mustache:"none",hairstyle:"short",age:"mid",outfit:"coat",item:"none",glasses:false}],
 [/atatürk|ataturk/i,{robe:"#2f3541",trim:"#c9c9c9",skin:"#e8c8a8",hair:"#b8a07a",hatc:"#222222",hat:"none",beard:"none",mustache:"thin",hairstyle:"short",age:"mid",outfit:"coat",item:"none",glasses:false}]
 ];
-let prof=MED,mode="pick",hist=[],greet="",busy=false,sample=null,ctrl=null;
 const c=(v,d)=>HEX.test(v)?v:d,w=(v,a,d)=>a.includes(v)?v:d;
 function sh(h,a){const n=parseInt(h.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(a<0?v*(1+a):v+(255-v)*a)));return"#"+[n>>16,n>>8&255,n&255].map(v=>f(v).toString(16).padStart(2,"0")).join("")}
 function outfit(p){const R=p.robe,T=p.trim,S=p.skin;let o=`<path d="M26 300 Q30 188 120 166 Q210 188 214 300Z" fill="${R}"/><path d="M150 174 Q202 200 208 300 L214 300 Q210 188 150 170Z" fill="${sh(R,-.3)}" opacity=".45"/>`;
@@ -222,35 +559,8 @@ f+=`<path d="${BROWS[mo]||BROWS.neutral}" stroke="${H}" stroke-width="3.4" fill=
 f+=[105,135].map(x=>`<g class="eye"><ellipse cx="${x}" cy="100" rx="5.4" ry="${mo==="excited"?4.8:3.6}" fill="#fff"/><circle cx="${x+(p.look||0)}" cy="100" r="2.7" fill="#3a2a22"/><circle cx="${x+1+(p.look||0)}" cy="99" r=".9" fill="#fff"/></g>`).join("")+(mo==="sad"?'<path d="M96 110 q-3 6 0 9 q3 -3 0 -9z" fill="#6ab0e6"/>':"")+(mo==="happy"||mo==="excited"?'<ellipse cx="98" cy="118" rx="9" ry="6" fill="#e07070" opacity=".2"/><ellipse cx="142" cy="118" rx="9" ry="6" fill="#e07070" opacity=".2"/>':"");
 if(p.glasses)f+=`<g stroke="#222" stroke-width="2.5" fill="rgba(255,255,255,.18)"><circle cx="105" cy="100" r="11"/><circle cx="135" cy="100" r="11"/><path d="M116 100 H124 M94 98 L84 96 M146 98 L156 96"/></g>`;
 return f}
-function drawChar(p,talk,w){const arm=(x,m)=>`<path d="M${x} 210 Q${x+m*28} 256 ${x+m*2} 284" stroke="${p.robe}" stroke-width="30" fill="none" stroke-linecap="round"/>`;
-$("c"+w).innerHTML=`<svg class="ch ${talk?"talk":""}" id="sv${w}" viewBox="0 0 240 300" role="img" aria-label="${w==="m"?"Aparıcı":p.name}">${$("stage").classList.contains("seat")?CHAIR:""}<g transform="${p.gender==="female"?"translate(120 0) scale(.74 1) translate(-120 0)":""}">${outfit(p)}${arm(44,-1)}${arm(196,1)}<circle cx="46" cy="288" r="11" fill="${p.skin}"/>${item(p)}<circle cx="194" cy="286" r="11" fill="${p.skin}"/></g><rect x="106" y="146" width="28" height="30" fill="${sh(p.skin,-.12)}"/>${face(p)}${hat(p)}</svg>`}
 const CHAIR='<rect x="34" y="110" width="172" height="200" rx="26" fill="#4a2e18"/><rect x="48" y="124" width="144" height="170" rx="18" fill="#6b4426"/>';
-let spk="f";
-function setTalk(on,who){["m","f"].forEach(w=>{const s=$("sv"+w);if(s)s.classList.toggle("talk",!!on&&w===(who||spk))})}
-function draw(p,talk){const f=!!p.name;drawChar({...p,look:$("stage").classList.contains("chat")?(f?-2.6:2.6):0},talk,f?"f":"m")}
-function setTail(w){$("cloud").style.setProperty("--tx",w==="m"?"27%":w==="f"?"73%":"50%")}
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-let voiceOn=true;const SS=window.speechSynthesis,LC={az:"az-AZ",en:"en-US",ru:"ru-RU"};
-function stopTalk(){if(SS)SS.cancel()}
-function pickVoice(g){if(!SS)return null;const vs=SS.getVoices();let L=vs.filter(v=>v.lang.toLowerCase().startsWith(lang));if(!L.length&&lang==="az")L=vs.filter(v=>v.lang.toLowerCase().startsWith("tr"));if(!L.length)return null;
-L.sort((a,b)=>/natural|online/i.test(b.name)-/natural|online/i.test(a.name));
-const re=g==="female"?/banu|emel|svetlana|irina|aria|jenny|zira|hazel|susan|sonia|libby|\bfemale\b|woman/i:/babek|ahmet|dmitry|pavel|guy|davis|christopher|david|mark|george|james|ryan|\bmale\b/i;
-const hit=L.find(v=>re.test(v.name));return{v:hit||L[0],exact:!!hit}}
-function talk(text,p,who){who=who||(p.name?"f":"m");spk=who;setTail($("stage").classList.contains("chat")?who:"c");
-return new Promise(res=>{
-if(!voiceOn||!SS){setTalk(true,who);setTimeout(()=>{setTalk(false);res()},Math.min(2500,text.length*45));return}
-SS.cancel();const g=p.gender||"male",pk=pickVoice(g),u=new SpeechSynthesisUtterance(text);
-if(pk){u.voice=pk.v;u.lang=pk.v.lang}else u.lang=LC[lang];
-let pitch=(g==="female"?1.12:.82)+(p.age==="old"?-.1:p.age==="young"?.1:0);if(pk&&pk.exact)pitch=1+(pitch-1)*.5;
-u.pitch=Math.max(.5,Math.min(1.6,pitch));u.rate=p.age==="old"?.88:p.age==="young"?1.02:.95;
-u.onstart=()=>setTalk(true,who);u.onend=u.onerror=()=>{setTalk(false);res()};SS.speak(u);
-setTimeout(res,text.length*130+3000)})}
-async function curtain(close){$("stage").classList.toggle("closed",close);await wait(1050)}
-function show(t,talk){$("tx").textContent=t;$("ct").scrollTop=1e9;setTalk(!!talk)}
 function norm(j){return{name:String(j.name||"").slice(0,60),years:String(j.years||"").slice(0,30),persona:String(j.persona||"").slice(0,700),greeting:String(j.greeting||"").slice(0,400),robe:c(j.robe,"#5b6b8c"),trim:c(j.trim,"#e0b030"),skin:c(j.skin,"#e8c39e"),hair:c(j.hair,"#3a2a22"),hatc:c(j.hatc,"#3a2a22"),beard:w(j.beard,["none","short","long","pointed"],"none"),mustache:w(j.mustache,["none","thin","thick","long"],"none"),hairstyle:w(j.hairstyle,["bald","balding","short","long"],"short"),age:w(j.age,["young","mid","old"],"mid"),gender:w(j.gender,["male","female"],"male"),scene:w(j.scene,SCENES,"theatre"),outfit:w(j.outfit,OUT,"robe"),hat:w(j.hat,HATS,"none"),item:w(j.item,ITEMS,"none"),glasses:j.glasses===true,valid:j.valid!==false}}
-async function summon(name){
-const p="Kimsə tarixi şəxsiyyətlə görüşmək istəyir: «"+name+"». Yalnız JSON qaytar, başqa heç nə yazma. Sahələr: valid (real tarixi şəxsiyyətdirsə true, deyilsə və ya tanımırsansa false), name (tam ad, "+LN[lang]+" dilində), latin (adın latın əlifbası ilə ingiliscə yazılışı), years (həyat illəri), persona (2-3 cümlə: kim idi, hansı dövrdə yaşayıb, danışıq üslubu), greeting (həmin şəxsin öz üslubunda "+LN[lang]+" dilində 1-2 cümləlik salam və özünü təqdim), robe, trim, skin, hair, hatc (hex #rrggbb: geyimin əsas rəngi, haşiyə, dəri, saç və saqqal, baş geyiminin rəngi), hairstyle (bald, balding, short, long), beard (none, short, long, pointed), mustache (none, thin, thick, long), age (young, mid, old), gender (male, female), scene (şəxsin yaşadığı dövrə və məkana ən uyğun fon: theatre, oriental, steppe, castle, battlefield, library, lab, renaissance, city, ancient, egypt, observatory), glasses (true/false), outfit (robe, coat, armor, tunic, cloak), hat (none, crown, turban, kulah, papaq, laurel, beret, helmet, hood, bicorn, fez, tophat, tall), item (none, scroll, sword, book, quill, globe, staff). Görünüş şəxsin tarixi portretlərdəki, miniatürlərdəki və ya fotolardakı tanınmış obrazına, dövrünə və mədəniyyətinə mümkün qədər yaxın olsun.";
-const raw=await sample.json(p,{cache:false,signal:ctrl.signal});const j=norm(raw);const k=(j.name+" "+name+" "+String(raw.latin||"")).toLowerCase();for(const[re,v]of PRE)if(re.test(k)){Object.assign(j,v);break}for(const[re,sc]of SC)if(re.test(k)){j.scene=sc;break}return j}
 const SCENES=["theatre","oriental","steppe","castle","battlefield","library","lab","renaissance","city","ancient","egypt","observatory"];
 const SC=[[/nizami|xətai|xetai|ismail|ismayıl|füzuli|fuzuli/i,"oriental"],[/rəsulzadə|rasulzade|resulzade|atat[üu]rk/i,"city"],[/hacıbəyov|hacibeyov|uzeyir|üzeyir/i,"theatre"],[/tusi/i,"observatory"],[/napoleon/i,"battlefield"]];
 const RN=s=>()=>(s=(s*9301+49297)%233280)/233280;
@@ -275,7 +585,6 @@ city:()=>{const r=RN(5);let o=G("#1b2a52","#f08a5a")+'<circle cx="620" cy="360" 
 ancient:()=>G("#8ec9f0","#f6efe0")+HL("#9bb08a",420,22)+`<path d="M120 190 L400 100 L680 190Z" fill="#efe8d8" stroke="#cfc6b2" stroke-width="3"/><rect x="120" y="190" width="560" height="20" fill="#e6dec9"/>${[...Array(6)].map((_,i)=>{const x=150+i*100;return`<rect x="${x}" y="210" width="38" height="260" fill="#f3eddc"/><rect x="${x-5}" y="200" width="48" height="14" fill="#e6dec9"/><path d="M${x+12} 214 V468 M${x+26} 214 V468" stroke="#d8cfb8" stroke-width="2"/>`}).join("")}<rect x="100" y="470" width="600" height="14" fill="#e6dec9"/><rect y="484" width="800" height="116" fill="#d9cfb8"/>`,
 egypt:()=>G("#f7c873","#f3e2b4")+`<circle cx="620" cy="250" r="70" fill="#fff0c0" opacity=".8"/><path d="M120 470 L330 250 L540 470Z" fill="#d9b36a"/><path d="M330 250 L540 470 L420 470Z" fill="#b9914d"/><path d="M450 470 L580 330 L710 470Z" fill="#d1aa5e"/><path d="M580 330 L710 470 L640 470Z" fill="#b08a48"/>`+HL("#e8c27a",480,30)+`<rect y="500" width="800" height="100" fill="#e0be78"/>${PM(90,500)}${PM(730,500)}`,
 observatory:()=>G("#070b22","#2a3a6b")+ST(60,3)+`<circle cx="640" cy="130" r="46" fill="#f4f0d8"/>`+HL("#12183a",470,20)+`<path d="M200 490 V410 Q200 310 300 310 Q400 310 400 410 V490Z" fill="#2b3558"/><path d="M285 310 L315 310 L335 490 L265 490Z" fill="#0b1030" opacity=".6"/><path d="M470 490 L560 340" stroke="#8a93b8" stroke-width="12" stroke-linecap="round"/><rect y="490" width="800" height="110" fill="#10162f"/>`};
-function setScene(n){$("stage").classList.toggle("seat",["oriental","library","renaissance","castle","observatory"].includes(n));$("scene").innerHTML='<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">'+(SCN[n]||SCN.theatre)()+'</svg>'}
 const BROWS={neutral:"M92 90 Q104 84 114 89 M126 89 Q136 84 148 90",happy:"M92 88 Q104 80 114 86 M126 86 Q136 80 148 88",excited:"M92 84 Q104 76 114 82 M126 82 Q136 76 148 84",sad:"M92 93 Q103 90 114 84 M126 84 Q137 90 148 93",angry:"M92 85 Q103 88 114 94 M126 94 Q137 88 148 85",thoughtful:"M92 90 Q104 84 114 89 M126 83 Q136 76 148 82"};
 function MOUTH(m){const f="#7a2a2a",l=d=>`<path class="mouth" d="${d}" stroke="${f}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
 switch(m){case"happy":return`<path class="mouth" d="M106 131 Q120 148 134 131 Q120 137 106 131Z" fill="${f}" stroke="${f}" stroke-width="2" stroke-linejoin="round"/>`;
@@ -284,57 +593,815 @@ case"sad":return l("M108 141 Q120 131 132 141");
 case"angry":return`<path class="mouth" d="M109 138 H131" stroke="${f}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
 case"thoughtful":return l("M110 138 Q122 133 131 138");
 default:return`<ellipse class="mouth" cx="120" cy="135" rx="8" ry="3.6" fill="${f}"/>`}}
-const FIG=[{az:"Nizami Gəncəvi",en:"Nizami Ganjavi",ru:"Низами Гянджеви"},{az:"Şah İsmayıl Xətai",en:"Shah Ismail Khatai",ru:"Шах Исмаил Хатаи"},{az:"Füzuli",en:"Fuzuli",ru:"Физули"},{az:"Məhəmməd Əmin Rəsulzadə",en:"Mammad Amin Rasulzade",ru:"Мамед Эмин Расулзаде"},{az:"Üzeyir Hacıbəyov",en:"Uzeyir Hajibeyov",ru:"Узеир Гаджибеков"},{az:"Nəsirəddin Tusi",en:"Nasir al-Din Tusi",ru:"Насир ад-Дин Туси"},{az:"Atilla",en:"Attila the Hun",ru:"Аттила"},{az:"Kleopatra",en:"Cleopatra",ru:"Клеопатра"},{az:"Napoleon Bonapart",en:"Napoleon Bonaparte",ru:"Наполеон Бонапарт"},{az:"Mustafa Kamal Atatürk",en:"Mustafa Kemal Ataturk",ru:"Мустафа Кемаль Ататюрк"},{az:"Leonardo da Vinçi",en:"Leonardo da Vinci",ru:"Леонардо да Винчи"},{az:"Albert Eynşteyn",en:"Albert Einstein",ru:"Альберт Эйнштейн"}];
-function renderChips(){const c=$("chips");c.textContent="";FIG.forEach(f=>{const b=document.createElement("button");b.textContent=f[lang];b.onclick=()=>{if(busy||mode!=="pick")return;$("inp").value=f[lang];onSend()};c.append(b)})}
-function setMode(m){mode=m;$("chips").style.display=m==="pick"?"flex":"none";$("stage").classList.toggle("chat",m==="chat");if(m==="chat")draw(MED,false);setTail(m==="chat"?"f":"c")}
-const HK="cwh_hist";let convId=null;
-function loadH(){try{return JSON.parse(localStorage.getItem(HK)||"[]")}catch(e){return[]}}
-function saveH(a){try{localStorage.setItem(HK,JSON.stringify(a.slice(0,8)))}catch(e){}}
-function saveConv(){if(!convId||hist.length<2)return;const a=loadH().filter(c=>c.id!==convId);a.unshift({id:convId,ts:Date.now(),lang,prof,greet,hist});saveH(a);renderHist()}
-function renderHist(){const h=$("hp"),a=loadH();h.textContent="";
-if(!a.length){const m=document.createElement("small");m.textContent=T("hempty");h.append(m);return}
-a.forEach(c=>{const d=document.createElement("div");d.className="it";const l=document.createElement("span");l.textContent=c.prof.name+" ";const s=document.createElement("small");s.textContent=new Date(c.ts).toLocaleString(lang==="az"?"az-AZ":lang==="ru"?"ru-RU":"en-US",{dateStyle:"short",timeStyle:"short"});l.append(s);const x=document.createElement("button");x.className="x";x.textContent="✕";x.onclick=e=>{e.stopPropagation();saveH(loadH().filter(z=>z.id!==c.id));renderHist()};d.append(l,x);d.onclick=()=>restore(c);h.append(d)});
-const k=document.createElement("button");k.className="clr";k.textContent=T("hclear");k.onclick=()=>{saveH([]);renderHist()};h.append(k)}
-async function restore(c){if(busy)return;busy=true;stopTalk();if(ctrl)ctrl.abort();$("hp").classList.remove("on");$("cloud").style.visibility="hidden";await curtain(true);
-if(c.lang&&c.lang!==lang&&I18N[c.lang]){lang=c.lang;try{localStorage.setItem("lang",lang)}catch(e){}}
-prof=c.prof;hist=c.hist.slice();greet=c.greet;convId=c.id;setMode("chat");applyLang();setScene(prof.scene);draw(MED,false);draw(prof,false);$("who").textContent=prof.name+(prof.years?" · "+prof.years:"");$("last").textContent="";
-const la=[...hist].reverse().find(x=>x.role==="assistant");const txt=la?la.content.replace(/^\s*\[\w+\]\s*/,""):greet;
-$("cloud").style.visibility="visible";await curtain(false);show(txt,false);busy=false;$("btn").disabled=false}
-async function onSend(){const t=$("inp").value.trim();if(!t||busy)return;
-if(!sample){$("warn").textContent=T("noai");return}
-$("inp").value="";stopTalk();busy=true;$("btn").disabled=true;ctrl=new AbortController();setTimeout(c=>c.abort(),80000,ctrl);$("last").textContent=T("you")+t;
-try{if(mode==="pick"){
- $("cloud").style.visibility="hidden";setTalk(false);await curtain(true);
- let p;try{p=await summon(t)}catch(e){await curtain(false);$("cloud").style.visibility="visible";throw e}
- if(!p.valid||!p.name){setScene("theatre");draw({...MED,mood:"sad"},false);$("who").textContent="";$("cloud").style.visibility="visible";await curtain(false);show(T("unk"),false);talk(T("unk"),MED)}
- else{prof=p;hist=[];convId=Date.now();greet=p.greeting||"Salam!";$("stage").classList.add("chat");setScene(p.scene);draw(MED,false);draw({...p,mood:"happy"},false);$("who").textContent=p.name+(p.years?" · "+p.years:"");$("cloud").style.visibility="visible";await curtain(false);setMode("chat");show(greet,false);talk(greet,p);$("inp").placeholder=T("ph2")}
-}else{
- hist.push({role:"user",content:t});draw({...prof,mood:"thoughtful"},false);show(t,false);const asked=talk(t,MED,"m");
- const pre="Sən "+prof.name+" rolunu oynayırsan. "+prof.persona+" Qaydalar: "+LN[lang]+" dilində, birinci şəxsdə, öz dövrünün ruhunda və danışıq tərzində cavab ver. Yalnız tarixən bilinən faktlara əsaslan, bilmədiyini uydurma. Dövrdən sonrakı şeylər sənə naməlumdur, maraqla qarşıla. 2-5 cümlə yaz. Hər cavabın ƏN əvvəlinə həmin cavabın əhval-ruhiyyəsini bildirən tək etiket qoy: [neutral], [happy], [sad], [excited], [angry] və ya [thoughtful]. Rolu pozma. Artıq salamlaşmısan: «"+greet+"».\n\nİstifadəçi ilə söhbət:\n";
- const msgs=hist.map((h,i)=>i===0?{role:"user",content:pre+h.content}:h);
- try{let rDone=false;const reqP=sample(msgs,{cache:false,signal:ctrl.signal}).then(x=>{rDone=true;return x});reqP.catch(()=>{});await asked;if(!rDone)show("…",false);const r=await reqP;const mm=/^\s*\[(neutral|happy|sad|excited|angry|thoughtful)\]\s*/i.exec(r.text);const clean=mm?r.text.slice(mm[0].length):r.text;draw({...prof,mood:mm?mm[1].toLowerCase():"neutral"},false);show(clean,false);talk(clean,prof,"f");hist.push({role:"assistant",content:r.text});saveConv()}catch(e){hist.pop();throw e}
-}}catch(e){console.error(e);stopTalk();setTalk(false);$("stage").classList.toggle("chat",mode==="chat");if(mode==="chat")draw(prof,false);$("cloud").style.visibility="visible";show(e&&e.code==="nobackend"?T("nobe"):e&&e.code==="not_granted"?T("denied"):e&&e.code==="rate_limited"?T("rate"):T("err")+(e?" ["+(e.info||(e.name+": "+e.message))+"]":""));if($("stage").classList.contains("closed"))await curtain(false)}
-busy=false;$("btn").disabled=false;$("inp").focus()}
-async function reset(){if(busy)return;busy=true;if(ctrl)ctrl.abort();$("cloud").style.visibility="hidden";await curtain(true);prof=MED;setMode("pick");convId=null;hist=[];setScene("theatre");draw(MED,false);$("who").textContent="";$("last").textContent="";$("inp").placeholder=T("ph1");$("cloud").style.visibility="visible";await curtain(false);show(T("greet"),false);talk(T("greet"),MED);busy=false;$("btn").disabled=false}
-$("btn").onclick=onSend;$("back").onclick=reset;$("inp").addEventListener("keydown",e=>{if(e.key==="Enter")onSend()});
-draw(MED,true);applyLang();setMode("pick");setScene("theatre");renderHist();$("hbtn").onclick=()=>{renderHist();$("hp").classList.toggle("on")};show(T("greet"),true);setTimeout(()=>setTalk(false),1800);document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));$("snd").onclick=()=>{voiceOn=!voiceOn;$("snd").textContent=voiceOn?"🔊":"🔇";if(!voiceOn)stopTalk()};if(SS)SS.getVoices();
-const abortable=(pr,sig)=>sig?Promise.race([pr,new Promise((_,j)=>sig.addEventListener("abort",()=>j(new DOMException("aborted","AbortError"))))]):pr;
-async function viaClaude(messages){const t=messages.map(m=>(m.role==="user"?"User: ":"Assistant: ")+m.content).join("\n\n");return await window.claude.complete(t)}
-async function callApi(messages,signal,json){let r=null,d=null;
-try{r=await abortable(fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages,json:!!json})}),signal);d=JSON.parse(await abortable(r.text(),signal))}catch(x){if(x&&x.name==="AbortError")throw x}
-if(r&&r.ok&&d&&typeof d.text==="string"&&d.text)return d.text;
-if(r&&!r.ok&&d&&d.error){const e=new Error("api");e.code=r.status===429?"rate_limited":"error";e.info=r.status+" "+d.error+(d.status?" "+d.status:"");throw e}
-if(window.claude&&window.claude.complete)return await viaClaude(messages);
-if(r){const e=new Error("api");e.code="error";e.info=r.status+" bad_response";throw e}
-const e=new Error("nobackend");e.code="nobackend";throw e}
-sample=async(m,o={})=>{const t=await callApi(m,o.signal);if(o.onText)o.onText({text:t});return{text:t}};
-sample.json=async(p,o={})=>{for(let i=0;;i++){try{const t=await callApi([{role:"user",content:p}],o.signal,true);const a=t.indexOf("{"),b=t.lastIndexOf("}");if(a<0||b<a)throw new Error("no JSON: "+String(t).slice(0,80));return JSON.parse(t.slice(a,b+1))}catch(e){if(i||(e&&e.code==="rate_limited"))throw e}}};
-</script>
-<script>
-/* Yalnız vizual effekt: səhnədə siçanı izləyən işıq. Tətbiq məntiqinə toxunmur. */
-(function(){var s=document.getElementById("stage");if(!s||!window.matchMedia||matchMedia("(hover:none)").matches)return;
-s.addEventListener("pointermove",function(e){var r=s.getBoundingClientRect();s.style.setProperty("--mx",((e.clientX-r.left)/r.width*100).toFixed(1)+"%");s.style.setProperty("--my",((e.clientY-r.top)/r.height*100).toFixed(1)+"%")});
-s.addEventListener("pointerleave",function(){s.style.removeProperty("--mx");s.style.removeProperty("--my")})})();
+
+/* Kartlardakı şəxsiyyətlər üçün əlavə hazır görünüşlər */
+PRE.push(
+  [/atilla|attila|аттила/i, { gender: "male", robe: "#6b4a2e", trim: "#c9a24a", skin: "#d9b08c", hair: "#2a1e18", hatc: "#5a4030", hat: "papaq", beard: "pointed", mustache: "long", hairstyle: "long", age: "mid", outfit: "cloak", item: "sword", glasses: false }],
+  [/kleopatra|cleopatra|клеопатр/i, { gender: "female", robe: "#1f6f8b", trim: "#d4a017", skin: "#c99a72", hair: "#1a1410", hatc: "#d4a017", hat: "crown", beard: "none", mustache: "none", hairstyle: "long", age: "young", outfit: "tunic", item: "staff", glasses: false }],
+  [/leonardo da vin|da vinci|vinçi|леонардо/i, { gender: "male", robe: "#7a2f2a", trim: "#c9a24a", skin: "#e3bf9c", hair: "#d8d4cb", hatc: "#2e2a2a", hat: "beret", beard: "long", mustache: "long", hairstyle: "long", age: "old", outfit: "robe", item: "quill", glasses: false }],
+  [/eynşteyn|einstein|эйнштейн/i, { gender: "male", robe: "#55575e", trim: "#c9c9c9", skin: "#e8c8a8", hair: "#e6e3dc", hatc: "#222222", hat: "none", beard: "none", mustache: "thick", hairstyle: "long", age: "old", outfit: "coat", item: "none", glasses: false }]
+);
+SC.push([/atilla|attila|аттила/i, "steppe"], [/kleopatra|cleopatra|клеопатр/i, "egypt"], [/leonardo da vin|da vinci|vinçi|леонардо/i, "renaissance"], [/eynşteyn|einstein|эйнштейн/i, "lab"]);
+function applyPresets(j, key) {
+  for (const [re, v] of PRE) if (re.test(key)) { Object.assign(j, v); break; }
+  for (const [re, sc] of SC) if (re.test(key)) { j.scene = sc; break; }
+  return j;
+}
+
+/* Avatar fonları — şəxsiyyətin dövrünə/səhnəsinə uyğun */
+const TINT = { theatre: ["#8a6a44", "#2a1d14"], oriental: ["#f6c667", "#c9603f"], steppe: ["#a6d4f2", "#5f8f3f"], castle: ["#7c88a6", "#5f5a52"], battlefield: ["#f0955a", "#5a2230"], library: ["#a87445", "#4a2f1c"], lab: ["#e6edf1", "#93a5b1"], renaissance: ["#bfe0f4", "#c8b08a"], city: ["#f08a5a", "#1b2a52"], ancient: ["#a9d8f5", "#e6dcc4"], egypt: ["#f7d08a", "#cf9c50"], observatory: ["#3a4e86", "#0b1030"] };
+
+/* Seçim kartları */
+const FIG = [
+  { n: { az: "Nizami Gəncəvi", en: "Nizami Ganjavi", ru: "Низами Гянджеви" }, r: { az: "Şair", en: "Poet", ru: "Поэт" }, y: "1141–1209" },
+  { n: { az: "Şah İsmayıl Xətai", en: "Shah Ismail Khatai", ru: "Шах Исмаил Хатаи" }, r: { az: "Hökmdar, şair", en: "Shah & poet", ru: "Шах и поэт" }, y: "1487–1524" },
+  { n: { az: "Füzuli", en: "Fuzuli", ru: "Физули" }, r: { az: "Şair", en: "Poet", ru: "Поэт" }, y: "1494–1556" },
+  { n: { az: "Məhəmməd Əmin Rəsulzadə", en: "Mammad Amin Rasulzade", ru: "Мамед Эмин Расулзаде" }, r: { az: "Dövlət xadimi", en: "Statesman", ru: "Государственный деятель" }, y: "1884–1955" },
+  { n: { az: "Üzeyir Hacıbəyov", en: "Uzeyir Hajibeyov", ru: "Узеир Гаджибеков" }, r: { az: "Bəstəkar", en: "Composer", ru: "Композитор" }, y: "1885–1948" },
+  { n: { az: "Nəsirəddin Tusi", en: "Nasir al-Din Tusi", ru: "Насир ад-Дин Туси" }, r: { az: "Alim, astronom", en: "Scholar & astronomer", ru: "Учёный, астроном" }, y: "1201–1274" },
+  { n: { az: "Atilla", en: "Attila the Hun", ru: "Аттила" }, r: { az: "Hun hökmdarı", en: "Ruler of the Huns", ru: "Правитель гуннов" }, y: "~406–453" },
+  { n: { az: "Kleopatra", en: "Cleopatra", ru: "Клеопатра" }, r: { az: "Misir kraliçası", en: "Queen of Egypt", ru: "Царица Египта" }, y: { az: "e.ə. 69–30", en: "69–30 BC", ru: "69–30 до н. э." } },
+  { n: { az: "Napoleon Bonapart", en: "Napoleon Bonaparte", ru: "Наполеон Бонапарт" }, r: { az: "Fransa imperatoru", en: "Emperor of the French", ru: "Император Франции" }, y: "1769–1821" },
+  { n: { az: "Mustafa Kamal Atatürk", en: "Mustafa Kemal Atatürk", ru: "Мустафа Кемаль Ататюрк" }, r: { az: "Türkiyə Respublikasının qurucusu", en: "Founder of modern Turkey", ru: "Основатель Турецкой Республики" }, y: "1881–1938" },
+  { n: { az: "Leonardo da Vinçi", en: "Leonardo da Vinci", ru: "Леонардо да Винчи" }, r: { az: "Rəssam, ixtiraçı", en: "Artist & inventor", ru: "Художник, изобретатель" }, y: "1452–1519" },
+  { n: { az: "Albert Eynşteyn", en: "Albert Einstein", ru: "Альберт Эйнштейн" }, r: { az: "Fizik", en: "Physicist", ru: "Физик" }, y: "1879–1955" },
+];
+
+/* ===== Mətnlər (AZ / EN / RU) ===== */
+const I18N = {
+  az: {
+    docTitle: "ChatWithHistory — tarixi şəxsiyyətlərlə söhbət",
+    greet: "Salam! Bu gün hansı tarixi şəxsiyyətlə görüşmək istərdiniz?",
+    eyebrow: "Tarix səhnədə canlanır", h1: "Kiminlə danışmaq istəyirsiniz?",
+    lede: "İstənilən tarixi şəxsiyyətin adını yazın — o, səhnəyə çıxıb sizinlə öz dövrünün dilində danışacaq.",
+    nameLabel: "Tarixi şəxsiyyətin adı", namePh: "Məsələn, Xurşidbanu Natəvan", invite: "Dəvət et", popular: "Və ya birini seçin",
+    footNote: "Cavabları Google Gemini süni intellekti yaradır və səhv ola bilər. Sorğular Google tərəfindən emal olunur — şəxsi məlumat yazmayın.",
+    unk: "Bağışlayın, bu adı tarixi şəxsiyyət kimi tanımadım. Başqa ad yoxlayın.",
+    summoning: "{0} səhnəyə dəvət olunur…", slow1: "Bir az çəkir…", slow2: "Hələ hazırlaşır — bəzən 30–40 saniyə çəkir.", cancel: "Ləğv et",
+    msgLabel: "Sualınız", msgPh: "Sualınızı yazın…", send: "Göndər", stop: "Dayandır", another: "Başqa şəxsiyyət",
+    you: "Siz", thinking: "düşünür…", logLabel: "Söhbət", newMsg: "Yeni cavab",
+    notice: "Bu obrazı süni intellekt canlandırır — cavablarda səhv ola bilər. Şəxsi məlumat paylaşmayın.",
+    sugg: ["Özünüz haqqında danışın", "Ən böyük nailiyyətiniz nə idi?", "Sizin dövrünüzdə həyat necə idi?", "Gənclərə nə məsləhət görərdiniz?"],
+    eRate: "Çox sorğu göndərildi. Bir dəqiqə gözləyib yenidən cəhd edin.", eBusy: "Süni intellekt hazırda cavab vermir. Bir az sonra yenidən cəhd edin.",
+    eNet: "Serverə qoşulmaq mümkün olmadı. İnternet bağlantınızı yoxlayın.", eTimeout: "Cavab çox gecikdi. Yenidən cəhd edin.",
+    eService: "Xidmət müvəqqəti əlçatan deyil. Bir az sonra yenidən cəhd edin.", eErr: "Xəta baş verdi. Yenidən cəhd edin.",
+    stopped: "Dayandırıldı.", retry: "Yenidən cəhd et", resend: "Yenidən göndər", code: "kod",
+    hist: "Son söhbətlər", hempty: "Hələ söhbət yoxdur. Bir şəxsiyyət seçin — söhbətləriniz burada saxlanılacaq.",
+    hclear: "Hamısını sil", hclearSure: "Əminsiniz? Bəli, sil", hdel: "Söhbəti sil", hnote: "Söhbətlər yalnız bu brauzerdə saxlanılır.",
+    close: "Bağla", voice: "Səsləndirmə", voiceOnTip: "Səsləndirmə açıqdır", voiceOffTip: "Səsləndirmə söndürülüb",
+    listen: "Dinlə", copy: "Kopyala", copied: "Kopyalandı", toDark: "Qaranlıq tema", toLight: "İşıqlı tema", lang: "Dil",
+    kbd: "Enter — göndər, Shift + Enter — yeni sətir", hello: "Salam!",
+  },
+  en: {
+    docTitle: "ChatWithHistory — talk with historical figures",
+    greet: "Hello! Which historical figure would you like to meet today?",
+    eyebrow: "History comes alive on stage", h1: "Who would you like to talk to?",
+    lede: "Type the name of any historical figure — they’ll step onto the stage and talk with you in the voice of their era.",
+    nameLabel: "Historical figure’s name", namePh: "For example, Marie Curie", invite: "Invite", popular: "Or pick someone",
+    footNote: "Replies are generated by Google Gemini AI and may be inaccurate. Requests are processed by Google — please don’t share personal data.",
+    unk: "Sorry, I don’t recognise that name as a historical figure. Try another one.",
+    summoning: "Inviting {0} to the stage…", slow1: "Taking a little longer…", slow2: "Still getting ready — this can take 30–40 seconds.", cancel: "Cancel",
+    msgLabel: "Your question", msgPh: "Ask a question…", send: "Send", stop: "Stop", another: "Someone else",
+    you: "You", thinking: "is thinking…", logLabel: "Conversation", newMsg: "New reply",
+    notice: "This character is played by AI — replies may contain mistakes. Don’t share personal information.",
+    sugg: ["Tell me about yourself", "What was your greatest achievement?", "What was life like in your time?", "What advice would you give young people?"],
+    eRate: "Too many requests. Please wait a minute and try again.", eBusy: "The AI isn’t responding right now. Please try again in a moment.",
+    eNet: "Couldn’t reach the server. Check your internet connection.", eTimeout: "The reply took too long. Please try again.",
+    eService: "The service is temporarily unavailable. Please try again later.", eErr: "Something went wrong. Please try again.",
+    stopped: "Stopped.", retry: "Try again", resend: "Send again", code: "code",
+    hist: "Recent chats", hempty: "No chats yet. Pick a figure — your conversations will be saved here.",
+    hclear: "Clear all", hclearSure: "Sure? Yes, clear", hdel: "Delete chat", hnote: "Chats are saved only in this browser.",
+    close: "Close", voice: "Voice", voiceOnTip: "Voice is on", voiceOffTip: "Voice is off",
+    listen: "Listen", copy: "Copy", copied: "Copied", toDark: "Dark theme", toLight: "Light theme", lang: "Language",
+    kbd: "Enter to send, Shift + Enter for a new line", hello: "Hello!",
+  },
+  ru: {
+    docTitle: "ChatWithHistory — беседы с историческими личностями",
+    greet: "Здравствуйте! С какой исторической личностью вы хотели бы встретиться сегодня?",
+    eyebrow: "История оживает на сцене", h1: "С кем вы хотите поговорить?",
+    lede: "Введите имя любой исторической личности — она выйдет на сцену и заговорит с вами языком своей эпохи.",
+    nameLabel: "Имя исторической личности", namePh: "Например, Мария Кюри", invite: "Пригласить", popular: "Или выберите",
+    footNote: "Ответы генерирует ИИ Google Gemini, они могут быть неточными. Запросы обрабатывает Google — не указывайте личные данные.",
+    unk: "Простите, я не узнаю это имя как историческую личность. Попробуйте другое.",
+    summoning: "Приглашаем на сцену: {0}…", slow1: "Чуть дольше обычного…", slow2: "Всё ещё готовится — иногда это занимает 30–40 секунд.", cancel: "Отмена",
+    msgLabel: "Ваш вопрос", msgPh: "Задайте вопрос…", send: "Отправить", stop: "Остановить", another: "Другая личность",
+    you: "Вы", thinking: "думает…", logLabel: "Беседа", newMsg: "Новый ответ",
+    notice: "Этого персонажа играет ИИ — в ответах возможны ошибки. Не делитесь личными данными.",
+    sugg: ["Расскажите о себе", "Каким было ваше главное достижение?", "Какой была жизнь в ваше время?", "Что бы вы посоветовали молодёжи?"],
+    eRate: "Слишком много запросов. Подождите минуту и попробуйте снова.", eBusy: "ИИ сейчас не отвечает. Попробуйте ещё раз чуть позже.",
+    eNet: "Не удалось связаться с сервером. Проверьте подключение к интернету.", eTimeout: "Ответ занял слишком много времени. Попробуйте снова.",
+    eService: "Сервис временно недоступен. Попробуйте позже.", eErr: "Произошла ошибка. Попробуйте снова.",
+    stopped: "Остановлено.", retry: "Повторить", resend: "Отправить снова", code: "код",
+    hist: "Недавние беседы", hempty: "Бесед пока нет. Выберите личность — ваши беседы сохранятся здесь.",
+    hclear: "Очистить всё", hclearSure: "Точно? Да, очистить", hdel: "Удалить беседу", hnote: "Беседы хранятся только в этом браузере.",
+    close: "Закрыть", voice: "Озвучка", voiceOnTip: "Озвучка включена", voiceOffTip: "Озвучка выключена",
+    listen: "Слушать", copy: "Копировать", copied: "Скопировано", toDark: "Тёмная тема", toLight: "Светлая тема", lang: "Язык",
+    kbd: "Enter — отправить, Shift + Enter — новая строка", hello: "Здравствуйте!",
+  },
+};
+let lang = I18N[store.get("lang")] ? store.get("lang") : "az";
+const T = (k) => (I18N[lang][k] ?? I18N.az[k] ?? k);
+const fmt = (s, ...a) => String(s).replace(/\{(\d)\}/g, (_, i) => a[i] ?? "");
+
+/* ===== Vəziyyət ===== */
+const SS = "speechSynthesis" in window ? window.speechSynthesis : null;
+const S = { mode: "pick", prof: MED, hist: [], greet: "", convId: null, busy: false, asking: false, transition: false, ctrl: null, job: null, voice: store.get("voice") !== "off", tail: "c", lastLine: "", failed: null };
+const app = $("app"), stage = $("stage"), stageWrap = $("stageWrap");
+
+/* ===== Səhnə ===== */
+const isSeat = () => stage.classList.contains("seat");
+function setScene(n) {
+  stage.classList.toggle("seat", ["oriental", "library", "renaissance", "castle", "observatory"].includes(n));
+  $("scene").innerHTML = '<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">' + (SCN[n] || SCN.theatre)() + "</svg>";
+}
+function charSVG(p, o = {}) {
+  const arm = (x, m) => `<path d="M${x} 210 Q${x + m * 28} 256 ${x + m * 2} 284" stroke="${p.robe}" stroke-width="30" fill="none" stroke-linecap="round"/>`;
+  const body = `<g${p.gender === "female" ? ' transform="translate(120 0) scale(.74 1) translate(-120 0)"' : ""}>${outfit(p)}${arm(44, -1)}${arm(196, 1)}<circle cx="46" cy="288" r="11" fill="${p.skin}"/>${item(p)}<circle cx="194" cy="286" r="11" fill="${p.skin}"/></g>`;
+  return `<svg class="${o.cls || "ch"}" viewBox="${o.vb || "0 0 240 300"}" aria-hidden="true" focusable="false">${o.seat ? CHAIR : ""}${body}<rect x="106" y="146" width="28" height="30" fill="${sh(p.skin, -0.12)}"/>${face({ ...p, look: o.look || 0 })}${hat(p)}</svg>`;
+}
+function drawHost(mood) { $("cm").innerHTML = charSVG({ ...MED, mood: mood || "neutral" }, { look: S.mode === "chat" ? 2.6 : 0, seat: isSeat() }); }
+function drawFig(mood) { $("cfv").innerHTML = charSVG({ ...S.prof, mood: mood || "neutral" }, { look: -2.6, seat: isSeat() }); }
+function setTalk(on, who) {
+  const m = $("cm").querySelector("svg"), f = $("cfv").querySelector("svg");
+  if (m) m.classList.toggle("talk", !!on && who === "m");
+  if (f) f.classList.toggle("talk", !!on && who === "f");
+}
+function setTail(who) {
+  S.tail = who;
+  const cloud = $("cloud");
+  let x = "50%";
+  if (who === "m" || who === "f") {
+    const t = $(who === "m" ? "cm" : "cf").getBoundingClientRect(), c = cloud.getBoundingClientRect();
+    if (t.width && c.width) x = Math.round(Math.max(44, Math.min(c.width - 44, t.left + t.width / 2 - c.left))) + "px";
+  }
+  cloud.style.setProperty("--tx", x);
+  cloud.style.setProperty("--td", who === "m" ? "-1" : "1");
+}
+function say(text, who, o = {}) {
+  const ct = $("ct");
+  if (o.thinking) ct.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
+  else { const s = document.createElement("span"); s.textContent = text; ct.replaceChildren(s); }
+  ct.scrollTop = 0;
+  stage.classList.toggle("thinking", !!o.thinking);
+  setTail(who);
+}
+async function curtain(close) { stage.classList.toggle("closed", close); await sleep(RM.matches ? 60 : 1050); }
+function setWait(a, b) { $("w1").textContent = a || ""; $("w2").textContent = b || ""; }
+function setWho() { $("who").textContent = S.mode === "chat" ? S.prof.name + (S.prof.years ? " · " + S.prof.years : "") : ""; }
+
+/* ===== Səsləndirmə ===== */
+function stopTalk() { if (SS) SS.cancel(); setTalk(false); }
+function pickVoice(g) {
+  if (!SS) return null;
+  const vs = SS.getVoices();
+  let L = vs.filter((v) => v.lang.toLowerCase().startsWith(lang));
+  if (!L.length && lang === "az") L = vs.filter((v) => v.lang.toLowerCase().startsWith("tr"));
+  if (!L.length) return null;
+  L.sort((a, b) => /natural|online/i.test(b.name) - /natural|online/i.test(a.name));
+  const re = g === "female" ? /banu|emel|svetlana|irina|aria|jenny|zira|hazel|susan|sonia|libby|\bfemale\b|woman/i : /babek|ahmet|dmitry|pavel|guy|davis|christopher|david|mark|george|james|ryan|\bmale\b/i;
+  const hit = L.find((v) => re.test(v.name));
+  return { v: hit || L[0], exact: !!hit };
+}
+function talk(text, p, who, force) {
+  return new Promise((res) => {
+    let ended = false;
+    const end = () => { if (!ended) { ended = true; setTalk(false); res(); } };
+    if (!SS || (!S.voice && !force)) { setTalk(true, who); setTimeout(end, Math.min(2500, 500 + text.length * 40)); return; }
+    SS.cancel();
+    const g = p.gender || "male", pk = pickVoice(g), u = new SpeechSynthesisUtterance(text);
+    if (pk) { u.voice = pk.v; u.lang = pk.v.lang; } else u.lang = LOCALE[lang];
+    let pitch = (g === "female" ? 1.12 : 0.82) + (p.age === "old" ? -0.1 : p.age === "young" ? 0.1 : 0);
+    if (pk && pk.exact) pitch = 1 + (pitch - 1) * 0.5;
+    u.pitch = Math.max(0.5, Math.min(1.6, pitch));
+    u.rate = p.age === "old" ? 0.88 : p.age === "young" ? 1.02 : 0.95;
+    u.onstart = () => setTalk(true, who);
+    u.onend = u.onerror = end;
+    SS.speak(u);
+    setTimeout(end, text.length * 130 + 3000);
+  });
+}
+
+/* ===== Mətn formatı ===== */
+const strip = (t) => String(t).replace(TAG_RE, "").trim();
+const plain = (t) => String(t).replace(/\*\*(.+?)\*\*/g, "$1").replace(/(^|[\s(«])\*(\S(?:.*?\S)?)\*(?=$|[\s.,!?;:)»])/g, "$1$2").replace(/^#+\s*/gm, "").trim();
+const rich = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|[\s(«])\*(\S(?:.*?\S)?)\*(?=$|[\s.,!?;:)»])/g, "$1<em>$2</em>").replace(/^#+\s*/gm, "");
+
+/* ===== Avatarlar ===== */
+function figProfile(f) {
+  const p = { ...MED, name: f.n.en, gender: "male", hat: "none", item: "none", outfit: "robe", hairstyle: "short", age: "mid", scene: "theatre" };
+  return applyPresets(p, f.n.en);
+}
+function avatarEl(p, extra) {
+  const s = document.createElement("span");
+  s.className = "av" + (extra ? " " + extra : "");
+  s.setAttribute("aria-hidden", "true");
+  paintAvatar(s, p);
+  return s;
+}
+function paintAvatar(el, p) {
+  const t = TINT[p.scene] || TINT.theatre;
+  el.innerHTML = charSVG({ ...p, mood: "neutral" }, { cls: "bust", vb: "34 4 172 172" });
+  el.style.setProperty("--a1", t[0]);
+  el.style.setProperty("--a2", t[1]);
+  el.style.setProperty("--bd", (-Math.random() * 4).toFixed(2) + "s");
+}
+
+/* ===== Seçim paneli ===== */
+function renderCards() {
+  const ul = $("cards");
+  ul.replaceChildren();
+  for (const f of FIG) {
+    const li = document.createElement("li"), b = document.createElement("button");
+    const nm = f.n[lang], yr = typeof f.y === "string" ? f.y : f.y[lang];
+    b.type = "button";
+    b.className = "card";
+    const tx = document.createElement("span");
+    tx.className = "tx";
+    tx.innerHTML = `<span class="nm">${esc(nm)}</span><span class="rl">${esc(f.r[lang])} · <span class="yr">${esc(yr)}</span></span>`;
+    b.append(avatarEl(figProfile(f)), tx);
+    b.addEventListener("click", () => { if (S.busy) return; $("nameInp").value = nm; summon(nm); });
+    li.append(b);
+    ul.append(li);
+  }
+}
+function hint(text, bad, retry) {
+  const h = $("hint");
+  h.replaceChildren();
+  h.classList.toggle("bad", !!bad);
+  if (!text) return;
+  h.append(text);
+  if (retry) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "link"; b.textContent = T("retry"); b.onclick = retry;
+    h.append(" ", b);
+  }
+}
+
+/* ===== Söhbət jurnalı ===== */
+const nearBottom = () => { const l = $("log"); return l.scrollHeight - l.scrollTop - l.clientHeight < 120; };
+let pinned = true, autoUntil = 0; // jurnal aşağıya "yapışıq"dırmı; öz hamar sürüşdürməmiz davam edirmi
+function scrollLog(force, instant) {
+  const l = $("log");
+  if (force) {
+    pinned = true; autoUntil = performance.now() + 900;
+    l.scrollTo({ top: l.scrollHeight, behavior: instant || RM.matches ? "auto" : "smooth" });
+    $("newPill").hidden = true;
+  } else $("newPill").hidden = false;
+}
+function logReset() {
+  const n = document.createElement("div");
+  n.className = "notice";
+  n.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span data-t="notice"></span>';
+  n.lastChild.textContent = T("notice");
+  $("log").replaceChildren(n);
+  S.failed = null; pinned = true;
+  $("newPill").hidden = true;
+}
+function actBtn(icon, label, fn, cls) {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "act" + (cls ? " " + cls : ""); b.title = label;
+  b.innerHTML = `<svg class="i" aria-hidden="true"><use href="#${icon}"/></svg><span></span>`;
+  b.lastChild.textContent = label;
+  b.onclick = fn;
+  return b;
+}
+function logMsg(kind, text, o = {}) {
+  const log = $("log"), stick = kind === "me" || nearBottom();
+  const row = document.createElement("div");
+  row.className = "msg " + kind + (o.anim === false ? "" : " in");
+  const col = document.createElement("div");
+  col.className = "col";
+  const b = document.createElement("div");
+  b.className = "bub";
+  const who = document.createElement("span");
+  who.className = "sr-only";
+  who.textContent = (kind === "me" ? T("you") : S.prof.name) + ": ";
+  if (kind === "fig") {
+    b.lang = lang;
+    b.innerHTML = rich(text);
+    b.prepend(who);
+    const say2 = plain(text);
+    const acts = document.createElement("div");
+    acts.className = "acts";
+    acts.append(actBtn("i-vol", T("listen"), () => talk(say2, S.prof, "f", true), "listen"), actBtn("i-copy", T("copy"), () => copyText(say2)));
+    col.append(b, acts);
+    log.querySelectorAll(".msg.fig.last").forEach((e) => e.classList.remove("last"));
+    row.classList.add("last");
+    row.append(avatarEl(S.prof), col);
+  } else {
+    b.textContent = text;
+    b.prepend(who);
+    col.append(b);
+    row.append(col);
+  }
+  log.append(row);
+  if (o.anim !== false) scrollLog(stick);
+  return row;
+}
+function logTyping() {
+  const row = document.createElement("div");
+  row.className = "msg fig typing in";
+  const col = document.createElement("div");
+  col.className = "col";
+  col.innerHTML = '<div class="bub"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only"></span></div><div class="slow"></div>';
+  col.querySelector(".sr-only").textContent = S.prof.name + " " + T("thinking");
+  row.append(avatarEl(S.prof), col);
+  const stick = nearBottom();
+  $("log").append(row);
+  scrollLog(stick);
+  return { hint: (t) => { col.querySelector(".slow").textContent = t; if (pinned) scrollLog(true); }, remove: () => row.remove() };
+}
+const errText = (e) => T({ rate: "eRate", busy: "eBusy", net: "eNet", timeout: "eTimeout", service: "eService", aborted: "stopped" }[e.code] || "eErr");
+function failMsg(row, text, e) {
+  const soft = e.code === "aborted";
+  row.classList.add("failed");
+  const box = document.createElement("div");
+  box.className = "err in" + (soft ? " soft" : "");
+  box.setAttribute("role", "alert");
+  box.innerHTML = `<svg class="i" aria-hidden="true"><use href="#${soft ? "i-info" : "i-alert"}"/></svg><span class="et"></span>`;
+  const et = box.querySelector(".et");
+  et.textContent = errText(e);
+  if (e.info) { const c = document.createElement("small"); c.textContent = T("code") + ": " + e.info; et.append(c); }
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "btn sm";
+  b.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-retry"/></svg><span></span>';
+  b.lastChild.textContent = soft ? T("resend") : T("retry");
+  b.onclick = () => { clearFailed(); ask(text); };
+  box.append(b);
+  $("log").append(box);
+  scrollLog(true);
+  S.failed = { row, box };
+}
+function clearFailed() { if (S.failed) { S.failed.row.remove(); S.failed.box.remove(); S.failed = null; } }
+function renderSugg() {
+  const box = $("sugg");
+  box.replaceChildren();
+  if (S.mode !== "chat") return;
+  const asked = S.hist.filter((h) => h.role === "user").map((h) => h.content.trim().toLowerCase());
+  if (asked.length >= 3) return;
+  for (const q of T("sugg")) {
+    if (asked.includes(q.toLowerCase())) continue;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = q; b.disabled = S.busy;
+    b.onclick = () => ask(q);
+    box.append(b);
+  }
+}
+function renderChatHead() {
+  paintAvatar($("chAv"), S.prof);
+  $("chName").textContent = S.prof.name;
+  $("chYears").textContent = S.prof.years || "";
+}
+
+/* ===== Server ilə əlaqə ===== */
+function apiErr(code, info) { const e = new Error(code); e.code = code; e.info = info || ""; return e; }
+function newCtrl() {
+  const c = new AbortController();
+  c.why = "";
+  c.timer = setTimeout(() => { c.why = "timeout"; c.abort(); }, TIMEOUT);
+  S.ctrl = c;
+  return c;
+}
+function endCtrl(c) { clearTimeout(c.timer); if (S.ctrl === c) S.ctrl = null; }
+function abortReq() { if (S.ctrl) { S.ctrl.why = S.ctrl.why || "user"; S.ctrl.abort(); } }
+async function callApi(messages, json, ctrl) {
+  const aborted = () => apiErr(ctrl.why === "timeout" ? "timeout" : "aborted");
+  let r;
+  try {
+    r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages, json: !!json }), signal: ctrl.signal });
+  } catch (e) {
+    if (ctrl.signal.aborted) throw aborted();
+    throw apiErr("net");
+  }
+  let d = null;
+  try { d = JSON.parse(await r.text()); } catch (e) { if (ctrl.signal.aborted) throw aborted(); }
+  if (r.ok && d && typeof d.text === "string" && d.text.trim()) return d.text;
+  if (r.status === 429) throw apiErr("rate", "429");
+  if (d && (d.error === "no_key" || d.error === "key")) throw apiErr("service", r.status + " " + d.error);
+  if (d && d.error === "upstream") throw apiErr("busy", r.status + (d.status ? " " + d.status : ""));
+  throw apiErr("err", r.status + " " + ((d && d.error) || "bad_response"));
+}
+function slowTimers(cb) {
+  const a = setTimeout(() => cb("slow1"), 9000), b = setTimeout(() => cb("slow2"), 22000);
+  return () => { clearTimeout(a); clearTimeout(b); };
+}
+async function fetchProfile(name, ctrl) {
+  const p = "Kimsə tarixi şəxsiyyətlə görüşmək istəyir: «"+name+"». Yalnız JSON qaytar, başqa heç nə yazma. Sahələr: valid (real tarixi şəxsiyyətdirsə true, deyilsə və ya tanımırsansa false), name (tam ad, "+LN[lang]+" dilində), latin (adın latın əlifbası ilə ingiliscə yazılışı), years (həyat illəri), persona (2-3 cümlə: kim idi, hansı dövrdə yaşayıb, danışıq üslubu), greeting (həmin şəxsin öz üslubunda "+LN[lang]+" dilində 1-2 cümləlik salam və özünü təqdim), robe, trim, skin, hair, hatc (hex #rrggbb: geyimin əsas rəngi, haşiyə, dəri, saç və saqqal, baş geyiminin rəngi), hairstyle (bald, balding, short, long), beard (none, short, long, pointed), mustache (none, thin, thick, long), age (young, mid, old), gender (male, female), scene (şəxsin yaşadığı dövrə və məkana ən uyğun fon: theatre, oriental, steppe, castle, battlefield, library, lab, renaissance, city, ancient, egypt, observatory), glasses (true/false), outfit (robe, coat, armor, tunic, cloak), hat (none, crown, turban, kulah, papaq, laurel, beret, helmet, hood, bicorn, fez, tophat, tall), item (none, scroll, sword, book, quill, globe, staff). Görünüş şəxsin tarixi portretlərdəki, miniatürlərdəki və ya fotolardakı tanınmış obrazına, dövrünə və mədəniyyətinə mümkün qədər yaxın olsun.";
+  let raw;
+  for (let i = 0; ; i++) {
+    try {
+      const t = await callApi([{ role: "user", content: p }], true, ctrl);
+      const a = t.indexOf("{"), b = t.lastIndexOf("}");
+      if (a < 0 || b < a) throw apiErr("err", "no_json");
+      try { raw = JSON.parse(t.slice(a, b + 1)); } catch (e) { throw apiErr("err", "bad_json"); }
+      break;
+    } catch (e) {
+      if (i || !/^(no_json|bad_json)$/.test(e.info)) throw e; // yalnız pis JSON-da bir dəfə təkrarla
+    }
+  }
+  const j = norm(raw);
+  return applyPresets(j, j.name + " " + name + " " + String(raw.latin || ""));
+}
+function personaPrompt() {
+  const prof = S.prof, greet = S.greet;
+  return "Sən "+prof.name+" rolunu oynayırsan. "+prof.persona+" Qaydalar: "+LN[lang]+" dilində, birinci şəxsdə, öz dövrünün ruhunda və danışıq tərzində cavab ver. Yalnız tarixən bilinən faktlara əsaslan, bilmədiyini uydurma. Dövrdən sonrakı şeylər sənə naməlumdur, maraqla qarşıla. 2-5 cümlə yaz. Hər cavabın ƏN əvvəlinə həmin cavabın əhval-ruhiyyəsini bildirən tək etiket qoy: [neutral], [happy], [sad], [excited], [angry] və ya [thoughtful]. Rolu pozma. Artıq salamlaşmısan: «"+greet+"».\n\nİstifadəçi ilə söhbət:\n";
+}
+/* Serverin 20 mesaj / 4000 simvol / 50 KB limitinə uyğun "sürüşən pəncərə" */
+function buildMessages() {
+  const pre = personaPrompt(), enc = new TextEncoder();
+  let win = S.hist.slice(-MAX_MSGS);
+  while (win.length && win[0].role !== "user") win = win.slice(1);
+  const mk = (w) => w.map((h, i) => ({ role: h.role, content: (i === 0 ? pre : "") + h.content.slice(0, h.role === "assistant" ? 3000 : MAXLEN) }));
+  let msgs = mk(win);
+  while (win.length > 2 && enc.encode(JSON.stringify({ messages: msgs })).length > BODY_BUDGET) { win = win.slice(2); msgs = mk(win); }
+  return msgs;
+}
+
+/* ===== Əsas axınlar ===== */
+function setMode(m) {
+  S.mode = m;
+  app.dataset.mode = m;
+  stage.classList.toggle("chat", m === "chat");
+  $("pickView").hidden = m !== "pick";
+  $("chatView").hidden = m !== "chat";
+  if (m === "chat") window.scrollTo(0, 0);
+}
+function setBusyUI() {
+  app.classList.toggle("busy", S.busy);
+  const inv = $("inviteBtn");
+  inv.disabled = S.busy;
+  inv.classList.toggle("loading", S.busy && S.mode === "pick" && !S.transition);
+  document.querySelectorAll(".card").forEach((c) => c.setAttribute("aria-disabled", String(S.busy)));
+  document.querySelectorAll("#sugg .chip").forEach((c) => { c.disabled = S.busy; });
+  const sb = $("sendBtn"), stop = S.asking;
+  sb.classList.toggle("stop", stop);
+  sb.querySelector("use").setAttribute("href", stop ? "#i-stop" : "#i-send");
+  sb.setAttribute("aria-label", T(stop ? "stop" : "send"));
+  sb.title = T(stop ? "stop" : "send");
+}
+const srSay = (t) => { const s = $("srStatus"); s.textContent = ""; setTimeout(() => { s.textContent = t; }, 40); };
+const focusComposer = () => { if (FINE.matches) $("msgInp").focus({ preventScroll: true }); };
+
+function summon(raw) {
+  const name = String(raw || "").trim().replace(/\s+/g, " ").slice(0, 80);
+  if (!name) { $("nameInp").focus(); return; }
+  if (S.busy) return;
+  S.job = summonJob(name).finally(() => { S.job = null; });
+}
+async function summonJob(name) {
+  S.busy = true; setBusyUI(); stopTalk(); hint("");
+  const ctrl = newCtrl(), title = fmt(T("summoning"), name);
+  stageWrap.classList.add("summoning");
+  setWait(title, ""); srSay(title);
+  const stopSlow = slowTimers((k) => setWait(title, T(k)));
+  $("cloud").style.visibility = "hidden";
+  await curtain(true);
+  try {
+    const p = await fetchProfile(name, ctrl);
+    stageWrap.classList.remove("summoning");
+    if (!p.valid || !p.name) {
+      setScene("theatre"); drawHost("sad"); setWho();
+      $("cloud").style.visibility = ""; say(T("unk"), "c");
+      await curtain(false);
+      hint(T("unk"), true); srSay(T("unk"));
+      talk(T("unk"), MED, "m");
+      if (FINE.matches) $("nameInp").select();
+      return;
+    }
+    S.prof = p; S.hist = []; S.convId = Date.now(); S.greet = p.greeting || T("hello"); S.lastLine = S.greet;
+    setMode("chat"); setScene(p.scene); drawHost(); drawFig("happy"); setWho(); renderChatHead();
+    logReset(); logMsg("fig", S.greet, { anim: false }); renderSugg();
+    $("nameInp").value = "";
+    $("cloud").style.visibility = ""; say(S.greet, "f");
+    await curtain(false);
+    srSay(p.name + (p.years ? ", " + p.years : ""));
+    talk(plain(S.greet), p, "f");
+    focusComposer();
+  } catch (e) {
+    console.warn(e);
+    stageWrap.classList.remove("summoning");
+    drawHost(); $("cloud").style.visibility = ""; say(T("greet"), "c");
+    await curtain(false);
+    if (e.code !== "aborted") { hint(errText(e) + (e.info ? " (" + T("code") + ": " + e.info + ")" : ""), true, () => summon(name)); srSay(errText(e)); }
+  } finally {
+    stopSlow(); endCtrl(ctrl);
+    stageWrap.classList.remove("summoning");
+    S.busy = false; setBusyUI();
+  }
+}
+
+function ask(raw) {
+  const text = String(raw || "").trim().slice(0, MAXLEN);
+  if (!text || S.mode !== "chat" || S.busy) return;
+  S.job = askJob(text).finally(() => { S.job = null; });
+}
+async function askJob(text) {
+  clearFailed();
+  S.busy = true; S.asking = true; setBusyUI(); stopTalk();
+  S.hist.push({ role: "user", content: text });
+  const meRow = logMsg("me", text);
+  const ta = $("msgInp");
+  if (ta.value.trim() === text) { ta.value = ""; autoGrow(); updateCounter(); }
+  renderSugg();
+  drawFig("thoughtful");
+  say(text, "m");
+  const asked = talk(text, MED, "m");
+  const typing = logTyping();
+  const ctrl = newCtrl();
+  const stopSlow = slowTimers((k) => typing.hint(T(k)));
+  let replied = false;
+  try {
+    const req = callApi(buildMessages(), false, ctrl);
+    req.then(() => { replied = true; }, () => {});
+    await Promise.race([asked, req.then(() => asked, () => {})]); // aparıcı sualı bitirsin; xəta olarsa gözləmə
+    if (!replied && !ctrl.signal.aborted) say("", "f", { thinking: true });
+    const reply = await req;
+    const m = MOOD_RE.exec(reply), clean = strip(reply);
+    if (!clean) throw apiErr("err", "empty");
+    typing.remove();
+    S.hist.push({ role: "assistant", content: reply });
+    S.lastLine = clean;
+    logMsg("fig", clean);
+    drawFig(m ? m[1].toLowerCase() : "neutral");
+    say(plain(clean), "f");
+    saveConv();
+    talk(plain(clean), S.prof, "f");
+  } catch (e) {
+    if (e.code !== "aborted") console.warn(e);
+    typing.remove();
+    stopTalk();
+    if (S.hist.length && S.hist[S.hist.length - 1].role === "user") S.hist.pop();
+    drawFig("neutral");
+    say(plain(S.lastLine || S.greet), "f");
+    failMsg(meRow, text, e);
+  } finally {
+    stopSlow(); endCtrl(ctrl);
+    S.busy = false; S.asking = false; setBusyUI(); renderSugg();
+  }
+}
+
+async function preempt() {
+  if (S.transition) return false;
+  if (S.busy) { if (!S.job) return false; abortReq(); await S.job.catch(() => {}); }
+  return !S.busy;
+}
+async function reset() {
+  if (!(await preempt())) return;
+  S.transition = true; S.busy = true; setBusyUI(); stopTalk(); clearFailed();
+  $("cloud").style.visibility = "hidden";
+  await curtain(true);
+  S.prof = MED; S.hist = []; S.convId = null; S.greet = ""; S.lastLine = "";
+  setMode("pick"); setScene("theatre"); drawHost(); setWho(); logReset(); renderSugg(); hint("");
+  $("nameInp").value = "";
+  $("cloud").style.visibility = ""; say(T("greet"), "c");
+  await curtain(false);
+  S.transition = false; S.busy = false; setBusyUI();
+  talk(T("greet"), MED, "m");
+  if (FINE.matches) $("nameInp").focus({ preventScroll: true });
+}
+async function restore(c) {
+  if (!(await preempt())) return;
+  S.transition = true; S.busy = true; setBusyUI(); stopTalk(); clearFailed();
+  $("cloud").style.visibility = "hidden";
+  await curtain(true);
+  if (c.lang && I18N[c.lang] && c.lang !== lang) { lang = c.lang; store.set("lang", lang); applyLang(); }
+  S.prof = norm(c.prof || {});
+  S.hist = (Array.isArray(c.hist) ? c.hist : []).filter((h) => h && (h.role === "user" || h.role === "assistant") && typeof h.content === "string" && h.content).map((h) => ({ role: h.role, content: h.content }));
+  S.greet = String(c.greet || T("hello"));
+  S.convId = c.id;
+  const la = [...S.hist].reverse().find((x) => x.role === "assistant"), m = la && MOOD_RE.exec(la.content);
+  S.lastLine = la ? strip(la.content) : S.greet;
+  setMode("chat"); setScene(S.prof.scene); drawHost(); drawFig(m ? m[1].toLowerCase() : "neutral"); setWho(); renderChatHead();
+  logReset();
+  logMsg("fig", S.greet, { anim: false });
+  for (const h of S.hist) logMsg(h.role === "user" ? "me" : "fig", h.role === "user" ? h.content : strip(h.content), { anim: false });
+  renderSugg();
+  $("cloud").style.visibility = ""; say(plain(S.lastLine), "f");
+  scrollLog(true, true);
+  await curtain(false);
+  S.transition = false; S.busy = false; setBusyUI();
+  focusComposer();
+}
+
+/* ===== Söhbət tarixçəsi (köhnə versiya ilə eyni format: cwh_hist) ===== */
+function loadH() {
+  try { const a = JSON.parse(store.get(HK, "[]")); return Array.isArray(a) ? a.filter((c) => c && c.prof && Array.isArray(c.hist)) : []; } catch (e) { return []; }
+}
+function saveH(a) { store.set(HK, JSON.stringify(a.slice(0, HMAX))); }
+function saveConv() {
+  if (!S.convId || S.hist.length < 2) return;
+  const a = loadH().filter((c) => c.id !== S.convId);
+  a.unshift({ id: S.convId, ts: Date.now(), lang, prof: S.prof, greet: S.greet, hist: S.hist });
+  saveH(a);
+}
+function fmtDate(ts) {
+  const d = new Date(Number(ts) || Date.now()), now = new Date();
+  try {
+    return d.toDateString() === now.toDateString()
+      ? d.toLocaleTimeString(LOCALE[lang], { hour: "2-digit", minute: "2-digit" })
+      : d.toLocaleDateString(LOCALE[lang], { day: "numeric", month: "short" });
+  } catch (e) { return d.toLocaleDateString(); }
+}
+function renderHist() {
+  const a = loadH(), ul = $("histList");
+  ul.replaceChildren();
+  $("clearBtn").hidden = !a.length;
+  if (!a.length) {
+    const li = document.createElement("li");
+    li.className = "hempty";
+    li.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-hist"/></svg><p></p>';
+    li.querySelector("p").textContent = T("hempty");
+    ul.append(li);
+    return;
+  }
+  for (const c of a) {
+    const prof = norm(c.prof || {}), li = document.createElement("li");
+    li.className = "hi";
+    const open = document.createElement("button");
+    open.type = "button"; open.className = "open";
+    const last = [...c.hist].reverse().find((h) => h && h.role === "assistant");
+    const tx = document.createElement("span");
+    tx.className = "tx";
+    tx.innerHTML = '<span class="t"><span class="nm"></span><time></time></span><span class="p"></span>';
+    tx.querySelector(".nm").textContent = prof.name || "—";
+    const tm = tx.querySelector("time");
+    tm.textContent = fmtDate(c.ts);
+    tm.dateTime = new Date(Number(c.ts) || Date.now()).toISOString();
+    tx.querySelector(".p").textContent = plain(strip(last ? last.content : c.greet || ""));
+    open.append(avatarEl(prof), tx);
+    open.onclick = () => { closeDrawer(true); restore(c); };
+    const del = document.createElement("button");
+    del.type = "button"; del.className = "del"; del.title = T("hdel");
+    del.setAttribute("aria-label", T("hdel") + ": " + (prof.name || ""));
+    del.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-trash"/></svg>';
+    del.onclick = () => { saveH(loadH().filter((z) => z.id !== c.id)); renderHist(); ($("histList").querySelector("button") || $("drawerClose")).focus(); };
+    li.append(open, del);
+    ul.append(li);
+  }
+}
+const drawerOpen = () => $("drawer").classList.contains("on");
+function openDrawer() {
+  renderHist();
+  $("scrim").hidden = false;
+  requestAnimationFrame(() => $("scrim").classList.add("on"));
+  $("drawer").classList.add("on");
+  app.inert = true;
+  $("histBtn").setAttribute("aria-expanded", "true");
+  setTimeout(() => $("drawerClose").focus(), 60);
+}
+function closeDrawer(noFocus) {
+  if (!drawerOpen()) return;
+  $("drawer").classList.remove("on");
+  $("scrim").classList.remove("on");
+  setTimeout(() => { if (!drawerOpen()) $("scrim").hidden = true; }, 260);
+  app.inert = false;
+  $("histBtn").setAttribute("aria-expanded", "false");
+  if (!noFocus) $("histBtn").focus();
+}
+let clearArm = 0;
+function clearAll() {
+  const b = $("clearBtn");
+  if (Date.now() - clearArm > 4000) {
+    clearArm = Date.now();
+    b.textContent = T("hclearSure"); b.classList.add("armed");
+    setTimeout(() => { if (Date.now() - clearArm >= 4000) { b.textContent = T("hclear"); b.classList.remove("armed"); } }, 4100);
+    return;
+  }
+  clearArm = 0;
+  saveH([]);
+  b.textContent = T("hclear"); b.classList.remove("armed");
+  renderHist();
+  $("drawerClose").focus();
+}
+
+/* ===== Tema, dil, səs ===== */
+const effTheme = () => document.documentElement.dataset.theme || (DARKQ.matches ? "dark" : "light");
+function applyTheme() {
+  const dark = effTheme() === "dark", b = $("themeBtn"), lbl = T(dark ? "toLight" : "toDark");
+  b.querySelector("use").setAttribute("href", dark ? "#i-sun" : "#i-moon");
+  b.setAttribute("aria-label", lbl); b.title = lbl;
+  const forced = document.documentElement.dataset.theme;
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
+    const d = forced ? forced === "dark" : /dark/.test(m.media);
+    m.setAttribute("content", d ? "#100e13" : "#f4f0e8");
+  });
+}
+function toggleTheme() {
+  const t = effTheme() === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = t;
+  store.set("theme", t);
+  applyTheme();
+}
+function refreshVoice() {
+  const b = $("sndBtn");
+  b.setAttribute("aria-pressed", String(S.voice));
+  b.setAttribute("aria-label", T("voice"));
+  b.title = T(S.voice ? "voiceOnTip" : "voiceOffTip");
+  b.querySelector("use").setAttribute("href", S.voice ? "#i-vol" : "#i-mute");
+}
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.title = T("docTitle");
+  document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = T(e.dataset.t); });
+  document.querySelectorAll("[data-t-ph]").forEach((e) => { e.placeholder = T(e.dataset.tPh); });
+  document.querySelectorAll("[data-t-label]").forEach((e) => { const v = T(e.dataset.tLabel); e.setAttribute("aria-label", v); if (e.tagName === "BUTTON") e.title = v; });
+  document.querySelectorAll("#langSeg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.l === lang)));
+  $("langSel").value = lang;
+  renderCards(); renderSugg(); refreshVoice(); applyTheme(); setBusyUI();
+  if (drawerOpen()) renderHist();
+}
+function setLang(l) {
+  if (!I18N[l] || l === lang) return;
+  lang = l;
+  store.set("lang", l);
+  applyLang();
+  if (S.mode === "pick" && !S.busy) { stopTalk(); hint(""); say(T("greet"), "c"); talk(T("greet"), MED, "m"); }
+}
+let toastT = 0;
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 1800); }
+async function copyText(s) {
+  try { await navigator.clipboard.writeText(s); toast(T("copied")); }
+  catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = s; ta.style.cssText = "position:fixed;opacity:0";
+    document.body.append(ta); ta.select();
+    try { document.execCommand("copy"); toast(T("copied")); } catch (x) {}
+    ta.remove();
+  }
+}
+
+/* ===== Yazı sahəsi ===== */
+function autoGrow() { const t = $("msgInp"); t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight, 168) + "px"; }
+function updateCounter() {
+  const n = $("msgInp").value.length, c = $("counter");
+  c.textContent = n > MAXLEN * 0.8 ? n + " / " + MAXLEN : "";
+  c.classList.toggle("warn", n >= MAXLEN);
+}
+
+/* ===== Hadisələr ===== */
+$("langSeg").addEventListener("click", (e) => { const b = e.target.closest("button[data-l]"); if (b) setLang(b.dataset.l); });
+$("langSel").addEventListener("change", (e) => setLang(e.target.value));
+$("themeBtn").addEventListener("click", toggleTheme);
+$("sndBtn").addEventListener("click", () => {
+  S.voice = !S.voice;
+  store.set("voice", S.voice ? "on" : "off");
+  if (!S.voice && SS) SS.cancel();
+  refreshVoice();
+  toast(T(S.voice ? "voiceOnTip" : "voiceOffTip"));
+});
+$("histBtn").addEventListener("click", openDrawer);
+$("drawerClose").addEventListener("click", () => closeDrawer());
+$("scrim").addEventListener("click", () => closeDrawer());
+$("clearBtn").addEventListener("click", clearAll);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && drawerOpen()) closeDrawer(); });
+$("swapBtn").addEventListener("click", reset);
+$("swapBtn2").addEventListener("click", reset);
+$("cancelBtn").addEventListener("click", abortReq);
+$("pickForm").addEventListener("submit", (e) => { e.preventDefault(); summon($("nameInp").value); });
+$("chatForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (S.asking) { abortReq(); return; }
+  ask($("msgInp").value);
+});
+$("msgInp").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
+    e.preventDefault();
+    if (!S.busy) ask($("msgInp").value);
+  }
+});
+$("msgInp").addEventListener("input", () => { autoGrow(); updateCounter(); });
+$("log").addEventListener("scroll", () => {
+  if (performance.now() < autoUntil) return;
+  pinned = nearBottom();
+  if (pinned) $("newPill").hidden = true;
+}, { passive: true });
+if ("ResizeObserver" in window) new ResizeObserver(() => { const l = $("log"); if (pinned && S.mode === "chat") l.scrollTop = l.scrollHeight; }).observe($("log"));
+$("newPill").addEventListener("click", () => scrollLog(true));
+DARKQ.addEventListener("change", applyTheme);
+if ("ResizeObserver" in window) new ResizeObserver(() => setTail(S.tail)).observe(stage);
+window.addEventListener("storage", (e) => { if (e.key === HK && drawerOpen()) renderHist(); });
+
+/* ===== Başlanğıc ===== */
+if (!SS) document.documentElement.classList.add("no-tts");
+else { SS.getVoices(); if (!S.voice) $("sndBtn").setAttribute("aria-pressed", "false"); }
+if (!SS) $("sndBtn").hidden = true;
+applyLang();
+setMode("pick");
+setScene("theatre");
+drawHost();
+say(T("greet"), "c");
+setTalk(true, "m");
+setTimeout(() => setTalk(false), 1800);
+
+/* Yalnız vizual effekt: səhnədə siçanı izləyən işıq */
+if (!matchMedia("(hover: none)").matches) {
+  stage.addEventListener("pointermove", (e) => {
+    const r = stage.getBoundingClientRect();
+    stage.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+    stage.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+  });
+  stage.addEventListener("pointerleave", () => { stage.style.removeProperty("--mx"); stage.style.removeProperty("--my"); });
+}
 </script>
 </body>
 </html>
