@@ -132,4 +132,4 @@ app.get("/api/test", limiter, async (_req, res) => {
 });
 
 const port = process.env.PORT || 3000;
-app.listen(port, () => console.log("ChatWithHistory: http://localhost:" + port));
+app.listen(port, () => console.log("CronosAI: http://localhost:" + port));
