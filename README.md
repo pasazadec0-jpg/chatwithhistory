@@ -1,4 +1,4 @@
-# CronosAI — pulsuz versiya (Gemini pulsuz kvotası + pulsuz hostinq)
+# Cronos AI — pulsuz versiya (Gemini pulsuz kvotası + pulsuz hostinq)
 
 ## 1. Pulsuz açar
 https://aistudio.google.com saytına Google hesabı ilə girin → **Get API key**. Kart tələb olunmur.
