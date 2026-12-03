@@ -402,9 +402,9 @@ svg.ch{display:block;height:min(56cqh,72cqw,340px);width:auto;filter:drop-shadow
     </div>
     <div class="tools">
       <div class="seg" id="langSeg" role="group" data-t-label="lang">
-        <button type="button" data-l="az" lang="az">AZ</button><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="ru" lang="ru">RU</button>
+        <button type="button" data-l="az" lang="az">AZ</button><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="ru" lang="ru">RU</button><button type="button" data-l="kk" lang="kk">KZ</button>
       </div>
-      <label class="langsel"><span class="sr-only" data-t="lang"></span><select id="langSel"><option value="az">AZ</option><option value="en">EN</option><option value="ru">RU</option></select><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></label>
+      <label class="langsel"><span class="sr-only" data-t="lang"></span><select id="langSel"><option value="az">AZ</option><option value="en">EN</option><option value="ru">RU</option><option value="kk">KZ</option></select><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></label>
       <button type="button" class="ib" id="sndBtn" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-vol"/></svg></button>
       <button type="button" class="ib" id="themeBtn"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg></button>
       <button type="button" class="ib" id="histBtn" aria-controls="drawer" aria-expanded="false" data-t-label="hist"><svg class="i" aria-hidden="true"><use href="#i-hist"/></svg></button>
@@ -507,8 +507,8 @@ const TIMEOUT = 75000;
 const HK = "cwh_hist", HMAX = 12;
 const MOOD_RE = /^\s*\[(neutral|happy|sad|excited|angry|thoughtful)\]\s*/i;
 const TAG_RE = /^\s*\[\w+\]\s*/;
-const LN = { az: "Azərbaycan", en: "ingilis", ru: "rus" };
-const LOCALE = { az: "az-AZ", en: "en-US", ru: "ru-RU" };
+const LN = { az: "Azərbaycan", en: "ingilis", ru: "rus", kk: "qazax" };
+const LOCALE = { az: "az-AZ", en: "en-US", ru: "ru-RU", kk: "kk-KZ" };
 
 /* ===== Personaj və səhnə rəsmləri (orijinal koddan, dəyişməyib) ===== */
 const HEX=/^#[0-9a-f]{6}$/i;
@@ -625,21 +625,21 @@ const TINT = { theatre: ["#8a6a44", "#2a1d14"], oriental: ["#f6c667", "#c9603f"]
 
 /* Seçim kartları */
 const FIG = [
-  { n: { az: "Nizami Gəncəvi", en: "Nizami Ganjavi", ru: "Низами Гянджеви" }, r: { az: "Şair", en: "Poet", ru: "Поэт" }, y: "1141–1209" },
-  { n: { az: "Şah İsmayıl Xətai", en: "Shah Ismail Khatai", ru: "Шах Исмаил Хатаи" }, r: { az: "Hökmdar, şair", en: "Shah & poet", ru: "Шах и поэт" }, y: "1487–1524" },
-  { n: { az: "Füzuli", en: "Fuzuli", ru: "Физули" }, r: { az: "Şair", en: "Poet", ru: "Поэт" }, y: "1494–1556" },
-  { n: { az: "Məhəmməd Əmin Rəsulzadə", en: "Mammad Amin Rasulzade", ru: "Мамед Эмин Расулзаде" }, r: { az: "Dövlət xadimi", en: "Statesman", ru: "Государственный деятель" }, y: "1884–1955" },
-  { n: { az: "Üzeyir Hacıbəyov", en: "Uzeyir Hajibeyov", ru: "Узеир Гаджибеков" }, r: { az: "Bəstəkar", en: "Composer", ru: "Композитор" }, y: "1885–1948" },
-  { n: { az: "Nəsirəddin Tusi", en: "Nasir al-Din Tusi", ru: "Насир ад-Дин Туси" }, r: { az: "Alim, astronom", en: "Scholar & astronomer", ru: "Учёный, астроном" }, y: "1201–1274" },
-  { n: { az: "Atilla", en: "Attila the Hun", ru: "Аттила" }, r: { az: "Hun hökmdarı", en: "Ruler of the Huns", ru: "Правитель гуннов" }, y: "~406–453" },
-  { n: { az: "Kleopatra", en: "Cleopatra", ru: "Клеопатра" }, r: { az: "Misir kraliçası", en: "Queen of Egypt", ru: "Царица Египта" }, y: { az: "e.ə. 69–30", en: "69–30 BC", ru: "69–30 до н. э." } },
-  { n: { az: "Napoleon Bonapart", en: "Napoleon Bonaparte", ru: "Наполеон Бонапарт" }, r: { az: "Fransa imperatoru", en: "Emperor of the French", ru: "Император Франции" }, y: "1769–1821" },
-  { n: { az: "Mustafa Kamal Atatürk", en: "Mustafa Kemal Atatürk", ru: "Мустафа Кемаль Ататюрк" }, r: { az: "Türkiyə Respublikasının qurucusu", en: "Founder of modern Turkey", ru: "Основатель Турецкой Республики" }, y: "1881–1938" },
-  { n: { az: "Leonardo da Vinçi", en: "Leonardo da Vinci", ru: "Леонардо да Винчи" }, r: { az: "Rəssam, ixtiraçı", en: "Artist & inventor", ru: "Художник, изобретатель" }, y: "1452–1519" },
-  { n: { az: "Albert Eynşteyn", en: "Albert Einstein", ru: "Альберт Эйнштейн" }, r: { az: "Fizik", en: "Physicist", ru: "Физик" }, y: "1879–1955" },
+  { n: { az: "Nizami Gəncəvi", en: "Nizami Ganjavi", ru: "Низами Гянджеви", kk: "Низами Гәнжәуи" }, r: { az: "Şair", en: "Poet", ru: "Поэт", kk: "Ақын" }, y: "1141–1209" },
+  { n: { az: "Şah İsmayıl Xətai", en: "Shah Ismail Khatai", ru: "Шах Исмаил Хатаи", kk: "Шах Исмаил Хатаи" }, r: { az: "Hökmdar, şair", en: "Shah & poet", ru: "Шах и поэт", kk: "Шах әрі ақын" }, y: "1487–1524" },
+  { n: { az: "Füzuli", en: "Fuzuli", ru: "Физули", kk: "Физули" }, r: { az: "Şair", en: "Poet", ru: "Поэт", kk: "Ақын" }, y: "1494–1556" },
+  { n: { az: "Məhəmməd Əmin Rəsulzadə", en: "Mammad Amin Rasulzade", ru: "Мамед Эмин Расулзаде", kk: "Мәммед Әмин Расулзаде" }, r: { az: "Dövlət xadimi", en: "Statesman", ru: "Государственный деятель", kk: "Мемлекет қайраткері" }, y: "1884–1955" },
+  { n: { az: "Üzeyir Hacıbəyov", en: "Uzeyir Hajibeyov", ru: "Узеир Гаджибеков", kk: "Үзеир Гаджибеков" }, r: { az: "Bəstəkar", en: "Composer", ru: "Композитор", kk: "Композитор" }, y: "1885–1948" },
+  { n: { az: "Nəsirəddin Tusi", en: "Nasir al-Din Tusi", ru: "Насир ад-Дин Туси", kk: "Нәсіреддин Туси" }, r: { az: "Alim, astronom", en: "Scholar & astronomer", ru: "Учёный, астроном", kk: "Ғалым, астроном" }, y: "1201–1274" },
+  { n: { az: "Atilla", en: "Attila the Hun", ru: "Аттила", kk: "Аттила" }, r: { az: "Hun hökmdarı", en: "Ruler of the Huns", ru: "Правитель гуннов", kk: "Ғұндар билеушісі" }, y: "~406–453" },
+  { n: { az: "Kleopatra", en: "Cleopatra", ru: "Клеопатра", kk: "Клеопатра" }, r: { az: "Misir kraliçası", en: "Queen of Egypt", ru: "Царица Египта", kk: "Мысыр патшайымы" }, y: { az: "e.ə. 69–30", en: "69–30 BC", ru: "69–30 до н. э.", kk: "б.з.б. 69–30" } },
+  { n: { az: "Napoleon Bonapart", en: "Napoleon Bonaparte", ru: "Наполеон Бонапарт", kk: "Наполеон Бонапарт" }, r: { az: "Fransa imperatoru", en: "Emperor of the French", ru: "Император Франции", kk: "Франция императоры" }, y: "1769–1821" },
+  { n: { az: "Mustafa Kamal Atatürk", en: "Mustafa Kemal Atatürk", ru: "Мустафа Кемаль Ататюрк", kk: "Мұстафа Кемал Ататүрік" }, r: { az: "Türkiyə Respublikasının qurucusu", en: "Founder of modern Turkey", ru: "Основатель Турецкой Республики", kk: "Түркия Республикасының негізін қалаушы" }, y: "1881–1938" },
+  { n: { az: "Leonardo da Vinçi", en: "Leonardo da Vinci", ru: "Леонардо да Винчи", kk: "Леонардо да Винчи" }, r: { az: "Rəssam, ixtiraçı", en: "Artist & inventor", ru: "Художник, изобретатель", kk: "Суретші, өнертапқыш" }, y: "1452–1519" },
+  { n: { az: "Albert Eynşteyn", en: "Albert Einstein", ru: "Альберт Эйнштейн", kk: "Альберт Эйнштейн" }, r: { az: "Fizik", en: "Physicist", ru: "Физик", kk: "Физик" }, y: "1879–1955" },
 ];
 
-/* ===== Mətnlər (AZ / EN / RU) ===== */
+/* ===== Mətnlər (AZ / EN / RU / KK) ===== */
 const I18N = {
   az: {
     slogan: "Tarixi təkcə oxuma, onunla danış.",
@@ -713,6 +713,30 @@ const I18N = {
     listen: "Слушать", copy: "Копировать", copied: "Скопировано", toDark: "Тёмная тема", toLight: "Светлая тема", lang: "Язык",
     kbd: "Enter — отправить, Shift + Enter — новая строка", hello: "Здравствуйте!",
   },
+  kk: {
+    slogan: "Тарихты тек оқыма, онымен сөйлес.",
+    docTitle: "Chronos AI — тарихи тұлғалармен сұхбат",
+    greet: "Сәлем! Бүгін қай тарихи тұлғамен кездескіңіз келеді?",
+    eyebrow: "Тарих сахнада жанданады", h1: "Кіммен сөйлескіңіз келеді?",
+    lede: "Кез келген тарихи тұлғаның атын жазыңыз — Сәяхатшы оны сізбен кездестіреді.",
+    nameLabel: "Тарихи тұлғаның аты", namePh: "Мысалы, Абай", invite: "Шақыру", popular: "Немесе біреуін таңдаңыз",
+    footNote: "Жауаптарды Google Gemini жасанды интеллекті жасайды, олар қате болуы мүмкін. Сұрауларды Google өңдейді — жеке деректеріңізді жазбаңыз.",
+    unk: "Кешіріңіз, бұл атты тарихи тұлға ретінде танымадым. Басқа атты байқап көріңіз.",
+    summoning: "{0} сахнаға шақырылуда…", slow1: "Сәл уақыт алады…", slow2: "Әлі дайындалуда — кейде 30–40 секундқа дейін созылады.", cancel: "Бас тарту",
+    msgLabel: "Сұрағыңыз", msgPh: "Сұрағыңызды жазыңыз…", send: "Жіберу", stop: "Тоқтату", another: "Басқа тұлға",
+    you: "Сіз", thinking: "ойланып жатыр…", logLabel: "Сұхбат", newMsg: "Жаңа жауап",
+    notice: "Бұл бейнені жасанды интеллект сомдайды — жауаптарда қате болуы мүмкін. Жеке ақпаратты бөліспеңіз.",
+    sugg: ["Өзіңіз туралы айтып беріңізші", "Ең үлкен жетістігіңіз қандай болды?", "Сіздің заманыңызда өмір қандай еді?", "Жастарға қандай кеңес берер едіңіз?"],
+    eRate: "Сұраулар тым көп жіберілді. Бір минут күтіп, қайталап көріңіз.", eBusy: "Жасанды интеллект қазір жауап бермей тұр. Сәлден кейін қайталап көріңіз.",
+    eNet: "Серверге қосылу мүмкін болмады. Интернет байланысын тексеріңіз.", eTimeout: "Жауап тым ұзаққа созылды. Қайталап көріңіз.",
+    eService: "Қызмет уақытша қолжетімсіз. Сәлден кейін қайталап көріңіз.", eErr: "Қате орын алды. Қайталап көріңіз.",
+    stopped: "Тоқтатылды.", retry: "Қайталау", resend: "Қайта жіберу", code: "код",
+    hist: "Соңғы сұхбаттар", hempty: "Әзірге сұхбат жоқ. Тұлғаны таңдаңыз — сұхбаттарыңыз осында сақталады.",
+    hclear: "Барлығын жою", hclearSure: "Сенімдісіз бе? Иә, жою", hdel: "Сұхбатты жою", hnote: "Сұхбаттар тек осы браузерде сақталады.",
+    close: "Жабу", voice: "Дыбыстау", voiceOnTip: "Дыбыстау қосулы", voiceOffTip: "Дыбыстау өшірулі",
+    listen: "Тыңдау", copy: "Көшіру", copied: "Көшірілді", toDark: "Қараңғы тақырып", toLight: "Жарық тақырып", lang: "Тіл",
+    kbd: "Enter — жіберу, Shift + Enter — жаңа жол", hello: "Сәлем!",
+  },
 };
 let lang = I18N[store.get("lang")] ? store.get("lang") : "az";
 const T = (k) => (I18N[lang][k] ?? I18N.az[k] ?? k);
@@ -771,9 +795,10 @@ function pickVoice(g) {
   const vs = SS.getVoices();
   let L = vs.filter((v) => v.lang.toLowerCase().startsWith(lang));
   if (!L.length && lang === "az") L = vs.filter((v) => v.lang.toLowerCase().startsWith("tr"));
+  if (!L.length && lang === "kk") L = vs.filter((v) => v.lang.toLowerCase().startsWith("ru"));
   if (!L.length) return null;
   L.sort((a, b) => /natural|online/i.test(b.name) - /natural|online/i.test(a.name));
-  const re = g === "female" ? /banu|emel|svetlana|irina|aria|jenny|zira|hazel|susan|sonia|libby|\bfemale\b|woman/i : /babek|ahmet|dmitry|pavel|guy|davis|christopher|david|mark|george|james|ryan|\bmale\b/i;
+  const re = g === "female" ? /banu|emel|aigul|svetlana|irina|aria|jenny|zira|hazel|susan|sonia|libby|\bfemale\b|woman/i : /babek|ahmet|daulet|dmitry|pavel|guy|davis|christopher|david|mark|george|james|ryan|\bmale\b/i;
   const hit = L.find((v) => re.test(v.name));
   return { v: hit || L[0], exact: !!hit };
 }
