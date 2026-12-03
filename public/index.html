@@ -512,8 +512,8 @@ const LOCALE = { az: "az-AZ", en: "en-US", ru: "ru-RU", kk: "kk-KZ" };
 
 /* ===== Personaj və səhnə rəsmləri (orijinal koddan, dəyişməyib) ===== */
 const HEX=/^#[0-9a-f]{6}$/i;
-const HATS=["none","crown","turban","kulah","papaq","laurel","beret","helmet","hood","bicorn","fez","tophat","tall"],ITEMS=["none","scroll","sword","book","quill","globe","staff"],OUT=["robe","coat","armor","tunic","cloak"];
-const MED={gender:"female",name:"",robe:"#4f6a94",trim:"#e0b030",skin:"#e8c39e",hair:"#5a3a26",hatc:"#c0392b",hat:"beret",beard:"none",mustache:"none",hairstyle:"long",age:"young",outfit:"coat",item:"scroll",glasses:false};
+const HATS=["none","crown","turban","kulah","papaq","laurel","beret","helmet","hood","bicorn","fez","tophat","tall","scarf"],ITEMS=["none","scroll","sword","book","quill","globe","staff","map"],OUT=["robe","coat","armor","tunic","cloak","travel"];
+const MED={gender:"female",name:"",robe:"#3c7a78",trim:"#dcaa3c",skin:"#e2b58c",hair:"#4a2c1e",hatc:"#c0592f",hat:"scarf",beard:"none",mustache:"none",hairstyle:"short",age:"young",outfit:"travel",item:"map",glasses:false};
 const PRE=[
 [/nizami/i,{robe:"#2f5d50",trim:"#d9a93a",skin:"#d6a97d",hair:"#d8d4cb",hatc:"#7b2d26",hat:"kulah",beard:"long",mustache:"thick",hairstyle:"short",age:"old",outfit:"robe",item:"quill",glasses:false}],
 [/xətai|xetai|ismayıl|ismail/i,{robe:"#a3262a",trim:"#e0b030",skin:"#e0b48a",hair:"#3a2a22",hatc:"#b02a2a",hat:"kulah",beard:"none",mustache:"thick",hairstyle:"short",age:"young",outfit:"robe",item:"sword",glasses:false}],
@@ -526,52 +526,83 @@ const PRE=[
 ];
 const c=(v,d)=>HEX.test(v)?v:d,w=(v,a,d)=>a.includes(v)?v:d;
 function sh(h,a){const n=parseInt(h.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(a<0?v*(1+a):v+(255-v)*a)));return"#"+[n>>16,n>>8&255,n&255].map(v=>f(v).toString(16).padStart(2,"0")).join("")}
-function outfit(p){const R=p.robe,T=p.trim,S=p.skin;let o=`<path d="M26 300 Q30 188 120 166 Q210 188 214 300Z" fill="${R}"/><path d="M150 174 Q202 200 208 300 L214 300 Q210 188 150 170Z" fill="${sh(R,-.3)}" opacity=".45"/>`;
+/* ===== Çəkiliş üslubu: qalın kontur, isti rənglər, naxışlı geyim ===== */
+const OL="#3b2417";
+const kMix=(a,b,t)=>{const x=parseInt(a.slice(1),16),y=parseInt(b.slice(1),16),f=(m,n)=>Math.round(m+(n-m)*t);return"#"+[16,8,0].map(s=>f(x>>s&255,y>>s&255).toString(16).padStart(2,"0")).join("")};
+const kLum=h=>{const n=parseInt(h.slice(1),16);return .299*(n>>16)+.587*(n>>8&255)+.114*(n&255)};
+const kTone=h=>kMix(h,"#7a5a3c",.13);
+const kP=(d,f,sw=3.2,x="")=>`<path d="${d}" fill="${f}" stroke="${OL}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" ${x}/>`;
+const kL=(d,s,w=2,o=1)=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${o}"/>`;
+const kC=(x,y,r,f,sw=2.6)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${OL}" stroke-width="${sw}"/>`;
+const kBelt=T=>kP("M28 268 Q120 286 212 268 L214 284 Q120 302 26 284Z","#7a5230",3.2)+[48,78,162,192].map(x=>kC(x,276+9*(1-((x-120)/92)**2),2.6,"#d9b86a",1.6)).join("")+kP("M107 276 h26 v19 h-26Z",T,2.8)+kL("M112 281 h16 v9 h-16Z",OL,1.6);
+function outfit(p){const R=kTone(p.robe),T=p.trim,S=p.skin,RD=sh(R,-.3),FUR=kMix("#8a6e4e",R,.12),FUL=sh(FUR,.3);
+let o=kP("M26 306 Q30 188 120 166 Q210 188 214 306Z",R,3.4)+`<path d="M152 176 Q204 202 210 300 L213 306 Q209 190 152 171Z" fill="${RD}" opacity=".4"/>`;
 switch(p.outfit){
-case"coat":o+=`<path d="M98 170 L120 236 L142 170Z" fill="#f4f0e6"/><path d="M92 170 L116 246 L80 262 L66 196Z" fill="${sh(R,-.22)}"/><path d="M148 170 L124 246 L160 262 L174 196Z" fill="${sh(R,-.22)}"/><path d="M104 172 L120 190 L136 172" stroke="#222" stroke-width="3.5" fill="none"/><circle cx="120" cy="256" r="4" fill="${T}"/><circle cx="120" cy="278" r="4" fill="${T}"/>`;break;
-case"armor":o+=`<path d="M64 200 Q120 176 176 200 L168 290 L72 290Z" fill="#aeb6bf" stroke="#5c646c" stroke-width="3"/><path d="M120 190 V290" stroke="#5c646c" stroke-width="3"/><circle cx="46" cy="206" r="22" fill="#9aa3ad" stroke="#5c646c" stroke-width="3"/><circle cx="194" cy="206" r="22" fill="#9aa3ad" stroke="#5c646c" stroke-width="3"/><rect x="72" y="262" width="96" height="10" fill="${T}"/>`;break;
-case"tunic":o+=`<ellipse cx="120" cy="174" rx="27" ry="10" fill="${sh(S,-.1)}" stroke="${T}" stroke-width="6"/><path d="M58 288 H182" stroke="${T}" stroke-width="8"/>`;break;
-case"cloak":o+=`<ellipse cx="120" cy="178" rx="72" ry="20" fill="#efe8dc" stroke="#b9ad98" stroke-width="3" stroke-dasharray="6 4"/><circle cx="120" cy="206" r="8" fill="${T}" stroke="#222" stroke-width="2"/>`;break;
-default:o+=`<path d="M120 200 V300" stroke="${T}" stroke-width="10"/><path d="M86 172 L120 226 L154 172" stroke="${T}" stroke-width="14" fill="none" stroke-linejoin="round"/><path d="M34 262 Q120 280 206 262 L208 274 Q120 292 32 274Z" fill="${T}"/><path d="M84 230 Q100 262 90 296 M156 230 Q140 262 150 296" stroke="${sh(R,-.3)}" stroke-width="2.5" fill="none" opacity=".6"/>`}
+case"coat":o+=kP("M98 170 L122 240 L146 170Z","#f4f0e6",2.6)+kP("M90 170 L116 248 L78 264 L64 196Z",sh(R,-.15),3)+kP("M150 170 L126 248 L162 264 L176 196Z",sh(R,-.15),3)+kL("M104 172 L122 192 L140 172",OL,3.4)+kC(122,256,4,T,2)+kC(122,277,4,T,2)+kL("M70 214 l10 14 M170 214 l-10 14",T,2.2,.8);break;
+case"armor":o+=kP("M62 200 Q120 174 178 200 L170 292 L70 292Z","#b3bbc3",3.2)+kL("M120 188 V292 M84 214 Q120 228 156 214 M78 242 Q120 254 162 242 M76 268 Q120 278 164 268","#6b737a",2.2)+kL("M92 204 Q110 196 118 202","#eef2f5",2.4,.8)+kC(46,206,22,"#9ea7b0",3.2)+kC(194,206,22,"#9ea7b0",3.2)+kL("M36 198 Q42 188 54 190 M184 190 Q196 188 202 198","#eef2f5",2.4,.8)+kP("M70 268 H170 V282 H70Z",T,3)+[84,104,124,144,160].map(x=>kC(x,275,2.2,"#fff3c4",1.4)).join("");break;
+case"tunic":o+=`<ellipse cx="120" cy="176" rx="28" ry="11" fill="${sh(S,-.18)}" stroke="${OL}" stroke-width="3"/><ellipse cx="120" cy="174" rx="28" ry="11" fill="none" stroke="${T}" stroke-width="6"/><ellipse cx="120" cy="174" rx="31" ry="13.5" fill="none" stroke="${OL}" stroke-width="2"/>`+kP("M58 284 H182 V296 H58Z",T,3)+kL("M64 290 h112",OL,1.4,.6);break;
+case"cloak":o+=`<ellipse cx="120" cy="180" rx="74" ry="21" fill="#ede3d0" stroke="${OL}" stroke-width="3.2"/>`+kL("M54 184 l-4 5 M66 196 l-3 5 M82 202 l-2 5 M100 206 l-1 5 M140 206 l1 5 M158 202 l2 5 M174 196 l3 5 M186 184 l4 5","#b9ad98",2.4)+kC(120,208,8,T,2.8)+kL("M86 226 q8 -10 16 0 q8 10 16 0 q8 -10 16 0",T,2.2,.9)+kBelt(T);break;
+case"travel":o+=kP("M64 182 Q120 156 176 182 Q166 206 120 208 Q74 206 64 182Z",sh(R,-.12),3.2)+kL("M82 186 Q120 174 158 186 M92 196 Q120 190 148 196",RD,2,.7)+kP("M100 172 L121 202 L142 172Z","#f1e6cf",2.6)+kL("M104 176 L121 196 L138 176","#cdbd9d",1.6)+kC(121,208,5.5,T,2.4)
++kL("M32 288 l8 -8 l8 8 l8 -8 l8 8 l8 -8 l8 8",T,2.2,.95)+kL("M150 288 l8 -8 l8 8 l8 -8 l8 8 l8 -8",T,2.2,.95)
++[[60,230],[180,230]].map(([x,y])=>kL(`M${x} ${y-9} L${x+9} ${y} L${x} ${y+9} L${x-9} ${y}Z`,T,2.4)+`<circle cx="${x}" cy="${y}" r="2.6" fill="${T}"/>`).join("")
++`<path d="M170 180 L84 262" stroke="${OL}" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M170 180 L84 262" stroke="#94613a" stroke-width="9.5" fill="none" stroke-linecap="round"/><path d="M170 180 L84 262" stroke="#e2bd84" stroke-width="1.6" fill="none" stroke-dasharray="3 4"/>`
++kP("M52 258 Q52 250 60 250 H100 Q108 250 108 258 V306 H52Z","#8a5a30",3.2)+kP("M52 258 Q52 250 60 250 H100 Q108 250 108 258 V270 Q80 282 52 270Z","#a77344",3)+kP("M74 274 h12 v9 h-12Z",T,2.2)+kBelt(T);break;
+default:o+=`<path d="M98 170 L122 222 L146 170Z" fill="${sh(R,-.5)}"/>`
++kL("M44 252 q8 -12 16 0 q8 12 16 0 q8 -12 16 0",T,2.2,.9)+kL("M148 252 q8 -12 16 0 q8 12 16 0 q8 -12 16 0",T,2.2,.9)
++kL("M36 222 q6 -10 12 0 q6 10 12 0 M180 222 q6 -10 12 0 q6 10 12 0",T,2,.85)
++[[66,238],[174,238]].map(([x,y])=>kL(`M${x} ${y-10} L${x+10} ${y} L${x} ${y+10} L${x-10} ${y}Z`,T,2.4)+kL(`M${x} ${y-4} L${x+4} ${y} L${x} ${y+4} L${x-4} ${y}Z`,T,1.8)).join("")
++`<path d="M90 172 L123 238 L158 172" fill="none" stroke="${OL}" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/><path d="M90 172 L123 238 L158 172" fill="none" stroke="${T}" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M90 172 L123 238 L158 172" fill="none" stroke="${RD}" stroke-width="2.4" stroke-dasharray="1 6.5" stroke-linecap="round" opacity=".75"/>`
++kP("M20 222 Q34 178 92 168 L120 190 L148 168 Q206 178 220 222 Q196 202 160 206 L120 218 L80 206 Q44 202 20 222Z",FUR,3.4)
++kL("M26 216 l-4 4 M38 198 l-4 3 M60 184 l-3 4 M214 216 l4 4 M202 198 l4 3 M180 184 l3 4 M44 208 l-3 4 M196 208 l3 4",FUL,2.2)
++kL("M86 204 l4 -4 M100 212 l3 -4 M154 204 l-4 -4 M140 212 l-3 -4 M70 196 l2 -4 M170 196 l-2 -4",FUL,2)
++`<path d="M96 198 Q120 218 144 198" fill="none" stroke="${OL}" stroke-width="7" stroke-linecap="round"/><path d="M96 198 Q120 218 144 198" fill="none" stroke="#a88652" stroke-width="3.6" stroke-linecap="round"/>`
++kC(96,197,7.5,"#a9b0b5",2.8)+kC(144,197,7.5,"#a9b0b5",2.8)+`<circle cx="94" cy="195" r="2" fill="#fff" opacity=".8"/><circle cx="142" cy="195" r="2" fill="#fff" opacity=".8"/>`
++kBelt(T)}
 return o}
 function item(p){const T=p.trim;switch(p.item){
-case"scroll":return`<rect x="164" y="266" width="58" height="18" rx="9" fill="#f0e2bd" stroke="#8a6a3a" stroke-width="2"/><ellipse cx="166" cy="275" rx="4" ry="9" fill="#d8c28f" stroke="#8a6a3a"/>`;
-case"sword":return`<rect x="191" y="168" width="7" height="118" fill="#d5dbe0" stroke="#6b737a"/><rect x="178" y="270" width="34" height="7" rx="3" fill="${T}" stroke="#333"/>`;
-case"book":return`<rect x="164" y="254" width="48" height="38" rx="3" fill="#6b3a2a" stroke="#2b2118" stroke-width="2"/><rect x="169" y="259" width="38" height="28" fill="none" stroke="${T}" stroke-width="2"/>`;
-case"quill":return`<path d="M190 280 Q196 240 216 212" stroke="#f4f0e6" stroke-width="4" fill="none"/><path d="M216 212 Q232 226 208 246 Q218 232 216 212Z" fill="#f4f0e6" stroke="#bbb"/>`;
-case"globe":return`<circle cx="194" cy="258" r="24" fill="#4a86c5" stroke="#2b2118" stroke-width="2"/><path d="M174 252 Q190 240 210 256 M180 272 Q196 266 206 274" stroke="#5f9a46" stroke-width="6" fill="none"/>`;
-case"staff":return`<rect x="195" y="150" width="6" height="150" fill="#6b4a2a"/><circle cx="198" cy="148" r="8" fill="${T}" stroke="#333"/>`;
+case"scroll":return kP("M168 262 Q194 254 224 264 L222 287 Q194 279 170 289Z","#efe0b8",2.8)+`<ellipse cx="168" cy="275.5" rx="5" ry="13.5" fill="#d9c391" stroke="${OL}" stroke-width="2.6"/><ellipse cx="223" cy="275.5" rx="4" ry="11.5" fill="#e4d2a2" stroke="${OL}" stroke-width="2.6"/>`+kL("M177 269 Q195 265 214 271 M177 277 Q195 273 214 279 M177 284 Q190 281 200 283","#8a6a3a",1.5,.75);
+case"sword":return kP("M191 160 H199 V268 H191Z","#d9dfe4",2.8)+kL("M195 166 V262","#8a939a",1.6)+kP("M176 268 H214 V277 H176Z",T,2.8)+kP("M192 277 H198 V294 H192Z","#6b4528",2.6)+kC(195,298,5,T,2.6);
+case"book":return kP("M164 252 H214 V292 H164Z","#7a4430",3)+kP("M169 257 H209 V287 H169Z","none",2.2,`stroke="${T}"`)+kL("M172 262 H206 M172 272 H206 M172 281 H198",T,1.6,.9)+kL("M164 258 H170 M164 270 H170 M164 282 H170",OL,2);
+case"quill":return kP("M158 238 H206 V282 H158Z","#efe0b8",2.8,'transform="rotate(8 182 260)"')+kL("M165 248 H198 M165 256 H198 M165 264 H190 M165 272 H196","#8a6a3a",1.5,.75)+kP("M198 288 Q202 244 224 206 Q240 224 214 252 Q206 262 198 288Z","#f7f1e4",2.6)+kL("M222 212 Q208 246 200 284","#bbae92",1.6)+kP("M196 292 L199 284 L202 290Z","#3b2417",1.6);
+case"globe":return kC(194,256,25,"#4f8bb8",3)+kL("M171 250 Q188 236 212 254 M178 272 Q196 264 210 274 M182 242 Q190 238 198 242","#6a9a4a",6)+kL("M194 231 Q182 256 194 281 M169 256 H219",OL,1.4,.6)+kP("M180 284 H208 V292 H180Z","#7a5230",2.6);
+case"staff":return kP("M193 150 H200 V300 H193Z","#7a5230",2.8)+kC(197,146,9,T,2.8)+kL("M193 180 h7 M193 220 h7 M193 260 h7",OL,1.6,.7);
+case"map":return kP("M160 256 L226 246 L228 276 L162 288Z","#ecdcb0",2.8,'transform="rotate(-4 194 268)"')+`<ellipse cx="161" cy="271" rx="5" ry="16" fill="#d3bb87" stroke="${OL}" stroke-width="2.6"/>`+kL("M172 262 Q184 256 192 264 Q200 270 214 260 M176 276 Q188 270 198 278 M204 270 l6 6 M210 270 l-6 6","#8a5a3a",1.6,.85)+kP("M184 250 H192 V292 H184Z","#b5532f",2.2,'transform="rotate(-4 188 270)"');
 default:return""}}
-function hat(p){const T=p.trim,R=p.robe,H=p.hatc,D=sh(H,-.35);switch(p.hat){
-case"crown":return`<path d="M84 74 L88 36 L104 58 L120 28 L136 58 L152 36 L156 74Z" fill="#e6b832" stroke="#8a6a10" stroke-width="2.5"/><rect x="84" y="70" width="72" height="9" fill="#c99a1c"/><circle cx="120" cy="46" r="4.5" fill="#c0392b"/><circle cx="96" cy="58" r="3" fill="#2f6fb0"/><circle cx="144" cy="58" r="3" fill="#2f6fb0"/>`;
-case"turban":return`<ellipse cx="120" cy="68" rx="50" ry="30" fill="${H}"/><path d="M72 70 Q120 36 168 70 M76 80 Q120 48 164 80 M86 56 Q120 40 154 56" stroke="${sh(H,-.25)}" stroke-width="3" fill="none"/><circle cx="120" cy="50" r="6" fill="#c0392b" stroke="${T}" stroke-width="2"/>`;
-case"kulah":return`<path d="M86 76 L92 20 Q120 8 148 20 L154 76Z" fill="${H}" stroke="${D}" stroke-width="2"/><path d="M92 30 Q120 22 148 30" stroke="${sh(H,.2)}" stroke-width="3" fill="none"/><ellipse cx="120" cy="74" rx="41" ry="10" fill="#f1ece0" stroke="#b9ad98" stroke-width="2"/><path d="M84 70 Q120 82 156 70" stroke="#d6ccb8" stroke-width="3" fill="none"/>`;
-case"papaq":return`<path d="M80 80 Q72 26 120 24 Q168 26 160 80 Q120 64 80 80Z" fill="${H}" stroke="${D}" stroke-width="2"/><path d="M92 44 l4 6 M108 36 l3 7 M126 36 l-3 7 M142 46 l-4 6 M100 60 l3 6 M138 62 l-3 6" stroke="${sh(H,.25)}" stroke-width="2.5" stroke-linecap="round"/>`;
-case"laurel":return[[80,86,-60],[84,72,-40],[94,62,-20],[108,57,0]].map(([x,y,a])=>`<ellipse cx="${x}" cy="${y}" rx="10" ry="4.5" fill="#4f8a3a" transform="rotate(${a} ${x} ${y})"/><ellipse cx="${240-x}" cy="${y}" rx="10" ry="4.5" fill="#4f8a3a" transform="rotate(${-a} ${240-x} ${y})"/>`).join("");
-case"beret":return`<ellipse cx="128" cy="68" rx="44" ry="17" fill="${H}" transform="rotate(-8 128 68)"/><circle cx="130" cy="52" r="3.5" fill="${H}"/>`;
-case"helmet":return`<path d="M80 92 Q76 30 120 28 Q164 30 160 92 L150 92 Q150 62 120 60 Q90 62 90 92Z" fill="#aeb6bf" stroke="#5c646c" stroke-width="3"/><rect x="116" y="30" width="8" height="32" fill="#5c646c"/><rect x="112" y="60" width="16" height="30" fill="#aeb6bf" stroke="#5c646c" stroke-width="2"/>`;
-case"hood":return`<path d="M70 124 Q58 30 120 26 Q182 30 170 124 L156 98 Q158 64 120 62 Q82 64 84 98Z" fill="${H}"/>`;
-case"bicorn":return`<path d="M50 84 Q62 36 120 44 Q178 36 190 84 Q154 60 120 66 Q86 60 50 84Z" fill="${H}" stroke="#000" stroke-width="2"/><circle cx="120" cy="56" r="5" fill="#c0392b" stroke="#fff"/>`;
-case"fez":return`<path d="M88 74 L96 36 H144 L152 74Z" fill="${H}"/><path d="M120 36 Q150 36 152 62" stroke="#222" stroke-width="2.5" fill="none"/><circle cx="152" cy="64" r="3" fill="#222"/>`;
-case"tophat":return`<rect x="90" y="18" width="60" height="52" fill="${H}"/><rect x="90" y="56" width="60" height="9" fill="${T}"/><ellipse cx="120" cy="70" rx="44" ry="8" fill="${H}"/>`;
-case"tall":return`<rect x="92" y="10" width="56" height="56" fill="${H}"/><rect x="92" y="50" width="56" height="9" fill="${T}"/><ellipse cx="120" cy="66" rx="46" ry="9" fill="${H}"/>`;
+function hat(p){const T=p.trim,H=kTone(p.hatc),D=sh(H,-.35),LH=sh(H,.3);switch(p.hat){
+case"crown":return kP("M82 76 L86 34 L103 58 L120 26 L137 58 L154 34 L158 76Z","#e8b832",3.2)+kP("M82 70 H158 V81 H82Z","#c99a1c",2.8)+kC(120,46,4.8,"#c0392b",2)+kC(95,57,3.2,"#2f6fb0",1.8)+kC(145,57,3.2,"#2f6fb0",1.8)+kL("M92 74 h56","#fff0b0",1.6,.8);
+case"turban":return kP("M74 86 Q66 34 120 26 Q174 34 166 86 Q150 64 120 62 Q90 64 74 86Z",H,3.4)+kP("M76 80 Q58 114 68 158 L86 150 Q80 120 90 92Z",H,3)+kL("M72 100 Q74 126 78 148",D,2,.8)+kL("M76 72 Q108 40 160 56 M74 84 Q112 52 166 76 M92 48 Q122 34 154 46 M100 62 Q128 52 160 66",D,2.4,.9)+kL("M82 58 Q104 40 134 38 M96 72 Q124 56 150 66",LH,2.6,.85)+kC(120,50,5.5,"#c0392b",2.4);
+case"kulah":return kP("M86 78 L92 18 Q120 6 148 18 L154 78Z",H,3.2)+kL("M96 30 Q120 22 144 30 M99 48 Q120 42 141 48 M101 62 Q120 57 139 62",LH,2.4,.9)+kL("M96 24 L100 74 M144 24 L140 74",D,1.8,.6)+kP("M80 80 Q120 96 160 80 L160 66 Q120 82 80 66Z","#efe6d2",3)+kL("M92 76 v10 M104 80 v10 M116 82 v10 M128 82 v10 M140 80 v10 M152 76 v10","#cdbd9d",1.6);
+case"papaq":return kP("M78 82 Q70 26 120 22 Q170 26 162 82 Q120 66 78 82Z",H,3.2)+kL("M92 44 l4 7 M108 34 l3 8 M126 34 l-3 8 M142 46 l-4 7 M100 60 l3 7 M138 62 l-3 7 M84 64 l4 5 M156 64 l-4 5",LH,2.6)+kL("M84 78 Q120 66 156 78",D,2,.7);
+case"laurel":return[[80,86,-60],[84,72,-40],[94,62,-20],[108,57,0]].map(([x,y,a])=>`<ellipse cx="${x}" cy="${y}" rx="10" ry="4.8" fill="#5f9a46" stroke="${OL}" stroke-width="2" transform="rotate(${a} ${x} ${y})"/><ellipse cx="${240-x}" cy="${y}" rx="10" ry="4.8" fill="#5f9a46" stroke="${OL}" stroke-width="2" transform="rotate(${-a} ${240-x} ${y})"/>`).join("");
+case"beret":return`<ellipse cx="128" cy="68" rx="45" ry="18" fill="${H}" stroke="${OL}" stroke-width="3.2" transform="rotate(-8 128 68)"/><path d="M96 66 Q128 56 160 62" fill="none" stroke="${LH}" stroke-width="2.4" stroke-linecap="round" opacity=".8" transform="rotate(-8 128 68)"/>`+kC(131,51,4,H,2.4);
+case"helmet":return kP("M80 92 Q76 30 120 28 Q164 30 160 92 L150 92 Q150 62 120 60 Q90 62 90 92Z","#b3bbc3",3.2)+kP("M115 28 H125 V62 H115Z","#6b737a",2.6)+kP("M111 60 H129 V92 H111Z","#b3bbc3",2.6)+kL("M92 52 Q100 38 112 34","#eef2f5",2.4,.8)+kC(88,68,2.4,"#fff3c4",1.4)+kC(152,68,2.4,"#fff3c4",1.4);
+case"hood":return kP("M70 124 Q58 30 120 26 Q182 30 170 124 L156 98 Q158 64 120 62 Q82 64 84 98Z",H,3.4)+kL("M82 60 Q94 36 120 32 M96 98 Q100 72 120 70",LH,2.2,.7);
+case"bicorn":return kP("M48 86 Q60 34 120 44 Q180 34 192 86 Q154 60 120 66 Q86 60 48 86Z",H,3.4)+kL("M58 80 Q86 62 120 68 Q154 62 182 80",T,2.6,.9)+kC(120,56,5,"#c0392b",2.2);
+case"fez":return kP("M88 76 L96 34 H144 L152 76Z",H,3.2)+kL("M120 34 Q152 36 154 66",OL,2.6)+kC(154,68,3.6,"#e0b030",2);
+case"tophat":return kP("M90 16 H150 V68 H90Z",H,3.2)+kP("M90 54 H150 V65 H90Z",T,2.8)+`<ellipse cx="120" cy="70" rx="46" ry="9" fill="${H}" stroke="${OL}" stroke-width="3.2"/>`;
+case"tall":return kP("M92 8 H148 V64 H92Z",H,3.2)+kP("M92 48 H148 V59 H92Z",T,2.8)+`<ellipse cx="120" cy="66" rx="48" ry="10" fill="${H}" stroke="${OL}" stroke-width="3.2"/>`;
+case"scarf":{let br="";for(let i=0;i<7;i++)br+=kP(`M${81-i*1.2} ${(124+i*14).toFixed(0)} q-9 4 -9 12 q9 8 18 4 q4 -8 -9 -16Z`,p.hair,2.4);
+return kP("M74 94 Q64 38 120 30 Q176 38 166 94 Q150 66 120 64 Q90 66 74 94Z",H,3.4)+kL("M78 78 Q112 46 162 64 M76 90 Q114 58 166 84",D,2.4,.9)+kL("M88 52 Q118 38 152 50",LH,2.6,.85)+kL("M76 84 Q120 66 164 84",T,3.2,.95)+kP("M150 60 Q176 44 182 66 Q172 76 156 70Z",H,3)+kP("M158 70 Q184 88 174 112 Q164 94 152 76Z",H,3)+kL("M164 56 Q172 62 176 68",D,1.8,.8)+br+kC(83,119,3,T,1.8)+kC(157,119,3,T,1.8)}
 default:return""}}
-function face(p){const S=p.skin,SD=sh(S,-.2),H=p.hair,mo=p.mood||"neutral";let f="";
-if(p.hairstyle==="long")f+=`<path d="M78 100 Q70 50 120 52 Q170 50 162 100 Q172 160 160 196 L80 196 Q68 160 78 100Z" fill="${H}"/>`;
-f+=`<ellipse cx="82" cy="106" rx="6" ry="10" fill="${SD}"/><ellipse cx="158" cy="106" rx="6" ry="10" fill="${SD}"/><ellipse cx="120" cy="104" rx="37" ry="42" fill="${S}"/><ellipse cx="98" cy="118" rx="8" ry="5" fill="#e07070" opacity=".22"/><ellipse cx="142" cy="118" rx="8" ry="5" fill="#e07070" opacity=".22"/>`;
-if(p.hairstyle==="short"||p.hairstyle==="long")f+=`<path d="M83 100 Q80 58 120 58 Q160 58 157 100 Q150 80 120 76 Q90 80 83 100Z" fill="${H}"/>`;
-if(p.hairstyle==="balding")f+=`<path d="M84 104 Q78 82 88 72 Q86 90 92 108Z M156 104 Q162 82 152 72 Q154 90 148 108Z" fill="${H}"/>`;
-if(p.age==="old")f+=`<path d="M98 78 Q120 73 142 78 M101 84 Q120 80 139 84 M98 118 Q102 124 100 130 M142 118 Q138 124 140 130" stroke="${SD}" stroke-width="1.7" fill="none"/>`;
-const B=p.beard==="short"?`<path d="M84 108 Q86 150 120 152 Q154 150 156 108 Q150 126 120 128 Q90 126 84 108Z" fill="${H}"/>`:p.beard==="long"?`<path d="M84 108 Q80 170 120 208 Q160 170 156 108 Q150 128 120 130 Q90 128 84 108Z" fill="${H}"/><path d="M108 150 Q106 178 114 196 M132 150 Q134 178 126 196 M120 156 V200" stroke="${sh(H,.25)}" stroke-width="2" fill="none"/>`:p.beard==="pointed"?`<path d="M86 110 Q88 146 120 178 Q152 146 154 110 Q148 128 120 130 Q92 128 86 110Z" fill="${H}"/>`:"";
+function face(p){const S=p.skin,SD=sh(S,-.22),H=p.hair,mo=p.mood||"neutral",HD=sh(H,-.32),HLt=sh(H,.3),BR=kLum(H)>150?sh(H,-.55):sh(H,-.22),fem=p.gender==="female",lk=p.look||0;let f="";
+if(p.hairstyle==="long")f+=kP("M77 100 Q68 46 120 48 Q172 46 163 100 Q174 160 160 200 L80 200 Q66 160 77 100Z",H,3.2)+kL("M88 90 Q80 140 90 190 M152 90 Q160 140 150 190",HLt,2,.6);
+f+=`<ellipse cx="82" cy="106" rx="6.5" ry="10" fill="${S}" stroke="${OL}" stroke-width="2.8"/><ellipse cx="158" cy="106" rx="6.5" ry="10" fill="${S}" stroke="${OL}" stroke-width="2.8"/>`+kL("M80 101 q4 4 0 9",SD,1.6)+kL("M160 101 q-4 4 0 9",SD,1.6);
+f+=`<ellipse cx="120" cy="104" rx="37" ry="42" fill="${S}"/><path d="M142 66 Q160 98 156 108 Q152 128 142 138 Q136 144 124 146 Q146 128 146 104 Q146 84 142 66Z" fill="${SD}" opacity=".5"/><ellipse cx="97" cy="120" rx="8" ry="5" fill="#d9705f" opacity="${fem?.3:.2}"/><ellipse cx="143" cy="120" rx="8" ry="5" fill="#d9705f" opacity="${fem?.3:.2}"/><ellipse cx="120" cy="104" rx="37" ry="42" fill="none" stroke="${OL}" stroke-width="3.4"/>`;
+if(p.hairstyle==="short"||p.hairstyle==="long")f+=kP("M83 100 Q78 56 120 56 Q162 56 157 100 Q150 80 120 76 Q90 80 83 100Z",H,3)+kL("M92 70 Q104 62 118 62 M126 62 Q140 64 150 72",HLt,2,.7);
+if(p.hairstyle==="balding")f+=kP("M84 104 Q78 82 88 72 Q86 90 92 108Z",H,2.6)+kP("M156 104 Q162 82 152 72 Q154 90 148 108Z",H,2.6);
+if(p.age==="old")f+=kL("M96 78 Q120 72 144 78 M99 84 Q120 79 141 84 M97 119 Q101 125 99 132 M143 119 Q139 125 141 132 M88 100 l-5 -3 M88 104 l-6 1 M152 100 l5 -3 M152 104 l6 1",SD,1.7,.9);
+else if(p.age==="mid")f+=kL("M98 79 Q120 74 142 79 M98 119 Q101 123 100 128 M142 119 Q139 123 140 128",SD,1.5,.8);
+const B=p.beard==="short"?kP("M84 108 Q86 150 120 152 Q154 150 156 108 Q150 126 120 128 Q90 126 84 108Z",H,3)+kL("M96 130 Q120 142 144 130",HLt,1.8,.7):p.beard==="long"?kP("M84 108 Q80 170 120 208 Q160 170 156 108 Q150 128 120 130 Q90 128 84 108Z",H,3.2)+kL("M108 150 Q106 178 114 198 M132 150 Q134 178 126 198 M120 156 V204 M96 140 Q94 168 104 190 M144 140 Q146 168 136 190",HLt,2,.8)+kL("M100 134 Q98 160 108 186 M140 134 Q142 160 132 186",HD,1.6,.6):p.beard==="pointed"?kP("M86 110 Q88 146 120 180 Q152 146 154 110 Q148 128 120 130 Q92 128 86 110Z",H,3.2)+kL("M110 142 Q112 160 120 172 M130 142 Q128 160 120 172",HLt,1.8,.8):"";
 f+=B;
-f+=`<path d="M120 102 Q113 118 117 124 Q121 127 126 124" stroke="${SD}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
-const M=p.mustache==="thin"?`<path d="M104 125 Q120 118 136 125 Q120 123 104 125Z" fill="${H}" stroke="${H}" stroke-width="2.5"/>`:p.mustache==="thick"?`<path d="M100 127 Q108 116 120 122 Q132 116 140 127 Q130 131 120 127 Q110 131 100 127Z" fill="${H}"/>`:p.mustache==="long"?`<path d="M100 125 Q110 116 120 122 Q130 116 140 125 Q146 142 138 152 Q136 134 120 129 Q104 134 102 152 Q94 142 100 125Z" fill="${H}"/>`:"";
-f+=MOUTH(mo)+M;
-f+=`<path d="${BROWS[mo]||BROWS.neutral}" stroke="${H}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`;
-f+=[105,135].map(x=>`<g class="eye"><ellipse cx="${x}" cy="100" rx="5.4" ry="${mo==="excited"?4.8:3.6}" fill="#fff"/><circle cx="${x+(p.look||0)}" cy="100" r="2.7" fill="#3a2a22"/><circle cx="${x+1+(p.look||0)}" cy="99" r=".9" fill="#fff"/></g>`).join("")+(mo==="sad"?'<path d="M96 110 q-3 6 0 9 q3 -3 0 -9z" fill="#6ab0e6"/>':"")+(mo==="happy"||mo==="excited"?'<ellipse cx="98" cy="118" rx="9" ry="6" fill="#e07070" opacity=".2"/><ellipse cx="142" cy="118" rx="9" ry="6" fill="#e07070" opacity=".2"/>':"");
-if(p.glasses)f+=`<g stroke="#222" stroke-width="2.5" fill="rgba(255,255,255,.18)"><circle cx="105" cy="100" r="11"/><circle cx="135" cy="100" r="11"/><path d="M116 100 H124 M94 98 L84 96 M146 98 L156 96"/></g>`;
+f+=`<path d="M122 98 Q128 114 127 124 Q121 128 116 125 Q124 118 122 98Z" fill="${SD}" opacity=".5"/>`+kL("M118 99 Q112 118 115 125 Q120 129 128 124",OL,2.4)+kL("M115 125 q-2 -2 -1 -4 M128 124 q2 -2 1 -4",OL,1.6);
+const M=p.mustache==="thin"?kP("M104 126 Q120 117 136 126 Q120 123 104 126Z",H,2.6):p.mustache==="thick"?kP("M98 128 Q108 114 120 122 Q132 114 142 128 Q130 133 120 127 Q110 133 98 128Z",H,2.8)+kL("M106 123 Q112 120 118 124 M134 123 Q128 120 122 124",HLt,1.6,.8):p.mustache==="long"?kP("M100 126 Q110 116 120 122 Q130 116 140 126 Q148 144 138 156 Q136 136 120 130 Q104 136 102 156 Q92 144 100 126Z",H,2.8):"";
+f+=MOUTH(mo,fem)+M;
+f+=`<path d="${BROWS[mo]||BROWS.neutral}" stroke="${BR}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+f+=[105,135].map((x,i)=>{const d=i?1:-1,u=mo==="excited"?90:94,v=mo==="excited"?112:107;return`<g class="eye"><path d="M${x-9} 101 Q${x} ${u} ${x+9} 101 Q${x} ${v} ${x-9} 101Z" fill="#f6efe2"/><circle cx="${x+lk}" cy="100.6" r="3.8" fill="#3a2417"/><circle cx="${x+1.3+lk}" cy="99.3" r="1.1" fill="#fff"/><path d="M${x-9.5} 101.4 Q${x} ${u-.5} ${x+9.5} 101.4" fill="none" stroke="${OL}" stroke-width="2.9" stroke-linecap="round"/>${fem?`<path d="M${x+9.5*d} 101 l${3.5*d} -3 M${x+8.6*d} 98.4 l${3.2*d} -3.4" fill="none" stroke="${OL}" stroke-width="2" stroke-linecap="round"/>`:""}</g>${p.age!=="young"?kL(`M${x-7} 109 Q${x} 112.5 ${x+7} 109`,SD,1.5,.8):""}`}).join("")+(mo==="sad"?'<path d="M96 110 q-3 6 0 9 q3 -3 0 -9z" fill="#6ab0e6" stroke="#3b6a94" stroke-width="1"/>':"")+(mo==="happy"||mo==="excited"?'<ellipse cx="98" cy="119" rx="9" ry="6" fill="#d9705f" opacity=".22"/><ellipse cx="142" cy="119" rx="9" ry="6" fill="#d9705f" opacity=".22"/>':"");
+if(p.glasses)f+=`<g stroke="${OL}" stroke-width="2.8" fill="rgba(255,255,255,.2)"><circle cx="105" cy="100" r="11.5"/><circle cx="135" cy="100" r="11.5"/><path d="M116.5 100 H123.5 M94 98 L84 96 M146 98 L156 96" fill="none"/></g>`;
 return f}
-const CHAIR='<rect x="34" y="110" width="172" height="200" rx="26" fill="#4a2e18"/><rect x="48" y="124" width="144" height="170" rx="18" fill="#6b4426"/>';
+const CHAIR=`<rect x="34" y="110" width="172" height="200" rx="26" fill="#4a2e18" stroke="${OL}" stroke-width="3.4"/><rect x="48" y="124" width="144" height="170" rx="18" fill="#6b4426" stroke="${OL}" stroke-width="2.6"/>`+kL("M62 140 V282 M178 140 V282","#8a5a34",2,.6)+kC(60,134,3,"#d9b86a",1.6)+kC(180,134,3,"#d9b86a",1.6);
+
 function norm(j){return{name:String(j.name||"").slice(0,60),years:String(j.years||"").slice(0,30),persona:String(j.persona||"").slice(0,700),greeting:String(j.greeting||"").slice(0,400),robe:c(j.robe,"#5b6b8c"),trim:c(j.trim,"#e0b030"),skin:c(j.skin,"#e8c39e"),hair:c(j.hair,"#3a2a22"),hatc:c(j.hatc,"#3a2a22"),beard:w(j.beard,["none","short","long","pointed"],"none"),mustache:w(j.mustache,["none","thin","thick","long"],"none"),hairstyle:w(j.hairstyle,["bald","balding","short","long"],"short"),age:w(j.age,["young","mid","old"],"mid"),gender:w(j.gender,["male","female"],"male"),scene:w(j.scene,SCENES,"theatre"),outfit:w(j.outfit,OUT,"robe"),hat:w(j.hat,HATS,"none"),item:w(j.item,ITEMS,"none"),glasses:j.glasses===true,valid:j.valid!==false}}
 const SCENES=["theatre","oriental","steppe","castle","battlefield","library","lab","renaissance","city","ancient","egypt","observatory"];
 const SC=[[/nizami|xətai|xetai|ismail|ismayıl|füzuli|fuzuli/i,"oriental"],[/rəsulzadə|rasulzade|resulzade|atat[üu]rk/i,"city"],[/hacıbəyov|hacibeyov|uzeyir|üzeyir/i,"theatre"],[/tusi/i,"observatory"],[/napoleon/i,"battlefield"]];
@@ -598,13 +629,13 @@ ancient:()=>G("#8ec9f0","#f6efe0")+HL("#9bb08a",420,22)+`<path d="M120 190 L400 
 egypt:()=>G("#f7c873","#f3e2b4")+`<circle cx="620" cy="250" r="70" fill="#fff0c0" opacity=".8"/><path d="M120 470 L330 250 L540 470Z" fill="#d9b36a"/><path d="M330 250 L540 470 L420 470Z" fill="#b9914d"/><path d="M450 470 L580 330 L710 470Z" fill="#d1aa5e"/><path d="M580 330 L710 470 L640 470Z" fill="#b08a48"/>`+HL("#e8c27a",480,30)+`<rect y="500" width="800" height="100" fill="#e0be78"/>${PM(90,500)}${PM(730,500)}`,
 observatory:()=>G("#070b22","#2a3a6b")+ST(60,3)+`<circle cx="640" cy="130" r="46" fill="#f4f0d8"/>`+HL("#12183a",470,20)+`<path d="M200 490 V410 Q200 310 300 310 Q400 310 400 410 V490Z" fill="#2b3558"/><path d="M285 310 L315 310 L335 490 L265 490Z" fill="#0b1030" opacity=".6"/><path d="M470 490 L560 340" stroke="#8a93b8" stroke-width="12" stroke-linecap="round"/><rect y="490" width="800" height="110" fill="#10162f"/>`};
 const BROWS={neutral:"M92 90 Q104 84 114 89 M126 89 Q136 84 148 90",happy:"M92 88 Q104 80 114 86 M126 86 Q136 80 148 88",excited:"M92 84 Q104 76 114 82 M126 82 Q136 76 148 84",sad:"M92 93 Q103 90 114 84 M126 84 Q137 90 148 93",angry:"M92 85 Q103 88 114 94 M126 94 Q137 88 148 85",thoughtful:"M92 90 Q104 84 114 89 M126 83 Q136 76 148 82"};
-function MOUTH(m){const f="#7a2a2a",l=d=>`<path class="mouth" d="${d}" stroke="${f}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-switch(m){case"happy":return`<path class="mouth" d="M106 131 Q120 148 134 131 Q120 137 106 131Z" fill="${f}" stroke="${f}" stroke-width="2" stroke-linejoin="round"/>`;
-case"excited":return`<ellipse class="mouth" cx="120" cy="137" rx="9" ry="7" fill="${f}"/>`;
+function MOUTH(m,fem){const f=fem?"#9a3a3a":"#7a3028",l=d=>`<path class="mouth" d="${d}" stroke="${f}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+switch(m){case"happy":return`<path class="mouth" d="M106 131 Q120 149 134 131 Q120 137 106 131Z" fill="${f}" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/>`;
+case"excited":return`<ellipse class="mouth" cx="120" cy="137" rx="9" ry="7" fill="${f}" stroke="${OL}" stroke-width="2.2"/>`;
 case"sad":return l("M108 141 Q120 131 132 141");
-case"angry":return`<path class="mouth" d="M109 138 H131" stroke="${f}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+case"angry":return`<path class="mouth" d="M109 138 H131" stroke="${OL}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
 case"thoughtful":return l("M110 138 Q122 133 131 138");
-default:return`<ellipse class="mouth" cx="120" cy="135" rx="8" ry="3.6" fill="${f}"/>`}}
+default:return`<ellipse class="mouth" cx="120" cy="135" rx="8" ry="3.6" fill="${f}" stroke="${OL}" stroke-width="1.8"/>`}}
 
 /* Kartlardakı şəxsiyyətlər üçün əlavə hazır görünüşlər */
 PRE.push(
@@ -754,11 +785,18 @@ function setScene(n) {
   $("scene").innerHTML = '<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">' + (SCN[n] || SCN.theatre)() + "</svg>";
 }
 function charSVG(p, o = {}) {
-  const arm = (x, m) => `<path d="M${x} 210 Q${x + m * 28} 256 ${x + m * 2} 284" stroke="${p.robe}" stroke-width="30" fill="none" stroke-linecap="round"/>`;
-  const body = `<g${p.gender === "female" ? ' transform="translate(120 0) scale(.74 1) translate(-120 0)"' : ""}>${outfit(p)}${arm(44, -1)}${arm(196, 1)}<circle cx="46" cy="288" r="11" fill="${p.skin}"/>${item(p)}<circle cx="194" cy="286" r="11" fill="${p.skin}"/></g>`;
-  return `<svg class="${o.cls || "ch"}" viewBox="${o.vb || "0 0 240 300"}" aria-hidden="true" focusable="false">${o.seat ? CHAIR : ""}${body}<rect x="106" y="146" width="28" height="30" fill="${sh(p.skin, -0.12)}"/>${face({ ...p, look: o.look || 0 })}${hat(p)}</svg>`;
+  const R = kTone(p.robe), S = p.skin, SD = sh(S, -0.22);
+  const arm = (x, m) => {
+    const d = `M${x} 210 Q${x + m * 28} 256 ${x + m * 2} 284`, c = p.outfit === "armor" ? "#9ea7b0" : R;
+    return `<path d="${d}" stroke="${OL}" stroke-width="36" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${c}" stroke-width="29.5" fill="none" stroke-linecap="round"/><path d="M${x + m * 8} 216 Q${x + m * 32} 256 ${x + m * 8} 280" stroke="${sh(c, -0.3)}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".28"/>`
+      + (p.outfit === "armor" ? "" : `<ellipse cx="${x + m * 2}" cy="280" rx="15.5" ry="5.6" fill="${p.trim}" stroke="${OL}" stroke-width="2.6"/>`);
+  };
+  const hand = (x, y) => `<circle cx="${x}" cy="${y}" r="11.5" fill="${S}" stroke="${OL}" stroke-width="2.8"/>` + kL(`M${x - 6} ${y + 2} q3 6 6 1 M${x + 1} ${y + 5} q3 4 6 -1`, SD, 1.6, 0.9);
+  const body = `<g${p.gender === "female" ? ' transform="translate(120 0) scale(.74 1) translate(-120 0)"' : ""}>${outfit(p)}${arm(44, -1)}${arm(196, 1)}${hand(46, 288)}${item(p)}${hand(194, 286)}</g>`;
+  const neck = kP("M105 138 L105 170 Q120 184 135 170 L135 138Z", S, 3) + `<path d="M106 148 Q120 166 134 150 L134 169 Q120 182 106 169Z" fill="${SD}" opacity=".55"/>`;
+  return `<svg class="${o.cls || "ch"}" viewBox="${o.vb || "0 0 240 300"}" aria-hidden="true" focusable="false">${o.seat ? CHAIR : ""}${body}${neck}${face({ ...p, look: o.look || 0 })}${hat(p)}</svg>`;
 }
-function drawHost(mood) { $("cm").innerHTML = charSVG({ ...MED, mood: mood || "neutral" }, { look: S.mode === "chat" ? 2.6 : 0, seat: isSeat() }); }
+function drawHost(mood) { $("cm").innerHTML = charSVG({ ...MED, mood: mood || "happy" }, { look: S.mode === "chat" ? 2.6 : 0, seat: isSeat() }); }
 function drawFig(mood) { $("cfv").innerHTML = charSVG({ ...S.prof, mood: mood || "neutral" }, { look: -2.6, seat: isSeat() }); }
 function setTalk(on, who) {
   const m = $("cm").querySelector("svg"), f = $("cfv").querySelector("svg");
